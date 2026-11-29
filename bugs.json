@@ -652,8 +652,14 @@
    "severity": "critical",
    "reporter": "Sai",
    "reported": "2026-11-29T16:38:56.854Z",
-   "updated": "2026-11-29T16:38:56.854Z",
-   "comments": [],
+   "updated": "2026-11-29T16:39:26.793Z",
+   "comments": [
+    {
+     "author": "Sai",
+     "date": "2026-11-29T16:39:26.793Z",
+     "text": "Also look at the news there is a bit more specific info there"
+    }
+   ],
    "history": []
   }
  ]
