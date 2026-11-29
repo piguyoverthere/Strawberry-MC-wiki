@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "ALEX IS IN CANADA WHERE HE IS CRISPING AWAY", author: "Sai", date: "2026-11-29", href: "news-sai-alex-is-in-canada-where-he-is-crisping-away.html", summary: "Alex is crisping away because crispy fried fry the crispiest of them all went there recently and he goes there for his stinky hockey games every thursday. MAIN CONCLUSION IS ALEX WHY ARE WE BECOMING CRISPIER ON PURPOSE????????????????" },
     { title: "STOP POSTING RANDOM ****", author: "Eric", date: "2026-11-23", href: "news-eric-stop-posting-random.html", summary: "" },
     { title: "Happy News", author: "Rishaan", date: "2026-11-23", href: "news-rishaan-happy-news.html", summary: "happy news!!!!" },
     { title: "ALEX IS DELETING RANDOM STUFFY STUFF", author: "Sai", date: "2026-11-20", href: "news-sai-alex-is-deleting-random-stuffy-stuff.html", summary: "ALEX WHY ARE WE BEING CRISPY" },
