@@ -640,6 +640,21 @@
    "updated": "2026-11-13T19:38:47.122Z",
    "comments": [],
    "history": []
+  },
+  {
+   "id": "bug-20",
+   "number": 20,
+   "title": "ALEX IS BECOMING EXTRA CRISPY",
+   "description": "ALEX IS BECOMING VERY CRISPY ON MY CHAT AND IS DENYING ANY PRESCECE ON THE CHAT",
+   "steps": "Look at my chat",
+   "area": "other",
+   "status": "unresolved",
+   "severity": "critical",
+   "reporter": "Sai",
+   "reported": "2026-11-29T16:38:56.854Z",
+   "updated": "2026-11-29T16:38:56.854Z",
+   "comments": [],
+   "history": []
   }
  ]
 }
