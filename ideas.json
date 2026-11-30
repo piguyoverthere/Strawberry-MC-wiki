@@ -4856,7 +4856,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "approve",
+     "date": "2026-11-30T20:40:31.350Z"
+    }
+   },
+   "lastVoteDate": "2026-11-30T20:40:31.350Z"
   },
   {
    "id": "idea-doc-183",
