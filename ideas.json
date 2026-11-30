@@ -2621,8 +2621,14 @@
      "name": "Eric",
      "vote": "disapprove",
      "source": "document"
+    },
+    "theodore": {
+     "name": "Theodore",
+     "vote": "approve",
+     "date": "2026-11-30T18:13:09.372Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-11-30T18:13:09.372Z"
   },
   {
    "id": "idea-doc-50",
