@@ -4619,7 +4619,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "approve",
+     "date": "2026-11-30T20:44:31.139Z"
+    }
+   },
+   "lastVoteDate": "2026-11-30T20:44:31.139Z"
   },
   {
    "id": "idea-doc-163",
