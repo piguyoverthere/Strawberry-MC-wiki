@@ -4885,7 +4885,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-11-30T20:40:20.642Z"
+    }
+   },
+   "lastVoteDate": "2026-11-30T20:40:20.642Z"
   },
   {
    "id": "idea-doc-185",
