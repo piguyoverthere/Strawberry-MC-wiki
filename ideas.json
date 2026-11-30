@@ -4823,7 +4823,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-11-30T20:40:55.711Z"
+    }
+   },
+   "lastVoteDate": "2026-11-30T20:40:55.711Z"
   },
   {
    "id": "idea-doc-180",
