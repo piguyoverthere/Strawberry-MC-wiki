@@ -4700,7 +4700,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "approve",
+     "date": "2026-11-30T20:42:17.085Z"
+    }
+   },
+   "lastVoteDate": "2026-11-30T20:42:17.085Z"
   },
   {
    "id": "idea-doc-169",
