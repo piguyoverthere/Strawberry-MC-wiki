@@ -4440,7 +4440,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "approve",
+     "date": "2026-11-30T20:47:16.280Z"
+    }
+   },
+   "lastVoteDate": "2026-11-30T20:47:16.280Z"
   },
   {
    "id": "idea-doc-148",
