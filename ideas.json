@@ -4696,7 +4696,17 @@
      "date": "2026-11-30T20:42:23.445Z"
     }
    },
-   "lastVoteDate": "2026-11-30T20:42:23.445Z"
+   "lastVoteDate": "2026-11-30T20:42:23.445Z",
+   "replies": [
+    {
+     "author": "Theodore",
+     "text": "Maybe make it progressive @aadi",
+     "date": "2026-11-30T20:43:30.074Z",
+     "mentions": [
+      "aadi"
+     ]
+    }
+   ]
   },
   {
    "id": "idea-doc-168",
