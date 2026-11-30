@@ -4402,8 +4402,14 @@
      "name": "Eric",
      "vote": "disapprove",
      "source": "document"
+    },
+    "theodore": {
+     "name": "Theodore",
+     "vote": "disapprove",
+     "date": "2026-11-30T20:47:28.306Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-11-30T20:47:28.307Z"
   },
   {
    "id": "idea-doc-145",
