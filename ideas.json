@@ -6172,6 +6172,11 @@
      "name": "Eric",
      "vote": "convince",
      "date": "2026-11-18T23:15:39.068Z"
+    },
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-11-30T20:38:55.580Z"
     }
    },
    "replies": [
@@ -6196,7 +6201,7 @@
      "date": "2026-11-20T00:18:46.099Z"
     }
    ],
-   "lastVoteDate": "2026-11-18T23:15:39.068Z"
+   "lastVoteDate": "2026-11-30T20:38:55.580Z"
   },
   {
    "id": "idea-mwmqslnp-3kqkh",
