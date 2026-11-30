@@ -4930,9 +4930,14 @@
      "name": "Eric",
      "vote": "convince",
      "date": "2026-11-15T23:32:10.781Z"
+    },
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-11-30T20:39:55.682Z"
     }
    },
-   "lastVoteDate": "2026-11-15T23:32:10.781Z"
+   "lastVoteDate": "2026-11-30T20:39:55.682Z"
   },
   {
    "id": "idea-doc-188",
