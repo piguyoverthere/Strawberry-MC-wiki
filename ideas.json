@@ -4194,6 +4194,11 @@
      "name": "Eric",
      "vote": "convince",
      "date": "2026-11-11T17:54:24.224Z"
+    },
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-11-30T20:55:19.729Z"
     }
    },
    "replies": [
@@ -4202,7 +4207,8 @@
      "text": "for?",
      "date": "2026-11-30T20:55:10.567Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-11-30T20:55:19.729Z"
   },
   {
    "id": "idea-doc-133",
