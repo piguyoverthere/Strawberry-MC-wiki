@@ -1,5 +1,19 @@
 {
- "bans": {},
+ "bans": {
+  "sai": {
+   "type": "restrain",
+   "name": "Sai",
+   "until": "2026-12-01T18:53:31.603Z",
+   "showEnd": true,
+   "title": "e",
+   "message": "ansh told me to tell you you got crispified or something idk o and ur more cripsy than the sun",
+   "style": "dark",
+   "icon": "⚖️",
+   "showBy": true,
+   "by": "Eric",
+   "date": "2026-11-30T18:53:31.603Z"
+  }
+ },
  "warnings": {
   "aadi": [
    {
@@ -93,6 +107,15 @@
     "note": "",
     "by": "Eric",
     "date": "2026-11-30T18:52:45.491Z"
+   },
+   {
+    "type": "restrain",
+    "title": "e",
+    "message": "ansh told me to tell you you got crispified or something idk o and ur more cripsy than the sun",
+    "note": "",
+    "until": "2026-12-01T18:53:31.603Z",
+    "by": "Eric",
+    "date": "2026-11-30T18:53:31.603Z"
    }
   ],
   "aadi": [
