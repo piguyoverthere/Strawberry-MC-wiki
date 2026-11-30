@@ -648,11 +648,11 @@
    "description": "ALEX IS BECOMING VERY CRISPY ON MY CHAT AND IS DENYING ANY PRESCECE ON THE CHAT",
    "steps": "Look at my chat",
    "area": "other",
-   "status": "unresolved",
+   "status": "resolved",
    "severity": "critical",
    "reporter": "Sai",
    "reported": "2026-11-29T16:38:56.854Z",
-   "updated": "2026-11-30T19:46:09.150Z",
+   "updated": "2026-11-30T19:46:18.282Z",
    "comments": [
     {
      "author": "Sai",
@@ -670,7 +670,15 @@
      "text": "I am resolving this bug it is useless."
     }
    ],
-   "history": []
+   "history": [
+    {
+     "author": "Alex",
+     "date": "2026-11-30T19:46:18.282Z",
+     "field": "status",
+     "from": "unresolved",
+     "to": "resolved"
+    }
+   ]
   },
   {
    "id": "bug-21",
