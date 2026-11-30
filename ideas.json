@@ -1073,7 +1073,7 @@
    "author": "Alex",
    "number": null,
    "title": "Vertical slab",
-   "description": "- No need to elaborate, just a vertical slab\n- Crafting Recipe: Any stone/wood type (three rows, each Any stone/wood type)",
+   "description": "- No need to elaborate, just a vertical slab\n- Crafting Recipe:\n\nAny Wood/Stone Type    Empty    Empty\nAny Wood/Stone Type    Empty    Empty\nAny Wood/Stone Type    Empty    Empty\n\n-A Minecraft player's dream",
    "comments": [
     "Sai: X",
     "Eric: X",
@@ -1141,7 +1141,9 @@
      "text": "I HAVE ACENDED TO BUILDING HEAVEN",
      "date": "2026-11-13T22:28:05.337Z"
     }
-   ]
+   ],
+   "edited": "2026-11-30T19:39:58.720Z",
+   "editedBy": "Alex"
   },
   {
    "id": "idea-doc-19",
