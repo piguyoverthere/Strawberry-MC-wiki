@@ -4105,8 +4105,14 @@
      "name": "Eric",
      "vote": "disapprove",
      "source": "document"
+    },
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-11-30T20:55:54.298Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-11-30T20:55:54.298Z"
   },
   {
    "id": "idea-doc-127",
