@@ -1794,6 +1794,11 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-11-20T16:20:22.122Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "disapprove",
+     "date": "2026-12-01T22:33:46.083Z"
     }
    },
    "replies": [
@@ -1823,7 +1828,7 @@
      "date": "2026-12-01T01:53:25.851Z"
     }
    ],
-   "lastVoteDate": "2026-11-20T16:20:22.122Z"
+   "lastVoteDate": "2026-12-01T22:33:46.083Z"
   },
   {
    "id": "idea-doc-31",
