@@ -7536,6 +7536,17 @@
     }
    ],
    "lastVoteDate": "2026-12-01T22:34:49.522Z"
+  },
+  {
+   "id": "idea-mx59zm09-4r4uj",
+   "author": "Alex",
+   "title": "Stripped Logs drop Bark",
+   "description": "- When a log is stripped, it drops a piece of bark of that corresponding wood type\n- Bark can be put back onto the log type it was dropped from\n- Makes it so stripping a log on accident doesn't ruin an entire design\n- 9 Bark of the same type in a crafting grid can be made into one log (unstripped) of that wood type",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-01T22:35:36.105Z",
+   "votes": {}
   }
  ]
 }
