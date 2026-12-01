@@ -1033,11 +1033,6 @@
    "status": "",
    "source": "document",
    "votes": {
-    "sai": {
-     "name": "Sai",
-     "vote": "disapprove",
-     "date": "2026-12-01T00:37:42.705Z"
-    },
     "zafar": {
      "name": "Zafar",
      "vote": "approve",
@@ -1049,7 +1044,7 @@
      "date": "2026-11-19T22:36:36.404Z"
     }
    },
-   "lastVoteDate": "2026-12-01T00:37:42.705Z"
+   "lastVoteDate": "2026-12-01T00:37:47.717Z"
   },
   {
    "id": "idea-doc-17",
