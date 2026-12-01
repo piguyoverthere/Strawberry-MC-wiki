@@ -6159,6 +6159,11 @@
      "name": "Eric",
      "vote": "approve",
      "date": "2026-11-10T17:55:34.793Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T01:03:05.845Z"
     }
    },
    "replies": [
@@ -6191,7 +6196,8 @@
       "Sai"
      ]
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-01T01:03:05.845Z"
   },
   {
    "id": "idea-doc-214",
