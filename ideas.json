@@ -3785,7 +3785,13 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T00:51:22.641Z"
+    }
+   },
    "replies": [
     {
      "author": "Sai",
@@ -3793,7 +3799,8 @@
      "date": "2026-12-01T00:51:16.421Z",
      "pending": true
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-01T00:51:22.641Z"
   },
   {
    "id": "idea-doc-104",
