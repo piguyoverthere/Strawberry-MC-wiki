@@ -1528,8 +1528,8 @@
     },
     "rishaan": {
      "name": "Rishaan",
-     "vote": "convince",
-     "date": "2026-11-12T22:35:16.702Z"
+     "vote": "disapprove",
+     "date": "2026-12-01T21:09:56.795Z"
     },
     "theodore": {
      "name": "Theodore",
@@ -1579,7 +1579,7 @@
      "date": "2026-12-01T21:09:34.273Z"
     }
    ],
-   "lastVoteDate": "2026-11-20T16:17:35.830Z"
+   "lastVoteDate": "2026-12-01T21:09:56.795Z"
   },
   {
    "id": "idea-doc-27",
