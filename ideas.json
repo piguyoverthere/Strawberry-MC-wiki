@@ -5794,8 +5794,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
-   "lastVoteDate": "2026-11-30T20:40:24.385Z"
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T22:27:13.190Z"
+    }
+   },
+   "lastVoteDate": "2026-12-01T22:27:13.190Z"
   },
   {
    "id": "idea-doc-185",
