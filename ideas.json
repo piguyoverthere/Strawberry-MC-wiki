@@ -1959,6 +1959,11 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-11-20T16:22:01.910Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "disapprove",
+     "date": "2826-12-01T17:56:49.518Z"
     }
    },
    "replies": [
@@ -2001,7 +2006,7 @@
      "date": "2826-12-01T17:56:43.827Z"
     }
    ],
-   "lastVoteDate": "2026-11-20T16:22:01.910Z"
+   "lastVoteDate": "2826-12-01T17:56:49.518Z"
   },
   {
    "id": "idea-doc-35",
