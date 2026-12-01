@@ -7417,9 +7417,14 @@
      "name": "Alex",
      "vote": "disapprove",
      "date": "2026-11-20T22:17:32.592Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "convince",
+     "date": "2026-12-01T22:40:27.114Z"
     }
    },
-   "lastVoteDate": "2026-11-20T22:17:32.592Z",
+   "lastVoteDate": "2026-12-01T22:40:27.114Z",
    "replies": [
     {
      "author": "Sai",
