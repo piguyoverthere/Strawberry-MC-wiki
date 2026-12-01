@@ -4148,7 +4148,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "approve",
+     "date": "2026-12-01T00:53:03.053Z"
+    }
+   },
+   "lastVoteDate": "2026-12-01T00:53:03.053Z"
   },
   {
    "id": "idea-doc-122",
