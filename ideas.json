@@ -3963,8 +3963,14 @@
      "name": "Eric",
      "vote": "approve",
      "source": "document"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "approve",
+     "date": "2026-12-01T00:52:06.432Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-01T00:52:06.432Z"
   },
   {
    "id": "idea-doc-113",
