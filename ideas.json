@@ -1620,6 +1620,11 @@
      "name": "Rishaan",
      "vote": "convince",
      "date": "2026-12-01T21:10:36.697Z"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "disapprove",
+     "date": "2026-12-01T22:19:41.459Z"
     }
    },
    "replies": [
@@ -1659,7 +1664,7 @@
      "date": "2026-12-01T22:19:38.449Z"
     }
    ],
-   "lastVoteDate": "2026-12-01T21:10:36.697Z"
+   "lastVoteDate": "2026-12-01T22:19:41.459Z"
   },
   {
    "id": "idea-doc-28",
