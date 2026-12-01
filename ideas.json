@@ -6079,9 +6079,14 @@
      "name": "Eric",
      "vote": "approve",
      "date": "2026-11-13T19:46:14.264Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T22:28:48.147Z"
     }
    },
-   "lastVoteDate": "2026-12-01T01:01:36.955Z",
+   "lastVoteDate": "2026-12-01T22:28:48.147Z",
    "replies": [
     {
      "author": "Theodore",
