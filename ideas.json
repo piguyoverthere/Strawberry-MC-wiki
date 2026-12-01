@@ -4065,7 +4065,14 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "disapprove",
+     "date": "2026-12-01T00:52:38.494Z"
+    }
+   },
+   "lastVoteDate": "2026-12-01T00:52:38.494Z"
   },
   {
    "id": "idea-doc-118",
