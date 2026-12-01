@@ -4630,7 +4630,14 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T00:56:05.642Z"
+    }
+   },
+   "lastVoteDate": "2026-12-01T00:56:05.642Z"
   },
   {
    "id": "idea-doc-143",
