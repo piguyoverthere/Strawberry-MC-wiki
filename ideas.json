@@ -3192,7 +3192,15 @@
      "vote": "approve",
      "source": "document"
     }
-   }
+   },
+   "replies": [
+    {
+     "author": "Sai",
+     "text": "ok this is better than lower quality nomad life",
+     "date": "2026-12-01T00:48:15.367Z",
+     "pending": true
+    }
+   ]
   },
   {
    "id": "idea-doc-70",
