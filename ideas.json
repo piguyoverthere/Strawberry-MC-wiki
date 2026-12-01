@@ -4821,7 +4821,15 @@
      "date": "2026-11-30T20:46:37.384Z"
     }
    },
-   "lastVoteDate": "2026-12-01T00:57:56.405Z"
+   "lastVoteDate": "2026-12-01T00:57:56.405Z",
+   "replies": [
+    {
+     "author": "Sai",
+     "text": "Too much charles residue",
+     "date": "2026-12-01T00:58:01.158Z",
+     "pending": true
+    }
+   ]
   },
   {
    "id": "idea-doc-153",
