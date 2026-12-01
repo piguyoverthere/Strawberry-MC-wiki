@@ -3191,11 +3191,6 @@
      "name": "Eric",
      "vote": "approve",
      "source": "document"
-    },
-    "sai": {
-     "name": "Sai",
-     "vote": "approve",
-     "date": "2026-12-01T00:48:19.003Z"
     }
    },
    "replies": [
@@ -3206,7 +3201,7 @@
      "pending": true
     }
    ],
-   "lastVoteDate": "2026-12-01T00:48:19.003Z"
+   "lastVoteDate": "2026-12-01T00:48:24.464Z"
   },
   {
    "id": "idea-doc-70",
