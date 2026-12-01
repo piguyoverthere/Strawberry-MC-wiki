@@ -7581,7 +7581,14 @@
    "status": "",
    "source": "site",
    "created": "2026-12-01T22:35:36.105Z",
-   "votes": {}
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T22:36:32.304Z"
+    }
+   },
+   "lastVoteDate": "2026-12-01T22:36:32.304Z"
   }
  ]
 }
