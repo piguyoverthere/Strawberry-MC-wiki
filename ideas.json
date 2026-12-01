@@ -3602,6 +3602,11 @@
      "name": "Eric",
      "vote": "disapprove",
      "source": "document"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "disapprove",
+     "date": "2026-12-01T00:49:45.317Z"
     }
    },
    "replies": [
@@ -3610,7 +3615,8 @@
      "text": "just WHY",
      "date": "2026-11-10T17:55:47.197Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-01T00:49:45.317Z"
   },
   {
    "id": "idea-doc-95",
