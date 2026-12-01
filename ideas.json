@@ -5427,6 +5427,11 @@
      "name": "Sai",
      "vote": "disapprove",
      "date": "2026-12-01T01:00:53.572Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-01T17:53:47.128Z"
     }
    },
    "replies": [
@@ -5446,7 +5451,7 @@
      "date": "2026-12-01T17:53:43.501Z"
     }
    ],
-   "lastVoteDate": "2026-12-01T01:00:53.572Z"
+   "lastVoteDate": "2026-12-01T17:53:47.128Z"
   },
   {
    "id": "idea-doc-176",
