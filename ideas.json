@@ -4783,6 +4783,11 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-11-30T20:46:59.522Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "disapprove",
+     "date": "2026-12-01T00:57:19.160Z"
     }
    },
    "replies": [
@@ -4792,7 +4797,7 @@
      "date": "2026-11-30T20:46:56.214Z"
     }
    ],
-   "lastVoteDate": "2026-11-30T20:46:59.522Z"
+   "lastVoteDate": "2026-12-01T00:57:19.160Z"
   },
   {
    "id": "idea-doc-151",
