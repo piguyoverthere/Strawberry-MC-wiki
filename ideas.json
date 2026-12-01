@@ -1081,9 +1081,14 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-19T22:36:43.052Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-01T01:45:00.566Z"
     }
    },
-   "lastVoteDate": "2026-11-19T22:36:43.052Z"
+   "lastVoteDate": "2026-12-01T01:45:00.566Z"
   },
   {
    "id": "idea-doc-18",
