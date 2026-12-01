@@ -7446,6 +7446,17 @@
      "date": "2026-11-29T16:18:22.583Z"
     }
    ]
+  },
+  {
+   "id": "idea-mx59ttsw-zgu00",
+   "author": "Alex",
+   "title": "Hollow Log",
+   "description": "- A log that can be created by putting 8 planks of the same in the crafting table in a furnace configuration, and craft 9 hollow logs of that type.\n- A hollow log looks and has the same features as a regular log on the outside, but it is hollow, allowing The Player to go inside it as well as placing ladders inside.\n- Could be used for secret bases\n- Can be stripped regularly",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-01T22:31:06.272Z",
+   "votes": {}
   }
  ]
 }
