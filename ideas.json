@@ -3113,8 +3113,14 @@
      "name": "Alex",
      "vote": "approve",
      "source": "document"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "approve",
+     "date": "2026-12-02T23:16:46.691Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-02T23:16:46.691Z"
   },
   {
    "id": "idea-doc-52",
