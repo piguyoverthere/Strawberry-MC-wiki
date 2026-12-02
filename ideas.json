@@ -7747,9 +7747,14 @@
      "name": "Sai",
      "vote": "convince",
      "date": "2026-12-01T22:36:32.304Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-02T21:43:04.719Z"
     }
    },
-   "lastVoteDate": "2026-12-01T22:36:32.304Z",
+   "lastVoteDate": "2026-12-02T21:43:04.719Z",
    "replies": [
     {
      "author": "Sai",
