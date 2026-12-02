@@ -6677,9 +6677,14 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-13T19:29:48.871Z"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "convince",
+     "date": "2026-12-02T02:11:40.454Z"
     }
    },
-   "lastVoteDate": "2026-11-13T19:29:48.871Z",
+   "lastVoteDate": "2026-12-02T02:11:40.454Z",
    "replies": [
     {
      "author": "Alex",
