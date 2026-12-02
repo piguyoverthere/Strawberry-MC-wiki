@@ -8024,11 +8024,16 @@
      "name": "Alex",
      "vote": "convince",
      "date": "2026-12-02T02:06:34.084Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-02T23:10:04.547Z"
     }
    },
    "edited": "2026-12-02T00:58:53.931Z",
    "editedBy": "aadi",
-   "lastVoteDate": "2026-12-02T21:42:06.648Z",
+   "lastVoteDate": "2026-12-02T23:10:04.547Z",
    "replies": [
     {
      "author": "Alex",
