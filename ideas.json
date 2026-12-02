@@ -3470,9 +3470,14 @@
      "name": "Rishaan",
      "vote": "disapprove",
      "date": "2026-12-02T23:03:33.705Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "convince",
+     "date": "2026-12-02T23:07:53.998Z"
     }
    },
-   "lastVoteDate": "2026-12-02T23:07:34.912Z"
+   "lastVoteDate": "2026-12-02T23:07:53.998Z"
   },
   {
    "id": "idea-doc-64",
