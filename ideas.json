@@ -935,6 +935,11 @@
      "author": "Eric",
      "text": "/gamerule isQuestionable true",
      "date": "2026-11-14T21:15:17.645Z"
+    },
+    {
+     "author": "Rishaan",
+     "text": "/title Alex title {\"text\":\"This Is Questionable\"}",
+     "date": "2026-12-02T23:12:14.223Z"
     }
    ],
    "lastVoteDate": "2026-11-19T22:23:35.698Z"
