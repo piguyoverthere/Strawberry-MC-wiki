@@ -334,6 +334,7 @@ const pages = [
     { title: "ALEX IS IN CANADA WHERE HE IS CRISPING AWAY", href: "news-sai-alex-is-in-canada-where-he-is-crisping-away.html", keywords: "alex is in canada where he crisping away" },
     { title: "Si is too Kirsp", href: "news-ansh-the-chunkchu-si-is-too-kirsp.html", keywords: "si is krisp" },
     { title: "Alex is not Krisppp", href: "news-ansh-the-chunkchu-alex-is-not-krisppp.html", keywords: "alex is not krisppp" },
+    { title: "[draft] Viaan Is gone Dec 4th", href: "news-unknown-person-123-draft-viaan-is-gone-dec-4th.html", keywords: "viaan is gone wedding" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
