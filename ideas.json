@@ -3475,9 +3475,14 @@
      "name": "Rishaan",
      "vote": "disapprove",
      "date": "2026-12-02T23:03:33.705Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "convince",
+     "date": "2026-12-02T23:05:09.487Z"
     }
    },
-   "lastVoteDate": "2026-12-02T23:03:33.706Z"
+   "lastVoteDate": "2026-12-02T23:05:09.487Z"
   },
   {
    "id": "idea-doc-64",
