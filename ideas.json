@@ -3460,7 +3460,14 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "disapprove",
+     "date": "2026-12-02T23:03:33.705Z"
+    }
+   },
+   "lastVoteDate": "2026-12-02T23:03:33.706Z"
   },
   {
    "id": "idea-doc-64",
