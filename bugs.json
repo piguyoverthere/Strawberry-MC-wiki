@@ -709,12 +709,20 @@
    "steps": "add a button\nonly let someone press the button when the requirements are met\ni belive this is sais idea?",
    "area": "wiki",
    "status": "unresolved",
-   "severity": "critical",
+   "severity": "minor",
    "reporter": "Rishaan",
    "reported": "2026-12-02T23:22:59.695Z",
-   "updated": "2026-12-02T23:22:59.695Z",
+   "updated": "2026-12-02T23:25:08.347Z",
    "comments": [],
-   "history": []
+   "history": [
+    {
+     "author": "aadi",
+     "date": "2026-12-02T23:25:08.347Z",
+     "field": "severity",
+     "from": "critical",
+     "to": "minor"
+    }
+   ]
   }
  ]
 }
