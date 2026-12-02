@@ -694,6 +694,21 @@
    "updated": "2026-11-30T19:44:52.249Z",
    "comments": [],
    "history": []
+  },
+  {
+   "id": "bug-22",
+   "number": 22,
+   "title": "Ready To implement Button",
+   "description": "I Want to implement some ideas, but theres no way to ready to implement them",
+   "steps": "add a button\nonly let someone press the button when the requirements are met\ni belive this is sais idea?",
+   "area": "wiki",
+   "status": "unresolved",
+   "severity": "critical",
+   "reporter": "Rishaan",
+   "reported": "2026-12-02T23:22:59.695Z",
+   "updated": "2026-12-02T23:22:59.695Z",
+   "comments": [],
+   "history": []
   }
  ]
 }
