@@ -6413,7 +6413,14 @@
      "vote": "approve",
      "source": "document"
     }
-   }
+   },
+   "replies": [
+    {
+     "author": "Alex",
+     "text": "peak idea",
+     "date": "2026-12-02T02:10:25.575Z"
+    }
+   ]
   },
   {
    "id": "idea-doc-206",
