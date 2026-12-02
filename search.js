@@ -333,6 +333,7 @@ const pages = [
     { title: "STOP POSTING RANDOM ****", href: "news-eric-stop-posting-random.html", keywords: "stop posting random ****" },
     { title: "ALEX IS IN CANADA WHERE HE IS CRISPING AWAY", href: "news-sai-alex-is-in-canada-where-he-is-crisping-away.html", keywords: "alex is in canada where he crisping away" },
     { title: "Si is too Kirsp", href: "news-ansh-the-chunkchu-si-is-too-kirsp.html", keywords: "si is krisp" },
+    { title: "Alex is not Krisppp", href: "news-ansh-the-chunkchu-alex-is-not-krisppp.html", keywords: "alex is not krisppp" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
