@@ -7651,9 +7651,16 @@
    "status": "",
    "source": "site",
    "created": "2026-12-02T00:58:45.282Z",
-   "votes": {},
+   "votes": {
+    "alex": {
+     "name": "Alex",
+     "vote": "convince",
+     "date": "2026-12-02T02:06:34.084Z"
+    }
+   },
    "edited": "2026-12-02T00:58:53.931Z",
-   "editedBy": "aadi"
+   "editedBy": "aadi",
+   "lastVoteDate": "2026-12-02T02:06:34.084Z"
   },
   {
    "id": "idea-mx5f5ez0-pb1om",
