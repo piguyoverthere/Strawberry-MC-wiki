@@ -7909,9 +7909,14 @@
      "name": "Eric",
      "vote": "approve",
      "date": "2026-12-02T21:40:52.382Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "approve",
+     "date": "2026-12-02T23:00:06.660Z"
     }
    },
-   "lastVoteDate": "2026-12-02T21:40:52.382Z",
+   "lastVoteDate": "2026-12-02T23:00:06.660Z",
    "replies": [
     {
      "author": "Eric",
