@@ -76,6 +76,14 @@
    "iterations": 310000,
    "hash": "XyIuKRJjje/DNXP74XRUPQ85Pv0VH1Nai4va4quIPNA=",
    "created": "2026-12-02T20:03:05.850Z"
+  },
+  "chen_l": {
+   "name": "Chen_L",
+   "role": "reviewer",
+   "salt": "rVpfbQp53DhR4Smq2ruPUg==",
+   "iterations": 310000,
+   "hash": "a+k5JYS4//UKLMQCbiQ5b8SOUhNE3urIJza3Y3qolaU=",
+   "created": "2026-12-02T20:09:09.424Z"
   }
  }
 }
