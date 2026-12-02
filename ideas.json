@@ -7454,8 +7454,8 @@
    "votes": {
     "eric": {
      "name": "Eric",
-     "vote": "approve",
-     "date": "2026-11-18T23:25:05.692Z"
+     "vote": "convince",
+     "date": "2026-12-02T21:45:23.739Z"
     },
     "theodore": {
      "name": "Theodore",
@@ -7510,7 +7510,7 @@
      "date": "2026-11-18T23:25:54.030Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T02:14:09.152Z",
+   "lastVoteDate": "2026-12-02T21:45:23.739Z",
    "edited": "2026-11-18T23:26:30.584Z",
    "editedBy": "Sai"
   },
