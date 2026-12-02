@@ -1934,9 +1934,14 @@
      "name": "Theodore",
      "vote": "disapprove",
      "date": "2026-11-20T16:20:54.495Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "disapprove",
+     "date": "2026-12-02T23:13:45.262Z"
     }
    },
-   "lastVoteDate": "2026-11-20T16:20:54.495Z",
+   "lastVoteDate": "2026-12-02T23:13:45.262Z",
    "replies": [
     {
      "author": "Alex",
