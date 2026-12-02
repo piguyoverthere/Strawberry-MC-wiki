@@ -3703,7 +3703,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {},
+   "replies": [
+    {
+     "author": "Rishaan",
+     "text": "you can lead 2 entites together, boats count, no need to reinvent it, has existed for a while",
+     "date": "2026-12-02T23:06:04.202Z"
+    }
+   ]
   },
   {
    "id": "idea-doc-75",
