@@ -3299,9 +3299,14 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-11-20T16:32:30.205Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "convince",
+     "date": "2026-12-02T23:02:05.676Z"
     }
    },
-   "lastVoteDate": "2026-11-20T16:32:30.205Z",
+   "lastVoteDate": "2026-12-02T23:02:05.676Z",
    "replies": [
     {
      "author": "Rishaan",
