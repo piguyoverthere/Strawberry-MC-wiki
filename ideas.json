@@ -3703,13 +3703,7 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {
-    "rishaan": {
-     "name": "Rishaan",
-     "vote": "disapprove",
-     "date": "2026-12-02T23:06:28.436Z"
-    }
-   },
+   "votes": {},
    "replies": [
     {
      "author": "Rishaan",
@@ -3717,7 +3711,7 @@
      "date": "2026-12-02T23:06:04.202Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T23:06:28.436Z"
+   "lastVoteDate": "2026-12-02T23:06:39.408Z"
   },
   {
    "id": "idea-doc-75",
