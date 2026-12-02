@@ -2445,9 +2445,14 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-20T16:24:28.766Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "approve",
+     "date": "2026-12-02T23:15:24.719Z"
     }
    },
-   "lastVoteDate": "2026-11-20T16:24:28.766Z",
+   "lastVoteDate": "2026-12-02T23:15:24.719Z",
    "replies": [
     {
      "author": "Eric",
