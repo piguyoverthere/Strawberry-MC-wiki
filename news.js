@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "Can I be Peace maker", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-can-i-be-peace-maker.html", summary: "pleaz" },
     { title: "NO MORE RULES AADI", author: "Eric", date: "2026-12-02", href: "news-eric-no-more-rules-aadi.html", summary: "" },
     { title: "MUSHROOM Sighting", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-mushroom-sighting.html", summary: "Mushrooms have been found" },
     { title: "Hi Rishaan", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-hi-rishaan.html", summary: "Hi Rishaan" },
