@@ -3477,7 +3477,17 @@
      "date": "2026-12-02T23:07:53.998Z"
     }
    },
-   "lastVoteDate": "2026-12-02T23:07:53.998Z"
+   "lastVoteDate": "2026-12-02T23:07:53.998Z",
+   "replies": [
+    {
+     "author": "aadi",
+     "text": "@Rishaan why do you not like",
+     "date": "2026-12-02T23:08:12.389Z",
+     "mentions": [
+      "Rishaan"
+     ]
+    }
+   ]
   },
   {
    "id": "idea-doc-64",
