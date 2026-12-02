@@ -7800,6 +7800,17 @@
    "source": "site",
    "created": "2026-12-02T01:00:05.004Z",
    "votes": {}
+  },
+  {
+   "id": "idea-mx6k9zuj-2i2sg",
+   "author": "Theodore",
+   "title": "Corrupted Anchovy",
+   "description": "The Corrupted Anchovy is a type of 2x1x1 purple fish that is able to fly. When the Corrupted Anchovy is killed, it drops a food item labeled “Corrupted Anchovy”. When eaten, it has a 5% chance to give the entity that ate it a random status effect for 13’14”. The remaining 95% of the time, the entity dies. It spawns during dawn and can be killed by a player with a fishing pole and dies after taking 5 points of damage. Other than this, it acts like a normal fish.",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-02T20:11:22.939Z",
+   "votes": {}
   }
  ]
 }
