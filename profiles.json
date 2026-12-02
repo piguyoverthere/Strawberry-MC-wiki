@@ -62,10 +62,11 @@
   "alex": {
    "name": "Alex",
    "images": [
-    "profile-images/alex-1795146552032-es81.webp"
+    "profile-images/alex-1795146552032-es81.webp",
+    "profile-images/alex-1796242133785-t91e.webp"
    ],
    "picture": "profile-images/alex-1795146552032-es81.webp",
-   "updated": "2026-11-23T18:52:41.620Z",
+   "updated": "2026-12-02T20:08:56.186Z",
    "following": [],
    "settings": {
     "theme": "system",
