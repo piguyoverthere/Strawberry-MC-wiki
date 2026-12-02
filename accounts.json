@@ -32,11 +32,10 @@
   "aadi": {
    "name": "aadi",
    "role": "admin",
-   "salt": "MFYLYWbyIuLpDYg6B2szjQ==",
+   "salt": "fzMTKr6yc7jjwGMtvJpLcw==",
    "iterations": 310000,
-   "hash": "4QVny2rSSvUvW60HcyfN5C5isM1iUrXujpVVNJgF1rU=",
-   "created": "2026-11-09T20:28:32.325Z",
-   "mustChangePassword": true
+   "hash": "gz5X5VOdKMRasL4YGQG0X+voLexJSTLRUi+4F4A8o+E=",
+   "created": "2026-11-09T20:28:32.325Z"
   },
   "rishaan": {
    "name": "Rishaan",
