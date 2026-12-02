@@ -3220,9 +3220,14 @@
      "name": "Alex",
      "vote": "approve",
      "date": "2026-11-12T17:04:43.862Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "approve",
+     "date": "2026-12-02T23:01:45.200Z"
     }
    },
-   "lastVoteDate": "2026-11-12T17:04:43.862Z"
+   "lastVoteDate": "2026-12-02T23:01:45.200Z"
   },
   {
    "id": "idea-doc-57",
