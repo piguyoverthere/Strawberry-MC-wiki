@@ -51,6 +51,11 @@
      "name": "aadi",
      "vote": "convince",
      "date": "2026-11-14T02:24:09.266Z"
+    },
+    "unknown_person.123": {
+     "name": "unknown_person.123",
+     "vote": "approve",
+     "date": "2026-12-02T20:12:26.398Z"
     }
    },
    "replies": [
@@ -80,7 +85,7 @@
      "date": "2026-12-01T22:32:17.631Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T20:12:21.825Z"
+   "lastVoteDate": "2026-12-02T20:12:26.398Z"
   },
   {
    "id": "idea-doc-2",
