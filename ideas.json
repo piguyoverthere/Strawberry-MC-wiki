@@ -6412,6 +6412,11 @@
      "name": "Rishaan",
      "vote": "approve",
      "source": "document"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "approve",
+     "date": "2026-12-02T02:10:28.373Z"
     }
    },
    "replies": [
@@ -6420,7 +6425,8 @@
      "text": "peak idea",
      "date": "2026-12-02T02:10:25.575Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-02T02:10:28.373Z"
   },
   {
    "id": "idea-doc-206",
