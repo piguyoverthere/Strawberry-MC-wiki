@@ -2787,11 +2787,6 @@
      "name": "Eric",
      "vote": "disapprove",
      "date": "2026-11-09T21:22:38.548Z"
-    },
-    "chen_l": {
-     "name": "Chen_L",
-     "vote": "disapprove",
-     "date": "2026-12-02T20:12:40.855Z"
     }
    },
    "replies": [
@@ -2831,7 +2826,7 @@
      "date": "2026-12-01T22:38:05.614Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T20:12:40.855Z"
+   "lastVoteDate": "2026-12-02T20:12:49.703Z"
   },
   {
    "id": "idea-doc-45",
