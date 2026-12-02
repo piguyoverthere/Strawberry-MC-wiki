@@ -7782,11 +7782,16 @@
      "name": "Alex",
      "vote": "convince",
      "date": "2026-12-02T02:06:34.084Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-02T21:41:58.893Z"
     }
    },
    "edited": "2026-12-02T00:58:53.931Z",
    "editedBy": "aadi",
-   "lastVoteDate": "2026-12-02T02:06:34.084Z",
+   "lastVoteDate": "2026-12-02T21:41:58.893Z",
    "replies": [
     {
      "author": "Alex",
