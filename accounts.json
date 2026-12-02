@@ -68,6 +68,14 @@
    "iterations": 310000,
    "hash": "tbp51YnSGJSum60a7LB0iv9PBeHJZwoaBMUyRM40mRA=",
    "created": "2026-11-12T23:13:15.116Z"
+  },
+  "ansh the chunkchu": {
+   "name": "Ansh the Chunkchu",
+   "role": "editor",
+   "salt": "pRPB186T7sJujPyLO7EDGg==",
+   "iterations": 310000,
+   "hash": "XyIuKRJjje/DNXP74XRUPQ85Pv0VH1Nai4va4quIPNA=",
+   "created": "2026-12-02T20:03:05.850Z"
   }
  }
 }
