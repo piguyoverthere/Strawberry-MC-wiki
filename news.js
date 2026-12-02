@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "Hi Rishaan", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-hi-rishaan.html", summary: "Hi Rishaan" },
     { title: "[draft] Viaan Is gone Dec 4th", author: "unknown_person.123", date: "2026-12-02", href: "news-unknown-person-123-draft-viaan-is-gone-dec-4th.html", summary: "Viaan is gone away partying in india for a wedding" },
     { title: "Alex is not Krisppp", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-alex-is-not-krisppp.html", summary: "Alex is not Krispp" },
     { title: "Si is too Kirsp", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-si-is-too-kirsp.html", summary: "Si is getting krisp, si is stil being too kirsp, he is even more krisp then the the sun if it ws the most krisp possible. This is even his alphabet O B C T (or obesity) also si is a sucky cheez \nsi is more krisp the krispy fried krisp fried fry in his most krispp form and 10000x more krispp  he is s" },
