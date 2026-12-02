@@ -7853,7 +7853,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-01T22:31:06.272Z",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "disapprove",
+     "date": "2026-12-02T23:08:51.342Z"
+    }
+   },
    "edited": "2026-12-01T22:33:05.399Z",
    "editedBy": "Alex",
    "replies": [
@@ -7931,7 +7937,7 @@
      "date": "2026-12-02T23:08:39.951Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T23:08:29.823Z"
+   "lastVoteDate": "2026-12-02T23:08:51.342Z"
   },
   {
    "id": "idea-mx59zm09-4r4uj",
