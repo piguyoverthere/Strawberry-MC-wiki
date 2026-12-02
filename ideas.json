@@ -3276,9 +3276,14 @@
      "name": "Alex",
      "vote": "approve",
      "date": "2026-11-12T16:51:31.465Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "convince",
+     "date": "2026-12-02T23:17:44.461Z"
     }
    },
-   "lastVoteDate": "2026-11-20T16:31:39.971Z"
+   "lastVoteDate": "2026-12-02T23:17:44.461Z"
   },
   {
    "id": "idea-doc-56",
