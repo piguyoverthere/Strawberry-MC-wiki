@@ -2761,11 +2761,6 @@
      "vote": "approve",
      "source": "document"
     },
-    "aadi": {
-     "name": "Aadi",
-     "vote": "disapprove",
-     "source": "document"
-    },
     "alex": {
      "name": "Alex",
      "vote": "disapprove",
@@ -2782,7 +2777,7 @@
      "date": "2026-12-02T23:17:47.222Z"
     }
    },
-   "lastVoteDate": "2026-12-02T23:17:47.222Z",
+   "lastVoteDate": "2026-12-02T23:19:08.506Z",
    "replies": [
     {
      "author": "Alex",
