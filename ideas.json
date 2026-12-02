@@ -3357,11 +3357,6 @@
      "name": "Rishaan",
      "vote": "approve",
      "date": "2026-12-02T23:02:58.371Z"
-    },
-    "aadi": {
-     "name": "aadi",
-     "vote": "convince",
-     "date": "2026-12-02T23:03:50.603Z"
     }
    },
    "replies": [
@@ -3386,7 +3381,7 @@
      "date": "2026-12-02T23:04:17.016Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T23:03:50.603Z"
+   "lastVoteDate": "2026-12-02T23:07:21.834Z"
   },
   {
    "id": "idea-doc-60",
