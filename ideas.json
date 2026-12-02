@@ -6984,6 +6984,11 @@
      "name": "Caleb",
      "vote": "approve",
      "source": "document"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "approve",
+     "date": "2026-12-02T02:12:19.216Z"
     }
    },
    "formerTitles": [
@@ -7008,7 +7013,7 @@
      "date": "2026-11-23T17:00:16.284Z"
     }
    ],
-   "lastVoteDate": "2026-11-15T23:34:04.222Z"
+   "lastVoteDate": "2026-12-02T02:12:19.216Z"
   },
   {
    "id": "idea-doc-219",
