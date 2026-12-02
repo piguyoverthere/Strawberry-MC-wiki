@@ -339,6 +339,7 @@ const pages = [
     { title: "MUSHROOM Sighting", href: "news-ansh-the-chunkchu-mushroom-sighting.html", keywords: "mushroom sighting" },
     { title: "NO MORE RULES AADI", href: "news-eric-no-more-rules-aadi.html", keywords: "no more rules aadi" },
     { title: "Can I be Peace maker", href: "news-ansh-the-chunkchu-can-i-be-peace-maker.html", keywords: "can i be peace maker" },
+    { title: "People are making too many news articles", href: "news-anonymoose-people-are-making-too-many-news-articles.html", keywords: "people are making too many news articles" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
