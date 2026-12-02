@@ -2775,9 +2775,14 @@
      "name": "Rishaan",
      "vote": "convince",
      "date": "2026-12-02T23:17:47.222Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "disapprove",
+     "date": "2026-12-02T23:19:13.460Z"
     }
    },
-   "lastVoteDate": "2026-12-02T23:19:08.506Z",
+   "lastVoteDate": "2026-12-02T23:19:13.460Z",
    "replies": [
     {
      "author": "Alex",
