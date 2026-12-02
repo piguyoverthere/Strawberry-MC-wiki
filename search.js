@@ -337,6 +337,7 @@ const pages = [
     { title: "[draft] Viaan Is gone Dec 4th", href: "news-unknown-person-123-draft-viaan-is-gone-dec-4th.html", keywords: "viaan is gone wedding" },
     { title: "Hi Rishaan", href: "news-ansh-the-chunkchu-hi-rishaan.html", keywords: "hi rishaan" },
     { title: "MUSHROOM Sighting", href: "news-ansh-the-chunkchu-mushroom-sighting.html", keywords: "mushroom sighting" },
+    { title: "NO MORE RULES AADI", href: "news-eric-no-more-rules-aadi.html", keywords: "no more rules aadi" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
