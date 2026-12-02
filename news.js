@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "MUSHROOM Sighting", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-mushroom-sighting.html", summary: "Mushrooms have been found" },
     { title: "Hi Rishaan", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-hi-rishaan.html", summary: "Hi Rishaan" },
     { title: "[draft] Viaan Is gone Dec 4th", author: "unknown_person.123", date: "2026-12-02", href: "news-unknown-person-123-draft-viaan-is-gone-dec-4th.html", summary: "Viaan is gone away partying in india for a wedding" },
     { title: "Alex is not Krisppp", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-alex-is-not-krisppp.html", summary: "Alex is not Krispp" },
