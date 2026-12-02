@@ -655,10 +655,10 @@
    "steps": "Look at my chat",
    "area": "other",
    "status": "resolved",
-   "severity": "critical",
+   "severity": "minor",
    "reporter": "Sai",
    "reported": "2026-11-29T16:38:56.854Z",
-   "updated": "2026-11-30T19:46:18.282Z",
+   "updated": "2026-12-02T23:25:38.654Z",
    "comments": [
     {
      "author": "Sai",
@@ -683,6 +683,13 @@
      "field": "status",
      "from": "unresolved",
      "to": "resolved"
+    },
+    {
+     "author": "aadi",
+     "date": "2026-12-02T23:25:38.654Z",
+     "field": "severity",
+     "from": "critical",
+     "to": "minor"
     }
    ]
   },
