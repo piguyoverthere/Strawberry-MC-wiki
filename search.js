@@ -342,6 +342,7 @@ const pages = [
     { title: "People are making too many news articles", href: "news-anonymoose-people-are-making-too-many-news-articles.html", keywords: "people are making too many news articles" },
     { title: "Blank page", href: "page-z.html", keywords: "mojang" },
     { title: "[draft] I will not change my name", href: "news-unknown-person-123-draft-i-will-not-change-my-name.html", keywords: "i will not change my name" },
+    { title: "RIOT TIME", href: "news-sai-riot-time.html", keywords: "riot time" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.

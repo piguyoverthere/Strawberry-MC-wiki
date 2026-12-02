@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "RIOT TIME", author: "Sai", date: "2026-12-02", href: "news-sai-riot-time.html", summary: "(ERIC KEEPS ON SAYING THAT THIS IS HIS MOD JUST BECAUSE HE HAS CODING PERMITS. #1 ME (SAI) AND AADI WERE THE ONES WHO ORIGINALLY MADE THIS MOD IN THE FIRST PLACE AND ERIC IS JUST AND EXTRA SIDE OF FRIES THAT IS ON THE SIDE WHEREAS HE IS SAYING HE WAS THE OG CREATOR WHICH IS NOT TRUE IN ANY WAY" },
     { title: "[draft] I will not change my name", author: "unknown_person.123", date: "2026-12-02", href: "news-unknown-person-123-draft-i-will-not-change-my-name.html", summary: "" },
     { title: "People are making too many news articles", author: "[ANONYMOOSE]", date: "2026-12-02", href: "news-anonymoose-people-are-making-too-many-news-articles.html", summary: "Why are we doing this and not using THEADs and debates" },
     { title: "Can I be Peace maker", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-can-i-be-peace-maker.html", summary: "pleaz" },
