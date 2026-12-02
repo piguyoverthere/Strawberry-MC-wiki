@@ -1036,7 +1036,10 @@
      "date": "2026-12-02T18:29:11.818Z"
     }
    ],
-   "lastVoteDate": "2026-11-20T16:16:24.726Z"
+   "lastVoteDate": "2026-11-20T16:16:24.726Z",
+   "archived": true,
+   "archivedBy": "Alex",
+   "archivedDate": "2026-12-02T18:29:15.732Z"
   },
   {
    "id": "idea-doc-16",
