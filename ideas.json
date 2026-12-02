@@ -7829,7 +7829,14 @@
    "status": "",
    "source": "site",
    "created": "2026-12-02T20:11:22.939Z",
-   "votes": {}
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "approve",
+     "date": "2026-12-02T21:40:52.382Z"
+    }
+   },
+   "lastVoteDate": "2026-12-02T21:40:52.382Z"
   }
  ]
 }
