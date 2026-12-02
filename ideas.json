@@ -7132,9 +7132,14 @@
      "name": "Eric",
      "vote": "convince",
      "date": "2026-11-15T23:34:38.452Z"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "convince",
+     "date": "2026-12-02T02:12:51.540Z"
     }
    },
-   "lastVoteDate": "2026-11-15T23:34:38.452Z",
+   "lastVoteDate": "2026-12-02T02:12:51.541Z",
    "replies": [
     {
      "author": "Rishaan",
