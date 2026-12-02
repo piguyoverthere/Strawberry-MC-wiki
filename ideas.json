@@ -4028,14 +4028,21 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "convince",
+     "date": "2026-12-02T23:09:12.601Z"
+    }
+   },
    "replies": [
     {
      "author": "Rishaan",
      "text": "extra work no one cares",
      "date": "2026-12-02T23:09:03.864Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-02T23:09:12.601Z"
   },
   {
    "id": "idea-doc-92",
