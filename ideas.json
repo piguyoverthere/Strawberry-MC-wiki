@@ -6054,6 +6054,11 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-11-13T19:39:03.602Z"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "convince",
+     "date": "2026-12-02T02:08:13.996Z"
     }
    },
    "replies": [
@@ -6073,7 +6078,7 @@
      "date": "2026-12-02T02:08:11.393Z"
     }
    ],
-   "lastVoteDate": "2026-12-01T22:28:36.279Z"
+   "lastVoteDate": "2026-12-02T02:08:13.996Z"
   },
   {
    "id": "idea-doc-192",
