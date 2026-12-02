@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "Si is too Kirsp", author: "Ansh the Chunkchu", date: "2026-12-02", href: "news-ansh-the-chunkchu-si-is-too-kirsp.html", summary: "Si is getting krisp, si is stil being too kirsp, he is even more krisp then the the sun if it ws the most krisp possible. This is even his alphabet O B C T (or obesity) also si is a sucky cheez \nsi is more krisp the krispy fried krisp fried fry in his most krispp form and 10000x more krispp  he is s" },
     { title: "ALEX IS IN CANADA WHERE HE IS CRISPING AWAY", author: "Sai", date: "2026-11-29", href: "news-sai-alex-is-in-canada-where-he-is-crisping-away.html", summary: "Alex is crisping away because crispy fried fry the crispiest of them all went there recently and he goes there for his stinky hockey games every thursday. MAIN CONCLUSION IS ALEX WHY ARE WE BECOMING CRISPIER ON PURPOSE????????????????" },
     { title: "STOP POSTING RANDOM ****", author: "Eric", date: "2026-11-23", href: "news-eric-stop-posting-random.html", summary: "" },
     { title: "Happy News", author: "Rishaan", date: "2026-11-23", href: "news-rishaan-happy-news.html", summary: "happy news!!!!" },
