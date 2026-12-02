@@ -7836,7 +7836,21 @@
      "date": "2026-12-02T21:40:52.382Z"
     }
    },
-   "lastVoteDate": "2026-12-02T21:40:52.382Z"
+   "lastVoteDate": "2026-12-02T21:40:52.382Z",
+   "replies": [
+    {
+     "author": "Eric",
+     "text": "@Sai @aadi @Rishaan @unknown_person.123 @Chen_L",
+     "date": "2026-12-02T21:41:29.368Z",
+     "mentions": [
+      "unknown_person.123",
+      "Rishaan",
+      "Chen_L",
+      "aadi",
+      "Sai"
+     ]
+    }
+   ]
   }
  ]
 }
