@@ -3565,8 +3565,14 @@
      "name": "Alex",
      "vote": "approve",
      "source": "document"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "approve",
+     "date": "2026-12-02T23:04:04.021Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-02T23:04:04.021Z"
   },
   {
    "id": "idea-doc-69",
