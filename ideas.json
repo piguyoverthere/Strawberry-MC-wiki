@@ -7059,9 +7059,14 @@
      "name": "Alex",
      "vote": "convince",
      "date": "2026-12-02T02:11:40.454Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-03T17:02:19.856Z"
     }
    },
-   "lastVoteDate": "2026-12-02T02:11:40.454Z",
+   "lastVoteDate": "2026-12-03T17:02:19.856Z",
    "replies": [
     {
      "author": "Alex",
