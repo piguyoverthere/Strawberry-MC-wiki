@@ -7006,9 +7006,14 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-13T19:30:05.856Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-03T17:01:35.429Z"
     }
    },
-   "lastVoteDate": "2026-11-13T19:30:05.856Z"
+   "lastVoteDate": "2026-12-03T17:01:35.429Z"
   },
   {
    "id": "idea-doc-212",
