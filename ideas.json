@@ -6979,11 +6979,6 @@
    "status": "",
    "source": "document",
    "votes": {
-    "eric": {
-     "name": "Eric",
-     "vote": "approve",
-     "date": "2026-12-03T17:01:57.610Z"
-    },
     "theodore": {
      "name": "Theodore",
      "vote": "approve",
@@ -6995,7 +6990,7 @@
      "date": "2026-12-01T01:02:35.922Z"
     }
    },
-   "lastVoteDate": "2026-12-03T17:01:57.610Z",
+   "lastVoteDate": "2026-12-03T17:02:05.860Z",
    "replies": [
     {
      "author": "Sai",
