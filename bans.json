@@ -51,6 +51,18 @@
     "by": "Eric",
     "id": "warning-mx75kl3t",
     "date": "2026-12-03T06:07:28.985Z"
+   },
+   {
+    "type": "warn",
+    "name": "Sai",
+    "title": "hello",
+    "message": "you are admin now",
+    "style": "plain",
+    "icon": "ⓘ",
+    "showBy": true,
+    "by": "aadi",
+    "id": "warning-mx83lfsf",
+    "date": "2026-12-03T21:59:55.695Z"
    }
   ],
   "alex": [
@@ -124,6 +136,14 @@
     "note": "ep",
     "by": "Eric",
     "date": "2026-12-03T06:07:28.985Z"
+   },
+   {
+    "type": "warn",
+    "title": "hello",
+    "message": "you are admin now",
+    "note": "",
+    "by": "aadi",
+    "date": "2026-12-03T21:59:55.695Z"
    }
   ],
   "aadi": [
