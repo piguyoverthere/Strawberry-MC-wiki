@@ -6981,8 +6981,8 @@
    "votes": {
     "eric": {
      "name": "Eric",
-     "vote": "disapprove",
-     "date": "2026-12-03T17:01:49.268Z"
+     "vote": "approve",
+     "date": "2026-12-03T17:01:57.610Z"
     },
     "theodore": {
      "name": "Theodore",
@@ -6995,7 +6995,7 @@
      "date": "2026-12-01T01:02:35.922Z"
     }
    },
-   "lastVoteDate": "2026-12-03T17:01:49.268Z",
+   "lastVoteDate": "2026-12-03T17:01:57.610Z",
    "replies": [
     {
      "author": "Sai",
