@@ -8442,7 +8442,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-02T22:08:15.088Z",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-03T18:04:12.246Z"
+    }
+   },
    "replies": [
     {
      "author": "Rishaan",
@@ -8459,7 +8465,8 @@
      "text": "read the section on mushrooms parabola mode",
      "date": "2026-12-03T18:04:01.516Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-03T18:04:12.246Z"
   }
  ]
 }
