@@ -6548,7 +6548,14 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "approve",
+     "date": "2026-12-03T17:00:32.792Z"
+    }
+   },
+   "lastVoteDate": "2026-12-03T17:00:32.792Z"
   },
   {
    "id": "idea-doc-197",
