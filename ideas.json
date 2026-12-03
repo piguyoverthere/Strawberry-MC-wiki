@@ -5969,8 +5969,8 @@
     },
     "eric": {
      "name": "Eric",
-     "vote": "disapprove",
-     "date": "2026-12-01T17:53:47.128Z"
+     "vote": "approve",
+     "date": "2026-12-03T16:57:33.129Z"
     }
    },
    "replies": [
@@ -6006,7 +6006,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-01T17:53:47.128Z"
+   "lastVoteDate": "2026-12-03T16:57:33.129Z"
   },
   {
    "id": "idea-doc-176",
