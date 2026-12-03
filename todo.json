@@ -656,7 +656,11 @@
    "title": "Full guide to coding (Neoforge, MCreator, VSCode)",
    "notes": [
     "[UNRESOLVED] This page is incomplete."
-   ]
+   ],
+   "resolved": {
+    "by": "aadi",
+    "date": "2026-12-03T17:57:16.334Z"
+   }
   },
   {
    "file": "page-education-included-with-strawberrymc-bedrock-and-edu.html",
