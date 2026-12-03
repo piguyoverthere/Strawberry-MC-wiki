@@ -341,7 +341,7 @@ const pages = [
     { title: "Can I be Peace maker", href: "news-ansh-the-chunkchu-can-i-be-peace-maker.html", keywords: "can i be peace maker" },
     { title: "People are making too many news articles", href: "news-anonymoose-people-are-making-too-many-news-articles.html", keywords: "people are making too many news articles" },
     { title: "Blank page", href: "page-z.html", keywords: "mojang" },
-    { title: "[draft] I will not change my name", href: "news-unknown-person-123-draft-i-will-not-change-my-name.html", keywords: "i will not change my name" },
+    { title: "I will not change my name", href: "news-unknown-person-123-draft-i-will-not-change-my-name.html", keywords: "i will not change my name" },
     { title: "RIOT TIME", href: "news-sai-riot-time.html", keywords: "riot time" },
     { title: "RIOT II", href: "news-sai-riot-ii.html", keywords: "riot ii" },
     { title: "RIOT ३", href: "news-eric-the-foots-riot.html", keywords: "riot ३" },
