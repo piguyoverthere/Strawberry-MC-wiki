@@ -7104,8 +7104,8 @@
     },
     "eric": {
      "name": "Eric",
-     "vote": "approve",
-     "date": "2026-11-10T17:55:34.793Z"
+     "vote": "disapprove",
+     "date": "2026-12-03T17:02:43.991Z"
     },
     "sai": {
      "name": "Sai",
@@ -7162,7 +7162,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-01T01:03:05.845Z"
+   "lastVoteDate": "2026-12-03T17:02:43.991Z"
   },
   {
    "id": "idea-doc-214",
