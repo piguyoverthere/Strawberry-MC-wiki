@@ -6428,9 +6428,14 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-13T19:38:51.576Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-03T16:59:51.216Z"
     }
    },
-   "lastVoteDate": "2026-11-13T19:38:51.576Z"
+   "lastVoteDate": "2026-12-03T16:59:51.216Z"
   },
   {
    "id": "idea-doc-193",
