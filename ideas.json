@@ -6666,9 +6666,14 @@
      "name": "Eric",
      "vote": "disapprove",
      "date": "2026-12-03T17:01:00.743Z"
+    },
+    "alex": {
+     "name": "Alex",
+     "vote": "disapprove",
+     "date": "2026-12-03T17:01:25.420Z"
     }
    },
-   "lastVoteDate": "2026-12-03T17:01:00.743Z"
+   "lastVoteDate": "2026-12-03T17:01:25.420Z"
   },
   {
    "id": "idea-doc-203",
