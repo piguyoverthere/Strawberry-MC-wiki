@@ -343,7 +343,15 @@
    "mentions": [
     "Eric"
    ],
-   "replies": []
+   "replies": [
+    {
+     "id": "reply-mx89jk76-xs3hp",
+     "author": "Eric",
+     "text": "later",
+     "date": "2026-12-04T00:46:25.794Z",
+     "mentions": []
+    }
+   ]
   }
  ]
 }
