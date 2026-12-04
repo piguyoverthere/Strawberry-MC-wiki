@@ -263,6 +263,11 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-11-12T22:31:47.944Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-04T19:46:01.054Z"
     }
    },
    "replies": [
@@ -277,7 +282,7 @@
      "date": "2026-11-10T19:12:41.168Z"
     }
    ],
-   "lastVoteDate": "2026-11-12T22:31:47.944Z"
+   "lastVoteDate": "2026-12-04T19:46:01.054Z"
   },
   {
    "id": "idea-doc-5",
