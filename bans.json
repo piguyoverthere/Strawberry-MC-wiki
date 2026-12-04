@@ -182,6 +182,20 @@
     "id": "warning-mx9h6mu1",
     "date": "2026-12-04T21:08:05.785Z"
    }
+  ],
+  "theodore": [
+   {
+    "type": "warn",
+    "name": "Theodore",
+    "title": "Warning",
+    "message": "This website will be down on 12/4/2026 @ ~ 4:30 for a scheduled maitenence session. All commits will not be able to reach github but the site will still be in operation.",
+    "style": "red",
+    "icon": "⚠️",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mx9h73cc",
+    "date": "2026-12-04T21:08:27.179Z"
+   }
   ]
  },
  "record": {
@@ -340,6 +354,16 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T21:08:05.785Z"
+   }
+  ],
+  "theodore": [
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "This website will be down on 12/4/2026 @ ~ 4:30 for a scheduled maitenence session. All commits will not be able to reach github but the site will still be in operation.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-04T21:08:27.179Z"
    }
   ]
  }
