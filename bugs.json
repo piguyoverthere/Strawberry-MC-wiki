@@ -594,11 +594,11 @@
    "description": "Pressing approve for review mode changes or comment does not do anything and website is very laggy",
    "steps": "post stuff",
    "area": "wiki",
-   "status": "confirmed",
+   "status": "resolved",
    "severity": "critical",
    "reporter": "Eric",
    "reported": "2026-11-13T16:32:54.063Z",
-   "updated": "2026-12-02T23:23:29.266Z",
+   "updated": "2026-12-04T21:00:52.146Z",
    "comments": [
     {
      "author": "Rishaan",
@@ -613,6 +613,13 @@
      "field": "status",
      "from": "unresolved",
      "to": "confirmed"
+    },
+    {
+     "author": "Eric",
+     "date": "2026-12-04T21:00:52.146Z",
+     "field": "status",
+     "from": "confirmed",
+     "to": "resolved"
     }
    ]
   },
