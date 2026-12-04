@@ -3179,7 +3179,10 @@
         measureHeader();
         const headings = [...root.querySelectorAll("h2, h3")].filter((heading) => heading.textContent.trim());
         // On wide screens the list sits in a column on the left (tutorial pages have their own sidebar there)
-        document.documentElement.classList.toggle("wiki-side-toc", headings.length >= 3 && !/^tutorial-/.test(targetFile));
+        // The side column is for one thing at a time: with the Communications sidebar there, the page's
+        // own contents list stays above the page instead
+        document.documentElement.classList.toggle("wiki-side-toc",
+            headings.length >= 3 && !/^tutorial-/.test(targetFile) && !document.documentElement.classList.contains("wiki-comms"));
         if (headings.length < 3) {
             toc?.remove();
             toc = null;
@@ -5110,6 +5113,16 @@
         tutorialScript.src = "tutorial.js";
         tutorialScript.dataset.wikiInjected = "";
         document.body.append(tutorialScript);
+    }
+
+    // The Communications sidebar sits beside every page, so the wiki's pages and your channels are always
+    // one click away. Tutorial pages have their own sidebar, and the login and new-page screens stand alone.
+    if (!/^tutorial-/.test(targetFile) && !["login.html", "new-page.html", "404.html"].includes(currentPage)
+        && !document.querySelector('script[src$="communications.js"]')) {
+        const commsScript = document.createElement("script");
+        commsScript.src = "communications.js";
+        commsScript.dataset.wikiInjected = "";
+        document.body.append(commsScript);
     }
 
 

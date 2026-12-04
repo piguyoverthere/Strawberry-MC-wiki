@@ -4,11 +4,15 @@
 (() => {
     const app = document.querySelector("#communications-app");
     const store = window.wikiStore;
-    if (!app || !store) {
+    if (!store) {
         return;
     }
+    // On every other page only the sidebar is drawn, so the wiki's pages and your channels are always there.
+    // Picking a channel from one of those pages opens it on the Communications page.
+    const sidebarOnly = !app;
 
     const readKey = "strawberry-wiki-channels-read";
+    const here = decodeURIComponent(location.pathname).split("/").pop() || "index.html";
     const pages = [
         ["ideas.html", "Ideas"],
         ["discussions.html", "Threads & Debates"],
@@ -35,7 +39,7 @@
     let quoting = null;
     let accountNames = [];
     let openId = new URLSearchParams(location.hash.slice(1)).get("channel") || "";
-    let openThread = "";
+    let openThread = new URLSearchParams(location.hash.slice(1)).get("thread") || "";
     let loading = true;
 
     function element(tag, options = {}, ...children) {
@@ -56,6 +60,8 @@
     // data-wiki-injected keeps it out of the page when someone saves it.
     const hiddenKey = "strawberry-wiki-comms-sidebar-hidden";
     document.documentElement.classList.add("wiki-comms");
+    // The left edge belongs to this sidebar now, so a page's own contents list goes back above the page
+    document.documentElement.classList.remove("wiki-side-toc");
     const sidebarBox = element("aside", { className: "comms-sidebar", "aria-label": "Communications", "data-wiki-injected": true });
     const showButton = element("button", {
         type: "button", className: "comms-show-button", "data-wiki-injected": true, "aria-label": "Show the sidebar",
@@ -367,6 +373,10 @@
                     disabled: Boolean(channel.waiting),
                     "aria-current": channel.id === openId ? "true" : null,
                     onclick: () => {
+                        if (sidebarOnly) {
+                            location.href = `communications.html#${new URLSearchParams({ channel: channel.id })}`;
+                            return;
+                        }
                         openId = channel.id;
                         openThread = "";
                         quoting = null;
@@ -388,7 +398,7 @@
                 element("button", { type: "button", className: "comms-hide-button", title: "Hide the sidebar", "aria-label": "Hide the sidebar", text: "«", onclick: () => setHidden(true) })),
             element("h2", { className: "comms-heading", text: "Pages" }),
             element("ul", { className: "comms-pages" }, ...pages.map(([href, text]) =>
-                element("li", {}, element("a", { href, text })))),
+                element("li", {}, element("a", { href, text, "aria-current": href === here ? "page" : null })))),
             element("div", { className: "comms-channels-head" },
                 element("h2", { className: "comms-heading", text: "Channels" }),
                 signedIn ? element("button", { type: "button", className: "channel-add", title: "New channel", "aria-label": "New channel", text: "+", onclick: newChannel }) : null),
@@ -521,6 +531,10 @@
     // Threads under the open channel in the sidebar
     function threadList(channel) {
         const pick = (id) => {
+            if (sidebarOnly) {
+                location.href = `communications.html#${new URLSearchParams({ channel: channel.id, thread: id })}`;
+                return;
+            }
             openThread = id;
             quoting = null;
             render();
@@ -810,6 +824,10 @@
     }
 
     function render() {
+        if (sidebarOnly) {
+            sidebarBox.replaceChildren(...sidebar());
+            return;
+        }
         // A refresh in the background shouldn't move the cursor or jump the messages
         const box = app.querySelector(".channel-send textarea");
         const caret = box === document.activeElement ? { start: box.selectionStart, end: box.selectionEnd } : null;
