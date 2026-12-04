@@ -62,6 +62,47 @@
 
     const status = element("p", { className: "channel-status", role: "status" });
 
+    // Dropdowns go straight onto the page rather than inside the sidebar or the message list, which both
+    // scroll and would otherwise cut them off or hide them behind the page.
+    let openPopup = null;
+    function closePopup() {
+        if (!openPopup) return;
+        openPopup.box.remove();
+        openPopup.button.setAttribute("aria-expanded", "false");
+        openPopup = null;
+    }
+
+    // Opens one next to its button, flipping above it when there isn't room below
+    function showPopup(button, nodes, className = "") {
+        const wasMine = openPopup?.button === button;
+        closePopup();
+        if (wasMine) return;
+        const box = element("div", { className: `comms-popup${className ? ` ${className}` : ""}` }, ...nodes);
+        document.body.append(box);
+        const place = () => {
+            const at = button.getBoundingClientRect();
+            const width = box.offsetWidth;
+            const height = box.offsetHeight;
+            const left = Math.max(8, Math.min(at.right - width, window.innerWidth - width - 8));
+            const below = at.bottom + 4;
+            box.style.left = `${left}px`;
+            box.style.top = `${below + height > window.innerHeight - 8 ? Math.max(8, at.top - height - 4) : below}px`;
+        };
+        place();
+        button.setAttribute("aria-expanded", "true");
+        openPopup = { box, button, place };
+    }
+    document.addEventListener("click", (event) => {
+        if (!openPopup) return;
+        if (!openPopup.box.contains(event.target) && !openPopup.button.contains(event.target)) closePopup();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closePopup();
+    });
+    // Following the page would leave it stranded, so it just closes
+    window.addEventListener("scroll", closePopup, true);
+    window.addEventListener("resize", closePopup);
+
     // The sidebar sits beside the page, outside the editable content, the way the tutorial's contents do.
     // data-wiki-injected keeps it out of the page when someone saves it.
     const hiddenKey = "strawberry-wiki-comms-sidebar-hidden";
@@ -269,29 +310,22 @@
     // Everything about this one channel, in a dropdown by its name
     function channelMenu(channel, canStyle) {
         const canRun = isMine(channel) || store.isAdmin();
-        const items = element("div", { className: "channel-menu-items", hidden: true });
         const button = element("button", {
             type: "button", className: "channel-menu-button", "aria-haspopup": "true", "aria-expanded": "false",
             title: `Settings for ${channel.name}`, "aria-label": `Settings for ${channel.name}`,
             onclick: (event) => {
                 event.stopPropagation();
-                const open = items.hidden;
-                items.hidden = !open;
-                button.setAttribute("aria-expanded", String(open));
+                showPopup(button, buildItems());
             }
         }, element("span", { className: "comms-gear", "aria-hidden": "true", text: "⚙" }), element("span", { className: "channel-menu-caret", "aria-hidden": "true", text: "▾" }));
-        const close = () => {
-            items.hidden = true;
-            button.setAttribute("aria-expanded", "false");
-        };
         const item = (text, onclick, className = "") => element("button", {
             type: "button", className: `channel-menu-item${className ? ` ${className}` : ""}`, text,
             onclick: () => {
-                close();
+                closePopup();
                 onclick();
             }
         });
-        items.append(
+        const buildItems = () => [
             ...(isMine(channel) ? [item("New thread", () => newThread(channel))] : []),
             ...(canStyle ? [item("Icon and banner", () => editLook(channel))] : []),
             ...(canRun ? [item("Who's in it", () => editMembers(channel))] : []),
@@ -313,10 +347,9 @@
                 }, "channel-danger"),
             element("span", { className: "channel-menu-split" }),
             ...(canRun ? [item("Deleted threads…", () => showDeletedThreads(channel))] : []),
-            item("Wiki settings…", openSettings));
-        // Clicking anywhere else closes it
-        document.addEventListener("click", close);
-        return element("span", { className: "channel-menu" }, button, items);
+            item("Wiki settings…", openSettings)
+        ];
+        return element("span", { className: "channel-menu" }, button);
     }
 
     // Channels you've muted on this device: no count and no notification
@@ -342,30 +375,23 @@
 
     // The "…" by each thread, for whoever made the channel and for admins
     function threadMenu(channel, threadId, title) {
-        const items = element("div", { className: "message-menu-items", hidden: true });
         const button = element("button", {
             type: "button", className: "thread-menu-button", "aria-haspopup": "true", "aria-expanded": "false",
             title: `More for "${title}"`, "aria-label": `More for the thread "${title}"`, text: "⋯",
             onclick: (event) => {
                 event.stopPropagation();
-                const open = items.hidden;
-                items.hidden = !open;
-                button.setAttribute("aria-expanded", String(open));
+                showPopup(button, buildItems());
             }
         });
-        const close = () => {
-            items.hidden = true;
-            button.setAttribute("aria-expanded", "false");
-        };
         const item = (text, onclick, className = "") => element("button", {
             type: "button", className: `channel-menu-item${className ? ` ${className}` : ""}`, text,
             onclick: (event) => {
                 event.stopPropagation();
-                close();
+                closePopup();
                 onclick();
             }
         });
-        items.append(
+        const buildItems = () => [
             item("Rename thread", () => {
                 const box = element("input", { type: "text", maxlength: "80", value: title, required: true });
                 dialog("Rename this thread", [element("label", {}, "Thread title", box)], "Save", async (shut) => {
@@ -378,9 +404,9 @@
                 if (!window.confirm(`Delete the thread "${title}"? It's kept in the channel's archive, so you can bring it back.`)) return;
                 if (openThread === threadId) openThread = "";
                 act(() => store.deleteChannelThread(channel.id, threadId), "Thread deleted and archived.", channel.id);
-            }, "channel-danger"));
-        document.addEventListener("click", close);
-        return element("span", { className: "thread-menu" }, button, items);
+            }, "channel-danger")
+        ];
+        return element("span", { className: "thread-menu" }, button);
     }
 
     // Threads that were deleted; they sit in the channel's archive until someone brings one back
@@ -706,20 +732,19 @@
         const left = Object.entries(message.reactions || {});
         const press = (reaction) => act(() => store.toggleChannelReaction(channel.id, message.id, reaction, openThread), "", channel.id);
         // The faces are built when the + is pressed, not for every message: making them up front was slow
-        const picker = element("div", { className: "channel-reaction-picker", hidden: true });
+        const picker = element("span");
         const add = element("button", {
             type: "button", className: "channel-react-add", text: "+", title: "Add a reaction", "aria-label": "Add a reaction",
-            onclick: () => {
-                if (!picker.children.length) {
-                    picker.append(...store.reactionChoices.map(([reaction, face]) => element("button", {
-                        type: "button", className: "channel-reaction-choice", text: face, title: reaction,
-                        onclick: () => {
-                            picker.hidden = true;
-                            press(reaction);
-                        }
-                    })));
-                }
-                picker.hidden = !picker.hidden;
+            "aria-haspopup": "true", "aria-expanded": "false",
+            onclick: (event) => {
+                event.stopPropagation();
+                showPopup(add, store.reactionChoices.map(([reaction, face]) => element("button", {
+                    type: "button", className: "channel-reaction-choice", text: face, title: reaction,
+                    onclick: () => {
+                        closePopup();
+                        press(reaction);
+                    }
+                })), "comms-popup-faces");
             }
         });
         if (!left.length) return { row: null, add, picker };
@@ -737,37 +762,30 @@
 
     // The "…" by your own messages: react, change the words, or delete (which archives it)
     function ownMenu(channel, message, react) {
-        const items = element("div", { className: "message-menu-items", hidden: true });
         const button = element("button", {
             type: "button", className: "message-menu-button", "aria-haspopup": "true", "aria-expanded": "false",
             title: "More", "aria-label": "More for this message", text: "⋯",
             onclick: (event) => {
                 event.stopPropagation();
-                const open = items.hidden;
-                items.hidden = !open;
-                button.setAttribute("aria-expanded", String(open));
+                showPopup(button, buildItems());
             }
         });
-        const close = () => {
-            items.hidden = true;
-            button.setAttribute("aria-expanded", "false");
-        };
         const item = (text, onclick, className = "") => element("button", {
             type: "button", className: `channel-menu-item${className ? ` ${className}` : ""}`, text,
             onclick: () => {
-                close();
+                closePopup();
                 onclick();
             }
         });
-        items.append(
+        const buildItems = () => [
             item("Add a reaction", () => react.add.click()),
             item("Edit message", () => editMessage(channel, message)),
             item("Delete message", () => {
                 if (!window.confirm("Delete this message? It's kept in the channel's archive.")) return;
                 act(() => store.deleteChannelMessage(channel.id, message.id, openThread), "Message deleted and archived.", channel.id);
-            }, "channel-danger"));
-        document.addEventListener("click", close);
-        return element("span", { className: "message-menu" }, button, items);
+            }, "channel-danger")
+        ];
+        return element("span", { className: "message-menu" }, button);
     }
 
     function editMessage(channel, message) {
