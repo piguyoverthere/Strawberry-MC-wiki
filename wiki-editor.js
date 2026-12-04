@@ -4929,7 +4929,10 @@
     const liveMessages = 100;
     const channelArchivePath = (id) => `channel-archives/${String(id).replace(/[^a-z0-9-]/gi, "")}.json`;
     // A typing mark counts for this long, then disappears on its own without needing a save to clear it
-    const typingWindow = 25000;
+    const typingWindow = 45000;
+    // How often one person's "I've read this" can be saved for a channel. Without this, every message in a busy
+    // channel cost one save per person watching, which was most of the repository's commits.
+    const readWindow = 150000;
     // What this tab last wrote, so it doesn't write the same thing again
     const channelPresenceSent = new Map();
 
@@ -5898,9 +5901,14 @@
             const now = Date.now();
             const mark = channelPresenceSent.get(id) || {};
             const sayTyping = typing && now - (mark.typing || 0) > typingWindow - 5000;
-            const sayRead = read && read > (mark.read || "");
+            // The newest read time is kept and saved by the next one that gets through, so receipts catch up
+            const sayRead = Boolean(read) && read > (mark.read || "") && now - (mark.readAt || 0) > readWindow;
             if (!sayTyping && !sayRead) return false;
-            channelPresenceSent.set(id, { typing: sayTyping ? now : mark.typing, read: sayRead ? read : mark.read });
+            channelPresenceSent.set(id, {
+                typing: sayTyping ? now : mark.typing,
+                read: sayRead ? read : mark.read,
+                readAt: sayRead ? now : mark.readAt
+            });
             try {
                 await window.wikiStore.updateJson(channelPresenceFile, (data) => {
                     data.channels = data.channels || {};
