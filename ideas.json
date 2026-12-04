@@ -515,6 +515,11 @@
      "name": "Rishaan",
      "vote": "disapprove",
      "date": "2026-11-13T21:04:44.148Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "disapprove",
+     "date": "2026-12-04T19:46:39.430Z"
     }
    },
    "replies": [
@@ -564,7 +569,7 @@
      "date": "2026-12-03T21:55:16.092Z"
     }
    ],
-   "lastVoteDate": "2026-11-13T21:04:44.148Z"
+   "lastVoteDate": "2026-12-04T19:46:39.430Z"
   },
   {
    "id": "idea-doc-8",
