@@ -8525,9 +8525,16 @@
    "status": "",
    "source": "site",
    "created": "2026-12-04T17:50:11.216Z",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-04T18:03:26.689Z"
+    }
+   },
    "edited": "2026-12-04T17:50:52.861Z",
-   "editedBy": "Alex"
+   "editedBy": "Alex",
+   "lastVoteDate": "2026-12-04T18:03:26.689Z"
   }
  ]
 }
