@@ -107,7 +107,12 @@
      "id": "m-mx8j9msg-o0qp",
      "author": "Rishaan",
      "text": "tes test test test test",
-     "date": "2026-12-04T05:18:38.752Z"
+     "date": "2026-12-04T05:18:38.752Z",
+     "reactions": {
+      "beans": [
+       "eric"
+      ]
+     }
     }
    ],
    "threads": []
