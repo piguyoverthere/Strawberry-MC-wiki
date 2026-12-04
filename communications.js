@@ -178,11 +178,13 @@
 
     async function load(keepStatus = false) {
         try {
-            presence = await fetch(store.channelPresenceFile, { cache: "no-cache" })
+            const fresh = await store.readChannels();
+            // With the write server, typing and read marks come back with the channels; without it they're
+            // in their own file as before
+            presence = store.writeServerPresence() || await fetch(store.channelPresenceFile, { cache: "no-cache" })
                 .then((response) => response.ok ? response.json() : {})
                 .then((data) => data.channels || {})
                 .catch(() => presence);
-            const fresh = await store.readChannels();
             // Only let go of the open channel when a good read says it's really gone
             if (openId && !fresh.some((channel) => channel.id === openId) && channels.some((channel) => channel.id === openId)) {
                 openId = "";
@@ -1078,10 +1080,13 @@
         load();
         // Other people's messages turn up without reloading
         store.watchJson(store.channelsFile, () => load(true));
-        store.watchJson(store.channelPresenceFile, (data) => {
-            presence = data.channels || {};
-            render();
-        });
+        // Without the write server the marks live in a file of their own, so it's watched
+        if (!store.usingWriteServer()) {
+            store.watchJson(store.channelPresenceFile, (data) => {
+                presence = data.channels || {};
+                render();
+            });
+        }
         // Typing marks run out on their own, so the line clears itself without anyone saving
         setInterval(() => {
             if (document.querySelector(".channel-typing") || channels.some((channel) => typingNow(channel).length)) render();

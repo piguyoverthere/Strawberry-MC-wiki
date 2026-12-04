@@ -1,0 +1,21 @@
+# The wiki's write server. Deploy with:  npx wrangler deploy
+# See README.md next to this file for the full setup, including the two secrets.
+name = "strawberry-wiki-write-server"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+account_id = "36bede0208751c7a6ad444a248614267"
+
+[vars]
+REPO = "piguyoverthere/Strawberry-MC-wiki"
+BRANCH = "main"
+
+# Everything waiting is written to GitHub in one commit, once a minute
+[triggers]
+crons = ["* * * * *"]
+
+# Holds the chat waiting to be written, and the typing and read marks.
+# Make it once with:  npx wrangler kv namespace create WIKI
+# then paste the id it prints here.
+[[kv_namespaces]]
+binding = "WIKI"
+id = "PASTE_THE_KV_NAMESPACE_ID_HERE"

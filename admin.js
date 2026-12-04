@@ -685,6 +685,49 @@
         return section;
     }
 
+    // The write server (write-server/README.md): where it is, and the key it was given
+    let writeServerSection = element("section", { className: "admin-section" });
+    function renderWriteServer(info) {
+        const url = element("input", { type: "url", id: "write-server-url", placeholder: "https://…workers.dev", value: info?.url || "" });
+        const key = element("input", { type: "password", id: "write-server-key", autocomplete: "off", placeholder: info?.hasKey ? "unchanged" : "" });
+        const password = element("input", { type: "password", id: "write-server-password", autocomplete: "current-password" });
+        const note = element("p", { className: "controversy-status", role: "status" });
+        const save = element("button", {
+            type: "submit", className: "wiki-primary-button",
+            text: info?.url ? "Save" : "Turn it on"
+        });
+        return element("section", { className: "admin-section" },
+            element("h2", { text: "Write server" }),
+            element("p", {}, "Chat makes a lot of saves, and each one is a commit. The write server holds messages and writes them together once a minute, and keeps typing and read marks out of the repository entirely. Setting it up is in ",
+                element("code", { className: "consolas", text: "write-server/README.md" }), " in the repository."),
+            element("p", { className: "wiki-dialog-hint", text: info
+                ? (info.inUse ? "This browser is using it." : info.url ? "Set up, but this browser hasn't unlocked its key. Log in again with the wiki password." : "Not set up: chat writes straight to GitHub, a commit a message.")
+                : "Checking…" }),
+            element("form", {
+                className: "admin-password-form",
+                onsubmit: async (event) => {
+                    event.preventDefault();
+                    save.disabled = true;
+                    note.textContent = "Saving…";
+                    try {
+                        await store.setWriteServer(url.value, key.value, password.value);
+                        note.textContent = url.value.trim() ? "Saved. Chat goes through the write server now." : "Turned off. Chat writes straight to GitHub again.";
+                        writeServerSection = renderWriteServer(await store.readWriteServer());
+                        render();
+                    } catch (error) {
+                        note.textContent = `Could not save: ${error.message}`;
+                    }
+                    save.disabled = false;
+                }
+            },
+            element("label", { for: "write-server-url", text: "Address" }), url,
+            element("label", { for: "write-server-key", text: "Key (the server's WIKI_KEY)" }), key,
+            element("label", { for: "write-server-password", text: "Wiki password" }), password,
+            element("p", { className: "wiki-dialog-hint", text: "The key is kept locked with the wiki password, the same way the GitHub token is. Leave the address empty to turn the server off." }),
+            save),
+            note);
+    }
+
     let queue = element("section", { className: "admin-section" }, element("p", { text: "Loading the review queue…" }));
     let reviewSection = renderReviewPassword(false);
     const wikiPasswordSection = renderWikiPassword();
@@ -692,12 +735,18 @@
 
     function render() {
         // Sections that have nothing to show are null; leave them out (replaceChildren would print "null")
-        app.replaceChildren(...(store.isAdmin() ? [status, queue, renderAppeals(), renderResetRequests(), renderAccounts(), healthSection, wikiPasswordSection, reviewSection, emailSection] : [status, queue]).filter(Boolean));
+        app.replaceChildren(...(store.isAdmin() ? [status, queue, renderAppeals(), renderResetRequests(), renderAccounts(), healthSection, writeServerSection, wikiPasswordSection, reviewSection, emailSection] : [status, queue]).filter(Boolean));
     }
 
     Promise.all(store.isAdmin() ? [store.readAccounts(), store.hasReviewPassword(), renderQueue(), store.readEmailConfig(), store.readBans()] : [{}, false, renderQueue(), null, {}]).then(([data, reviewSet, queueSection, emailConfig, banList]) => {
         accounts = data.accounts || {};
         keepModeration(banList || {});
+        if (store.isAdmin()) store.readWriteServer().then((info) => {
+            writeServerSection = renderWriteServer(info);
+            render();
+        }).catch(() => {
+            // It just shows as not set up.
+        });
         if (store.isAdmin()) renderHealth().then((section) => {
             healthSection = section;
             render();

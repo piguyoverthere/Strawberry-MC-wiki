@@ -4820,13 +4820,77 @@
     }
 
     // The wiki password gives an admin or editor session, the review password a reviewer session
+    // The write server (write-server/README.md) takes the chat so it doesn't cost a commit per message.
+    // Its address is public; its key is kept locked with the wiki password, like the GitHub token, and is
+    // unlocked at the same moment. Without it, or if the server can't be reached, everything falls back to
+    // writing to GitHub from here exactly as before.
+    const writeServerFile = "write-server.json";
+    const writeKeyStorageKey = "strawberry-wiki-write-key";
+    let writeServerSettings = null;
+
+    async function loadWriteServer() {
+        if (writeServerSettings) return writeServerSettings;
+        try {
+            const response = await fetch(writeServerFile, { cache: "no-cache" });
+            writeServerSettings = response.ok ? await response.json() : {};
+        } catch {
+            writeServerSettings = {};
+        }
+        return writeServerSettings;
+    }
+
+    // { url, key } when this browser can use it, otherwise null
+    function writeServer() {
+        const key = readSession(writeKeyStorageKey);
+        const url = writeServerSettings?.url;
+        return url && key ? { url: url.replace(/\/$/, ""), key } : null;
+    }
+
+    // Asks it to do something; false means it couldn't, so the caller writes to GitHub itself
+    async function askWriteServer(path, body) {
+        await loadWriteServer();
+        const server = writeServer();
+        if (!server) return false;
+        try {
+            const response = await fetch(`${server.url}${path}`, {
+                method: body ? "POST" : "GET",
+                cache: "no-store",
+                headers: { "X-Wiki-Key": server.key, ...(body ? { "Content-Type": "application/json" } : {}) },
+                body: body ? JSON.stringify(body) : undefined
+            });
+            if (!response.ok) return false;
+            return await response.json();
+        } catch {
+            // It's asleep or unreachable; GitHub still works.
+            return false;
+        }
+    }
+
+    // Called with the wiki password once it's known, so the key is ready for this tab
+    async function unlockWriteServer(password, remember) {
+        const settings = await loadWriteServer();
+        if (!settings.url || !settings.key) return;
+        try {
+            const key = await decryptToken(settings.key, password);
+            (remember ? localStorage : sessionStorage).setItem(writeKeyStorageKey, key);
+        } catch {
+            // The key was locked with a different wiki password; chat just goes straight to GitHub.
+        }
+    }
+
+    // Read once at startup, so the pages know straight away whether the write server is in use
+    loadWriteServer();
+
     async function unlockEither(password) {
         sharedToken = sharedToken || await loadSharedToken();
         if (!sharedToken) {
             throw new Error("The wiki password has not been set up yet.");
         }
         try {
-            return { token: await decryptToken(sharedToken, password), kind: "wiki" };
+            const token = await decryptToken(sharedToken, password);
+            // Same password, so the write server's key comes free at the same moment
+            await unlockWriteServer(password, true);
+            return { token, kind: "wiki" };
         } catch {
             const reviewToken = await loadReviewToken();
             if (reviewToken) {
@@ -4935,6 +4999,8 @@
     const readWindow = 150000;
     // What this tab last wrote, so it doesn't write the same thing again
     const channelPresenceSent = new Map();
+    // Typing and read marks from the write server, kept from the last read
+    let serverPresence = null;
 
     // You're in a channel if you're a member; admins and operators can open any channel
     function channelMembership(channel) {
@@ -5624,6 +5690,13 @@
         channelMembership,
         // Every channel this account is in, newest activity first. Admins and operators see every channel.
         async readChannels() {
+            // The write server knows about messages that aren't committed yet, so it's asked first
+            const live = await askWriteServer("/state");
+            if (live) {
+                serverPresence = live.presence || {};
+                return (live.channels || []).filter((channel) => channelMembership(channel))
+                    .sort((a, b) => (lastChannelDate(b) || "").localeCompare(lastChannelDate(a) || ""));
+            }
             // Signed in, read it straight from GitHub: the published copy of the site can be a minute or two
             // behind, which would hide a channel or message that was just saved
             const token = readToken();
@@ -5664,10 +5737,21 @@
             }, channelCommit, { needsReview: false, dedupeKey: null });
         },
         // quote: { author, text, from } shown above the message. forwarded: where it was copied from.
-        postChannelMessage(id, text, threadId = "", extra = {}) {
+        async postChannelMessage(id, text, threadId = "", extra = {}) {
             const trimmed = String(text || "").trim();
             if (!trimmed && !extra.quote) throw new Error("Write something first.");
             if (trimmed.length > 4000) throw new Error("That message is too long.");
+            const me = readAccount();
+            if (!readToken() || !me) throw new Error("Log in first.");
+            // The write server holds it with everyone else's and writes them together, so a busy conversation
+            // costs one commit a minute instead of one a message
+            const message = {
+                id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+                author: me, text: trimmed, date: new Date().toISOString(),
+                ...(extra.quote ? { quote: { author: String(extra.quote.author || ""), text: String(extra.quote.text || "").slice(0, 300), from: String(extra.quote.from || "") } } : {}),
+                ...(extra.forwarded ? { forwarded: String(extra.forwarded).slice(0, 80) } : {})
+            };
+            if (await askWriteServer("/op", { op: "message", channelId: id, threadId, message })) return;
             return window.wikiStore.updateChannel(id, (channel, me) => {
                 const message = {
                     id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, author: me, text: trimmed, date: new Date().toISOString(),
@@ -5694,8 +5778,19 @@
         // The few reactions people can leave on a message
         reactionChoices,
         // Adds your name to that reaction, or takes it off if you already left it
-        toggleChannelReaction(id, messageId, reaction, threadId = "") {
+        async toggleChannelReaction(id, messageId, reaction, threadId = "") {
             if (!reactionChoices.some(([key]) => key === reaction)) throw new Error("That isn't one of the reactions.");
+            const mine = readAccount();
+            if (writeServer() && mine) {
+                // Whether this adds or removes is worked out here, from what the channel says now
+                const channels = await window.wikiStore.readChannels();
+                const channel = channels.find((item) => item.id === id);
+                const list = threadId
+                    ? (channel?.threads || []).find((thread) => thread.id === threadId)?.posts || []
+                    : channel?.messages || [];
+                const has = (list.find((item) => item.id === messageId)?.reactions?.[reaction] || []).includes(accountKey(mine));
+                if (await askWriteServer("/op", { op: "react", channelId: id, threadId, messageId, reaction, person: accountKey(mine), on: !has })) return;
+            }
             return window.wikiStore.updateChannel(id, (channel, me) => {
                 const list = threadId
                     ? (channel.threads || []).find((thread) => thread.id === threadId)?.posts || []
@@ -5892,6 +5987,9 @@
         // is written once per visit, so a conversation costs a handful of saves rather than one per keystroke.
         channelPresenceFile,
         typingWindow,
+        // Where the pages should read typing and read marks from
+        writeServerPresence: () => serverPresence,
+        usingWriteServer: () => Boolean(writeServer()),
         // typing: true while you're writing. read: the time of the newest message you've seen.
         // Returns true if anything was actually saved.
         async markChannelPresence(id, { typing = false, read = "" } = {}) {
@@ -5900,6 +5998,11 @@
             const key = accountKey(me);
             const now = Date.now();
             const mark = channelPresenceSent.get(id) || {};
+            // The write server keeps typing and read marks to itself: they never become commits
+            if (writeServer()) {
+                if (!typing && !read) return false;
+                return Boolean(await askWriteServer("/presence", { channelId: id, person: key, name: me, typing, read }));
+            }
             const sayTyping = typing && now - (mark.typing || 0) > typingWindow - 5000;
             // The newest read time is kept and saved by the next one that gets through, so receipts catch up
             const sayRead = Boolean(read) && read > (mark.read || "") && now - (mark.readAt || 0) > readWindow;
@@ -6259,6 +6362,37 @@
             }, `${name} appeals their ${what}`, { needsReview: false });
         },
         hasReviewPassword: async () => Boolean(await loadReviewToken()),
+        // The write server's address and key, for the Admin panel. The key is locked with the wiki password,
+        // the same way the GitHub token is, so it isn't sitting in the repository in the open.
+        async readWriteServer() {
+            writeServerSettings = null;
+            const settings = await loadWriteServer();
+            return { url: settings.url || "", hasKey: Boolean(settings.key), inUse: Boolean(writeServer()) };
+        },
+        async setWriteServer(url, key, wikiPassword) {
+            const token = requireAdmin();
+            await checkAccount(token);
+            const clean = String(url || "").trim().replace(/\/$/, "");
+            if (clean && !/^https:\/\/[^\s]+$/.test(clean)) throw new Error("The address should start with https://");
+            if (clean && !key) throw new Error("Put in the key you gave the server as WIKI_KEY.");
+            // Checked before saving, so a wrong password can't lock everyone out of the server
+            if (clean) await unlockEither(wikiPassword);
+            const settings = clean ? { url: clean, key: await encryptToken(String(key), wikiPassword) } : {};
+            const existing = await getRepositoryFile(token, writeServerFile);
+            await putRepositoryFile(token, writeServerFile, `${JSON.stringify(settings, null, 1)}\n`,
+                clean ? `${readAccount()} sets up the write server` : `${readAccount()} turns off the write server`, existing?.sha);
+            writeServerSettings = null;
+            if (clean) await unlockWriteServer(wikiPassword, true);
+            else {
+                for (const storage of [sessionStorage, localStorage]) {
+                    try {
+                        storage.removeItem(writeKeyStorageKey);
+                    } catch {
+                        // Nothing stored.
+                    }
+                }
+            }
+        },
         // Saves a copy of the GitHub token locked with the review password, so reviewers can register and log in
         async setReviewPassword(password) {
             const token = requireAdmin();
