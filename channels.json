@@ -192,6 +192,18 @@
     }
    ],
    "threads": []
+  },
+  {
+   "id": "channel-mx9brqvy-rj5x0",
+   "name": "private chat",
+   "by": "Eric",
+   "created": "2026-12-04T18:36:33.782Z",
+   "members": [
+    "eric",
+    "aadi"
+   ],
+   "messages": [],
+   "threads": []
   }
  ]
 }
