@@ -56,11 +56,6 @@
      "name": "unknown_person.123",
      "vote": "approve",
      "date": "2026-12-02T20:12:26.398Z"
-    },
-    "zafarphaseurliver": {
-     "name": "ZafarPhaseurliver",
-     "vote": "approve",
-     "date": "2026-12-04T19:40:54.305Z"
     }
    },
    "replies": [
@@ -95,7 +90,7 @@
      "date": "2026-12-02T22:55:55.245Z"
     }
    ],
-   "lastVoteDate": "2026-12-04T19:40:54.305Z"
+   "lastVoteDate": "2026-12-04T19:40:58.209Z"
   },
   {
    "id": "idea-doc-2",
