@@ -3888,8 +3888,23 @@ html.comms-sidebar-hidden .comms-show-button{
     list-style:none
 }
 .channel-message{
-    padding:8px 0;
+    padding:5px 0;
     border-bottom:1px solid #eef3f5
+}
+/* One person's messages inside two minutes read as one run */
+.channel-message.is-run{
+    padding-top:1px;
+    border-top:0
+}
+.channel-message:not(.is-run){
+    margin-top:4px
+}
+.channel-message.is-run + .channel-message.is-run,
+.channel-message.is-run{
+    border-bottom:0
+}
+.channel-message.is-run + .channel-message:not(.is-run){
+    border-top:1px solid #eef3f5
 }
 .channel-message.is-pending{
     opacity:.6
@@ -4236,13 +4251,16 @@ html[data-reduce-motion] .channel-typing-dots i{
     font-size:.9em
 }
 .channel-react-add{
-    padding:1px 7px;
+    padding:0 5px;
     border:1px dashed #c8ccd1;
-    border-radius:12px;
+    border-radius:10px;
     background:none;
-    color:#72777d;
+    color:#9aa0a6;
     cursor:pointer;
-    font:13px/1.5 Arial, Helvetica, sans-serif
+    font:11px/1.4 Arial, Helvetica, sans-serif
+}
+.channel-react-add:hover{
+    color:#54595d
 }
 .channel-reaction-picker{
     position:absolute;
@@ -4273,11 +4291,20 @@ html[data-reduce-motion] .channel-typing-dots i{
     background-color:#e4f4f8
 }
 .channel-actions{
+    position:relative;
     display:flex;
     gap:10px;
-    margin-top:3px;
+    align-items:center;
+    height:0;
+    overflow:visible;
     opacity:0;
     transition:opacity .12s
+}
+.channel-message:hover .channel-actions,
+.channel-message:focus-within .channel-actions{
+    height:auto;
+    margin-top:3px;
+    opacity:1
 }
 .channel-message:hover .channel-actions,
 .channel-message:focus-within .channel-actions{
@@ -4351,4 +4378,12 @@ html[data-reduce-motion] .channel-typing-dots i{
 .channel-menu-split{
     margin:4px 0;
     border-top:1px solid #e5e9ec
+}
+/* A message of yours that hasn't reached GitHub yet */
+.channel-message.is-pending .channel-text{
+    font-style:italic;
+    color:#54595d
+}
+.channel-message.is-pending{
+    opacity:1
 }

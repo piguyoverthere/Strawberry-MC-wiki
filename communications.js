@@ -32,6 +32,12 @@
     // Channels with a save still on its way to GitHub. A brand-new one is listed straight away under a
     // temporary id so you can see it waiting.
     const pending = new Map();
+    // Messages you've just sent, shown in italics straight away and dropped once GitHub has them.
+    // Keyed by channel and thread, so a thread's own box behaves like the main chat's.
+    const outgoing = new Map();
+    // Boxes with a send on its way, so the button stays off even when the panel is redrawn mid-send
+    const sendingNow = new Set();
+    const boxKey = (channelId, threadId) => `${channelId}|${threadId}`;
     // What you've typed but not sent, per channel and thread, so a refresh in the background doesn't lose it
     const drafts = new Map();
     const draftKey = () => `${openId}|${openThread}`;
@@ -98,7 +104,9 @@
     const key = (name) => String(name || "").trim().toLowerCase();
     const me = () => store.getAuthor();
     const isMine = (channel) => key(channel.by) === key(me());
-    const formatTime = (value) => new Date(value).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+    // One formatter, reused: building one per message made long channels slow to open
+    const timeFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" });
+    const formatTime = (value) => timeFormat.format(new Date(value));
 
     function readRead() {
         try {
@@ -417,20 +425,34 @@
         return ["all", ...names];
     }
 
-    function mentionsIn(channel, text) {
-        const found = [];
-        for (const name of mentionNames(channel).sort((a, b) => b.length - a.length)) {
-            const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            if (new RegExp(`(^|[^\\p{L}\\p{N}_])@${escaped}(?![\\p{L}\\p{N}_])`, "iu").test(text)) found.push(name);
-        }
-        return found;
+    // The patterns for one channel, worked out once and kept until its members change. Building these per
+    // message was what made a long channel or a thread switch feel slow.
+    const patternCache = new Map();
+    function patterns(channel) {
+        const stamp = `${channel.id}|${(channel.members || []).join(",")}|${accountNames.length}|${key(me())}`;
+        if (patternCache.get(channel.id)?.stamp === stamp) return patternCache.get(channel.id);
+        const names = mentionNames(channel);
+        const safe = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const longestFirst = [...names].sort((a, b) => b.length - a.length).map(safe).join("|");
+        const mine = [...new Set(["all", ...names.filter((name) => key(name) === key(me()))])].map(safe).join("|");
+        const made = {
+            stamp,
+            names,
+            all: longestFirst ? new RegExp(`(@(?:${longestFirst}))`, "giu") : null,
+            // Just the ones that mean you: @all or your own name
+            me: mine ? new RegExp(`(^|[^\\p{L}\\p{N}_])@(?:${mine})(?![\\p{L}\\p{N}_])`, "iu") : null
+        };
+        patternCache.set(channel.id, made);
+        return made;
     }
+
+    const aimsAtMe = (channel, text) => Boolean(patterns(channel).me?.test(text));
 
     // Marks each @name in a message that's already been drawn
     function showMentions(node, channel) {
-        const names = mentionNames(channel);
-        if (!names.length) return node;
-        const pattern = new RegExp(`(@(?:${names.sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}))`, "giu");
+        const pattern = patterns(channel).all;
+        if (!pattern) return node;
+        if (!node.textContent.includes("@")) return node;
         const parts = node.textContent.split(pattern);
         if (parts.length < 2) return node;
         node.replaceChildren(...parts.map((part, index) => index % 2
@@ -599,19 +621,25 @@
         const mineKey = key(me());
         const left = Object.entries(message.reactions || {});
         const press = (reaction) => act(() => store.toggleChannelReaction(channel.id, message.id, reaction, openThread), "", channel.id);
-        const picker = element("div", { className: "channel-reaction-picker", hidden: true },
-            ...store.reactionChoices.map(([reaction, face]) => element("button", {
-                type: "button", className: "channel-reaction-choice", text: face, title: reaction,
-                onclick: () => {
-                    picker.hidden = true;
-                    press(reaction);
-                }
-            })));
+        // The faces are built when the + is pressed, not for every message: making them up front was slow
+        const picker = element("div", { className: "channel-reaction-picker", hidden: true });
         const add = element("button", {
             type: "button", className: "channel-react-add", text: "+", title: "Add a reaction", "aria-label": "Add a reaction",
-            onclick: () => { picker.hidden = !picker.hidden; }
+            onclick: () => {
+                if (!picker.children.length) {
+                    picker.append(...store.reactionChoices.map(([reaction, face]) => element("button", {
+                        type: "button", className: "channel-reaction-choice", text: face, title: reaction,
+                        onclick: () => {
+                            picker.hidden = true;
+                            press(reaction);
+                        }
+                    })));
+                }
+                picker.hidden = !picker.hidden;
+            }
         });
-        return element("div", { className: "channel-reactions" },
+        if (!left.length) return { row: null, add, picker };
+        return { row: element("div", { className: "channel-reactions" },
             ...left.map(([reaction, people]) => {
                 const face = (store.reactionChoices.find(([name]) => name === reaction) || [, reaction])[1];
                 return element("button", {
@@ -620,14 +648,15 @@
                     title: people.join(", "),
                     onclick: () => press(reaction)
                 }, face, element("span", { className: "channel-reaction-count", text: String(people.length) }));
-            }),
-            add, picker);
+            })), add, picker };
     }
 
-    // Quote this message, or copy it into another channel
-    function messageActions(channel, message) {
+    // React, quote, or copy this message into another channel. One row, shown on hover, so a quiet
+    // message takes up only the lines it needs.
+    function messageActions(channel, message, react) {
         const others = channels.filter((item) => item.id !== channel.id);
         return element("div", { className: "channel-actions" },
+            react.add, react.picker,
             element("button", {
                 type: "button", className: "wiki-link-button", text: "Quote",
                 onclick: () => {
@@ -661,16 +690,26 @@
     function messageList(channel, messages, emptyText) {
         if (!messages.length) return element("p", { className: "comms-empty", text: emptyText });
         const lastMine = [...messages].reverse().find((message) => key(message.author) === key(me()));
-        return element("ol", { className: "channel-messages" }, ...messages.map((message) => {
+        // Messages from the same person inside two minutes stack together, the way a phone shows them
+        const runGap = 2 * 60000;
+        return element("ol", { className: "channel-messages" }, ...messages.map((message, index) => {
+            const before = messages[index - 1];
+            const sameRun = Boolean(before && key(before.author) === key(message.author)
+                && Date.parse(message.date) - Date.parse(before.date) < runGap
+                && !message.quote && !message.forwarded);
             const mine = key(message.author) === key(me());
             const seen = mine && message === lastMine ? readBy(channel, message) : [];
             // Only the newest message you sent carries a status, so the list stays readable
             const statusText = mine && message === lastMine
                 ? (message.pending ? "Sending…" : seen.length ? `Read by ${seen.join(", ")}` : "Delivered")
                 : "";
-            const aimedAtMe = !mine && mentionsIn(channel, message.text).some((name) => name === "all" || key(name) === key(me()));
-            return element("li", { className: `channel-message${message.pending ? " is-pending" : ""}${aimedAtMe ? " is-mention" : ""}` },
-                element("div", { className: "idea-meta" },
+            const aimedAtMe = !mine && aimsAtMe(channel, message.text);
+            const react = reactionRow(channel, message);
+            return element("li", {
+                className: `channel-message${message.pending ? " is-pending" : ""}${aimedAtMe ? " is-mention" : ""}${sameRun ? " is-run" : ""}`,
+                title: sameRun ? formatTime(message.date) : null
+            },
+                sameRun ? null : element("div", { className: "idea-meta" },
                     element("span", { className: "idea-author", text: message.author }),
                     " · ",
                     element("time", { datetime: message.date, text: formatTime(message.date) }),
@@ -681,8 +720,8 @@
                         element("span", { className: "channel-quote-text", text: message.quote.text }))
                     : null,
                 showMentions(element("div", { className: "channel-text", text: message.text }), channel),
-                reactionRow(channel, message),
-                message.pending ? null : messageActions(channel, message),
+                react.row,
+                message.pending ? null : messageActions(channel, message, react),
                 statusText ? element("div", { className: "channel-receipt", text: statusText }) : null);
         }));
     }
@@ -717,34 +756,46 @@
             suggestions.hidden = !names.length;
             suggestions.replaceChildren(...names.map((name) => element("button", { type: "button", text: `@${name}`, onclick: () => choose(name) })));
         };
-        const button = element("button", { type: "submit", className: "wiki-primary-button", text: "Send" });
+        const key = boxKey(channel.id, threadId);
+        const busy = sendingNow.has(key);
+        const button = element("button", { type: "submit", className: "wiki-primary-button", text: busy ? "Sending…" : "Send", disabled: busy });
         const form = element("form", {
             className: "channel-send",
             onsubmit: async (event) => {
                 event.preventDefault();
                 const text = input.value.trim();
-                if ((!text && !quoting) || button.disabled) return;
-                button.disabled = true;
+                // sendingNow outlives a redraw, so clicking again while the first is on its way does nothing
+                if ((!text && !quoting) || sendingNow.has(key)) return;
+                sendingNow.add(key);
                 suggestions.hidden = true;
-                pending.set(channel.id, (pending.get(channel.id) || 0) + 1);
-                render();
                 const quote = quoting;
+                // Yours shows straight away, in italics, before GitHub has heard about it
+                const mineNow = {
+                    id: `sending-${Date.now().toString(36)}`,
+                    author: me(),
+                    text,
+                    date: new Date().toISOString(),
+                    pending: true,
+                    ...(quote ? { quote } : {})
+                };
+                outgoing.set(key, [...(outgoing.get(key) || []), mineNow]);
+                input.value = "";
+                quoting = null;
+                drafts.delete(key);
+                render();
                 try {
                     await store.postChannelMessage(channel.id, text, threadId, quote ? { quote } : {});
-                    input.value = "";
-                    quoting = null;
-                    drafts.delete(`${channel.id}|${threadId}`);
-                    await load(true);
                     status.textContent = "";
                 } catch (error) {
                     status.textContent = `Couldn't send: ${error.message}`;
+                    // Put the words back so nothing is lost
+                    drafts.set(key, text);
+                    quoting = quote;
                 } finally {
-                    const left = (pending.get(channel.id) || 1) - 1;
-                    if (left > 0) pending.set(channel.id, left);
-                    else pending.delete(channel.id);
+                    outgoing.set(key, (outgoing.get(key) || []).filter((item) => item !== mineNow));
+                    sendingNow.delete(key);
                 }
-                button.disabled = false;
-                render();
+                await load(true);
             }
         }, input, button);
         // Says you're typing at most once per burst; the mark runs out by itself, so stopping costs nothing
@@ -817,7 +868,13 @@
             (thread ? (thread.posts || []).length : (channel.messages || []).length) >= store.liveMessages
                 ? olderButton(channel, thread ? thread.id : "")
                 : null,
-            messageList(channel, [...(older.get(`${channel.id}|${thread ? thread.id : ""}`) || []), ...(thread ? thread.posts || [] : channel.messages || [])],
+            messageList(channel, [
+                ...(older.get(`${channel.id}|${thread ? thread.id : ""}`) || []),
+                ...(thread ? thread.posts || [] : channel.messages || []),
+                // Still on their way; left out once the saved copy holds them
+                ...(outgoing.get(boxKey(channel.id, thread ? thread.id : "")) || [])
+                    .filter((waiting) => !(thread ? thread.posts || [] : channel.messages || []).some((saved) => saved.text === waiting.text && saved.author === waiting.author))
+            ],
                 thread ? "No replies in this thread yet." : "No messages yet. Say something."),
             typingLine(channel),
             sendBox(channel, thread ? thread.id : ""));
