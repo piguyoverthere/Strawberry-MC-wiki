@@ -666,13 +666,21 @@
    "description": "use the contents bar to go to page and it skips the heading",
    "steps": "go to page in the contents bar",
    "area": "wiki",
-   "status": "unresolved",
+   "status": "reviewing",
    "severity": "minor",
    "reporter": "Eric",
    "reported": "2026-11-13T19:38:47.122Z",
-   "updated": "2026-11-13T19:38:47.122Z",
+   "updated": "2026-12-04T21:02:47.483Z",
    "comments": [],
-   "history": []
+   "history": [
+    {
+     "author": "Eric",
+     "date": "2026-12-04T21:02:47.483Z",
+     "field": "status",
+     "from": "unresolved",
+     "to": "reviewing"
+    }
+   ]
   },
   {
    "id": "bug-20",
