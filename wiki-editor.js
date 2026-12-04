@@ -5176,7 +5176,10 @@
             if (Notification.permission !== "granted") return;
             for (const { channel, message } of fresh.slice(-3)) {
                 try {
-                    const note = new Notification(`${message.author} in #${channel.name}${message.thread ? ` · ${message.thread}` : ""}`, {
+                    // @all pings everyone in the channel; @name pings that person
+                    const name = readAccount();
+                    const pinged = new RegExp(`(^|[^\\p{L}\\p{N}_])@(all|${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}\\p{N}_])`, "iu").test(message.text);
+                    const note = new Notification(`${pinged ? "@ " : ""}${message.author} in #${channel.name}${message.thread ? ` · ${message.thread}` : ""}`, {
                         body: message.text.slice(0, 160),
                         tag: `${channel.id}-${message.id}`
                     });
@@ -5593,7 +5596,12 @@
         channelMembership,
         // Every channel this account is in, newest activity first. Admins and operators see every channel.
         async readChannels() {
-            const data = await fetch(channelsFile, { cache: "no-cache" }).then((response) => response.ok ? response.json() : {}).catch(() => ({}));
+            // Signed in, read it straight from GitHub: the published copy of the site can be a minute or two
+            // behind, which would hide a channel or message that was just saved
+            const token = readToken();
+            const data = token
+                ? await getRepositoryFile(token, channelsFile).then((file) => JSON.parse(file?.text || "{}"), () => ({})).catch(() => ({}))
+                : await fetch(channelsFile, { cache: "no-cache" }).then((response) => response.ok ? response.json() : {}).catch(() => ({}));
             return (data.channels || []).filter((channel) => channelMembership(channel))
                 .sort((a, b) => (lastChannelDate(b) || "").localeCompare(lastChannelDate(a) || ""));
         },
@@ -5657,8 +5665,28 @@
             const threadId = `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
             return window.wikiStore.updateChannel(id, (channel, me) => {
                 if (accountKey(channel.by) !== accountKey(me)) throw new Error("Only the person who made this channel can add threads.");
+                // Guards against a double click making the same thread twice
+                if ((channel.threads || []).some((thread) => thread.title.toLowerCase() === trimmed.slice(0, 80).toLowerCase())) {
+                    throw new Error(`There's already a thread called "${trimmed.slice(0, 80)}" in this channel.`);
+                }
                 (channel.threads = channel.threads || []).push({ id: threadId, title: trimmed.slice(0, 80), by: me, date: new Date().toISOString(), posts: [] });
             }).then(() => threadId);
+        },
+        // The channel's own icon (a letter or emoji) and banner colour, set by whoever made it or an admin
+        setChannelLook(id, { icon, banner } = {}) {
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) throw new Error("Only the person who made this channel, or an admin, can change how it looks.");
+                if (icon !== undefined) {
+                    const clean = String(icon).trim().slice(0, 4);
+                    if (clean) channel.icon = clean;
+                    else delete channel.icon;
+                }
+                if (banner !== undefined) {
+                    const clean = String(banner).trim();
+                    if (/^#[0-9a-f]{6}$/i.test(clean)) channel.banner = clean;
+                    else delete channel.banner;
+                }
+            });
         },
         setChannelMembers(id, members) {
             return window.wikiStore.updateChannel(id, (channel, me) => {

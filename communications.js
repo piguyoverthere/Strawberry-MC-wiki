@@ -25,6 +25,12 @@
     // Older messages fetched from a channel's archive, kept per channel while the page is open
     const older = new Map();
     let loadingOlder = false;
+    // Channels with a save still on its way to GitHub. A brand-new one is listed straight away under a
+    // temporary id so you can see it waiting.
+    const pending = new Map();
+    // What you've typed but not sent, per channel and thread, so a refresh in the background doesn't lose it
+    const drafts = new Map();
+    const draftKey = () => `${openId}|${openThread}`;
     let accountNames = [];
     let openId = new URLSearchParams(location.hash.slice(1)).get("channel") || "";
     let openThread = "";
@@ -43,6 +49,44 @@
     }
 
     const status = element("p", { className: "channel-status", role: "status" });
+
+    // The sidebar sits beside the page, outside the editable content, the way the tutorial's contents do.
+    // data-wiki-injected keeps it out of the page when someone saves it.
+    const hiddenKey = "strawberry-wiki-comms-sidebar-hidden";
+    document.documentElement.classList.add("wiki-comms");
+    const sidebarBox = element("aside", { className: "comms-sidebar", "aria-label": "Communications", "data-wiki-injected": true });
+    const showButton = element("button", {
+        type: "button", className: "comms-show-button", "data-wiki-injected": true, "aria-label": "Show the sidebar",
+        onclick: () => setHidden(false)
+    }, "☰ Channels");
+    const header = document.querySelector(".site-header");
+    (header || document.body.firstChild)?.after?.(sidebarBox);
+    if (!sidebarBox.isConnected) document.body.prepend(sidebarBox);
+    document.body.append(showButton);
+
+    // The column starts below the sticky header, so it needs the header's height
+    function measureHeader() {
+        const height = header ? Math.round(header.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty("--comms-top", `${height}px`);
+    }
+    measureHeader();
+    window.addEventListener("resize", measureHeader);
+    window.addEventListener("load", measureHeader);
+
+    function setHidden(hidden) {
+        document.documentElement.classList.toggle("comms-sidebar-hidden", hidden);
+        try {
+            if (hidden) localStorage.setItem(hiddenKey, "1");
+            else localStorage.removeItem(hiddenKey);
+        } catch {
+            // Storage blocked; it just opens again next time.
+        }
+    }
+    try {
+        if (localStorage.getItem(hiddenKey)) setHidden(true);
+    } catch {
+        // Storage blocked.
+    }
     const key = (name) => String(name || "").trim().toLowerCase();
     const me = () => store.getAuthor();
     const isMine = (channel) => key(channel.by) === key(me());
@@ -80,8 +124,13 @@
                 .then((response) => response.ok ? response.json() : {})
                 .then((data) => data.channels || {})
                 .catch(() => presence);
-            channels = await store.readChannels();
-            if (openId && !channels.some((channel) => channel.id === openId)) openId = "";
+            const fresh = await store.readChannels();
+            // Only let go of the open channel when a good read says it's really gone
+            if (openId && !fresh.some((channel) => channel.id === openId) && channels.some((channel) => channel.id === openId)) {
+                openId = "";
+                openThread = "";
+            }
+            channels = fresh;
             if (!keepStatus) status.textContent = "";
         } catch (error) {
             status.textContent = `Couldn't load your channels: ${error.message}`;
@@ -90,14 +139,25 @@
         render();
     }
 
-    async function act(work, done) {
+    // id marks that channel as waiting to be committed while the save runs
+    async function act(work, done, id = "") {
         status.textContent = "Saving…";
+        if (id) {
+            pending.set(id, (pending.get(id) || 0) + 1);
+            render();
+        }
         try {
             await work();
             await load(true);
             status.textContent = done || "";
         } catch (error) {
             status.textContent = `Couldn't save: ${error.message}`;
+        } finally {
+            if (id) {
+                const left = (pending.get(id) || 1) - 1;
+                if (left > 0) pending.set(id, left);
+                else pending.delete(id);
+            }
             render();
         }
     }
@@ -110,21 +170,27 @@
             box.close();
             box.remove();
         };
+        const submit = element("button", { type: "submit", className: "wiki-primary", text: submitLabel });
         const form = element("form", {
             method: "dialog",
             onsubmit: async (event) => {
                 event.preventDefault();
+                // One go at a time, so a double click can't save the same thing twice
+                if (submit.disabled) return;
+                submit.disabled = true;
                 try {
                     await onSubmit(close);
                 } catch (failure) {
                     error.textContent = failure.message;
+                } finally {
+                    submit.disabled = false;
                 }
             }
         },
         element("h2", { text: title }), ...body, error,
         element("div", { className: "wiki-dialog-actions" },
             element("button", { type: "button", text: "Cancel", onclick: close }),
-            element("button", { type: "submit", className: "wiki-primary", text: submitLabel })));
+            submit));
         box.append(form);
         document.body.append(box);
         box.showModal();
@@ -153,9 +219,21 @@
             picker.list,
             element("p", { className: "wiki-dialog-hint", text: "Messages are saved in the wiki's public GitHub repository. The site keeps them from everyone you haven't added, but they aren't secret from anyone who goes looking through GitHub, so don't put passwords or anything private in them." })
         ], "Create channel", async (close) => {
-            const id = await store.createChannel(name.value, picker.chosen());
+            const wanted = name.value.trim();
+            const members = picker.chosen();
+            if (!wanted) throw new Error("Give the channel a name.");
             close();
-            openId = id;
+            // Listed as pending while the save is on its way
+            const tempId = `new-${Date.now().toString(36)}`;
+            pending.set(tempId, wanted);
+            render();
+            let made = "";
+            try {
+                made = await store.createChannel(wanted, members);
+            } finally {
+                pending.delete(tempId);
+            }
+            openId = made;
             await act(() => Promise.resolve(), "Channel created.");
         });
     }
@@ -166,9 +244,23 @@
             element("p", { className: "wiki-dialog-hint", text: "Taking someone out stops them seeing the channel on the wiki, but they may have read it already." }),
             picker.list
         ], "Save", async (close) => {
-            await store.setChannelMembers(channel.id, picker.chosen());
             close();
-            await act(() => Promise.resolve(), "Saved who's in the channel.");
+            await act(() => store.setChannelMembers(channel.id, picker.chosen()), "Saved who's in the channel.", channel.id);
+        });
+    }
+
+    function editLook(channel) {
+        const icon = element("input", { type: "text", maxlength: "4", value: channel.icon || "", placeholder: "#" });
+        const banner = element("input", { type: "color", value: channel.banner || "#1b6b80" });
+        const clear = element("input", { type: "checkbox" });
+        dialog(`How ${channel.name} looks`, [
+            element("label", {}, "Icon (a letter or emoji)", icon),
+            element("label", {}, "Banner colour", banner),
+            element("label", { className: "wiki-checkbox" }, clear, " No banner"),
+            element("p", { className: "wiki-dialog-hint", text: "The icon shows beside the channel in the sidebar; the banner runs across the top of the channel." })
+        ], "Save", async (close) => {
+            close();
+            await act(() => store.setChannelLook(channel.id, { icon: icon.value, banner: clear.checked ? "" : banner.value }), "Saved how the channel looks.", channel.id);
         });
     }
 
@@ -178,22 +270,25 @@
             element("label", {}, "Thread title", title),
             element("p", { className: "wiki-dialog-hint", text: "A thread keeps one subject's messages together. Everyone in the channel can reply in it." })
         ], "Add thread", async (close) => {
-            const id = await store.addChannelThread(channel.id, title.value);
+            const wanted = title.value;
             close();
-            openThread = id;
-            await act(() => Promise.resolve(), "Thread added.");
+            await act(async () => { openThread = await store.addChannelThread(channel.id, wanted); }, "Thread added.", channel.id);
         });
     }
 
     // Sidebar ---------------------------------------------------------------------------------
     function sidebar() {
         const signedIn = store.isSignedIn();
-        const channelList = channels.map((channel) => {
-            const unread = unreadCount(channel);
+        // Channels being created show up straight away, marked as waiting
+        const waiting = [...pending.entries()].filter(([id]) => id.startsWith("new-")).map(([id, name]) => ({ id, name, waiting: true }));
+        const channelList = [...waiting, ...channels].map((channel) => {
+            const unread = channel.waiting ? 0 : unreadCount(channel);
+            const isWaiting = Boolean(channel.waiting || pending.get(channel.id));
             return element("li", {},
                 element("button", {
                     type: "button",
-                    className: `channel-link${channel.id === openId ? " is-current" : ""}`,
+                    className: `channel-link${channel.id === openId ? " is-current" : ""}${isWaiting ? " is-waiting" : ""}`,
+                    disabled: Boolean(channel.waiting),
                     "aria-current": channel.id === openId ? "true" : null,
                     onclick: () => {
                         openId = channel.id;
@@ -203,11 +298,17 @@
                         render();
                     }
                 },
-                element("span", { className: "channel-hash", "aria-hidden": "true", text: "#" }),
+                element("span", { className: "channel-hash", "aria-hidden": "true", text: channel.icon || "#", style: channel.banner ? `color:${channel.banner}` : null }),
                 element("span", { className: "channel-link-name", text: channel.name }),
-                unread ? element("span", { className: "channel-unread", text: String(unread), title: `${unread} new message${unread === 1 ? "" : "s"}` }) : null));
+                isWaiting ? element("span", { className: "channel-pending", text: "pending", title: "Waiting to be saved to GitHub" }) : null,
+                unread ? element("span", { className: "channel-unread", text: String(unread), title: `${unread} new message${unread === 1 ? "" : "s"}` }) : null),
+                // The open channel's threads sit under it
+                channel.id === openId && !channel.waiting ? threadList(channel) : null);
         });
-        return element("aside", { className: "comms-sidebar", "aria-label": "Communications" },
+        return [
+            element("div", { className: "comms-sidebar-head" },
+                element("a", { className: "comms-title", href: "communications.html", text: "Communications" }),
+                element("button", { type: "button", className: "comms-hide-button", title: "Hide the sidebar", "aria-label": "Hide the sidebar", text: "«", onclick: () => setHidden(true) })),
             element("h2", { className: "comms-heading", text: "Pages" }),
             element("ul", { className: "comms-pages" }, ...pages.map(([href, text]) =>
                 element("li", {}, element("a", { href, text })))),
@@ -219,7 +320,152 @@
                     ? element("ul", { className: "comms-channel-list" }, ...channelList)
                     : element("p", { className: "comms-empty", text: loading ? "Loading…" : "No channels yet. Press + to start one." }))
                 : element("p", { className: "comms-empty" },
-                    element("a", { href: store.loginHref(), text: "Log in" }), " to use channels."));
+                    element("a", { href: store.loginHref(), text: "Log in" }), " to use channels."),
+            element("div", { className: "comms-sidebar-foot" },
+                element("button", { type: "button", className: "comms-settings-button", title: "Settings", "aria-label": "Settings", onclick: openSettings },
+                    element("span", { className: "comms-gear", "aria-hidden": "true", text: "⚙" }),
+                    element("span", { text: "Settings" })))];
+    }
+
+    // "@all" pings everyone in the channel; "@name" pings that person. Names come from who's in the channel.
+    function mentionNames(channel) {
+        const names = (channel.members || []).map((member) =>
+            accountNames.find((name) => key(name) === member) || member);
+        return ["all", ...names];
+    }
+
+    function mentionsIn(channel, text) {
+        const found = [];
+        for (const name of mentionNames(channel).sort((a, b) => b.length - a.length)) {
+            const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            if (new RegExp(`(^|[^\\p{L}\\p{N}_])@${escaped}(?![\\p{L}\\p{N}_])`, "iu").test(text)) found.push(name);
+        }
+        return found;
+    }
+
+    // Marks each @name in a message that's already been drawn
+    function showMentions(node, channel) {
+        const names = mentionNames(channel);
+        if (!names.length) return node;
+        const pattern = new RegExp(`(@(?:${names.sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}))`, "giu");
+        const parts = node.textContent.split(pattern);
+        if (parts.length < 2) return node;
+        node.replaceChildren(...parts.map((part, index) => index % 2
+            ? element("span", { className: "wiki-mention", text: part })
+            : part));
+        return node;
+    }
+
+    // Settings overlay, opened from the gear at the bottom of the sidebar: how the wiki looks on this account,
+    // and, for admins, who has which role.
+    function openSettings() {
+        const look = store.readLook();
+        const body = [];
+        const choice = (name, label, options, fallback) => {
+            const row = element("div", { className: "comms-setting" }, element("span", { className: "comms-setting-label", text: label }));
+            const buttons = options.map(([value, text]) => element("button", {
+                type: "button",
+                className: `comms-choice${(look[name] || fallback) === value ? " is-current" : ""}`,
+                text,
+                onclick: async (event) => {
+                    for (const other of buttons) other.classList.toggle("is-current", other === event.currentTarget);
+                    look[name] = value;
+                    await store.setLook({ [name]: value });
+                }
+            }));
+            row.append(element("span", { className: "comms-choices" }, ...buttons));
+            body.push(row);
+        };
+        choice("theme", "Dark mode", [["light", "Light"], ["dark", "Dark"], ["system", "Match my device"]], "light");
+        choice("textSize", "Text size", [["normal", "Normal"], ["large", "Large"], ["larger", "Larger"]], "normal");
+        choice("font", "Font", [["sans", "Standard"], ["serif", "Serif"], ["readable", "Easier to read"]], "sans");
+        choice("width", "Page width", [["normal", "Normal"], ["wide", "Wide"], ["full", "Full"]], "normal");
+        const toggle = (name, label, fallback) => {
+            const box = element("input", { type: "checkbox", checked: look[name] === undefined ? fallback : Boolean(look[name]) });
+            box.addEventListener("change", () => store.setLook({ [name]: box.checked }));
+            body.push(element("label", { className: "wiki-checkbox comms-setting" }, box, ` ${label}`));
+        };
+        toggle("underlineLinks", "Underline links", false);
+        toggle("reduceMotion", "Less movement", false);
+
+        // Roles, for admins. Only a full admin can appoint or remove admins and operators.
+        const rolesBox = element("div", { className: "comms-roles" });
+        if (store.isAdmin()) {
+            body.push(element("h3", { className: "comms-setting-heading", text: "Member roles" }), rolesBox);
+            rolesBox.append(element("p", { className: "idea-meta", text: "Loading accounts…" }));
+            store.readAccounts().then((data) => {
+                const accounts = Object.entries(data.accounts || {}).sort(([, a], [, b]) => a.name.localeCompare(b.name));
+                rolesBox.replaceChildren(...accounts.map(([accountKey, account]) => {
+                    const role = account.role || "editor";
+                    const locked = !store.isFullAdmin() && ["admin", "operator"].includes(role);
+                    const note = element("span", { className: "idea-meta" });
+                    const select = element("select", { "aria-label": `Role of ${account.name}` },
+                        ...store.roles
+                            .filter((value) => store.isFullAdmin() || !["admin", "operator"].includes(value))
+                            .map((value) => element("option", { value, selected: value === role, text: value })));
+                    select.addEventListener("change", async () => {
+                        note.textContent = " saving…";
+                        try {
+                            const { said } = await store.setAccountRole(accountKey, select.value);
+                            note.textContent = ` ${said}`;
+                        } catch (error) {
+                            note.textContent = ` ${error.message}`;
+                            select.value = role;
+                        }
+                    });
+                    return element("div", { className: "comms-role-row" },
+                        element("span", { className: "comms-role-name", text: account.name }),
+                        locked ? element("span", { className: `idea-badge role-badge role-${role}`, text: role }) : select,
+                        note);
+                }));
+            }).catch((error) => {
+                rolesBox.replaceChildren(element("p", { className: "idea-meta", text: `Couldn't load accounts: ${error.message}` }));
+            });
+        }
+        body.push(element("p", { className: "wiki-dialog-hint" },
+            "These settings follow your account. More of them are on ",
+            element("a", { href: "profile.html#profile-settings", text: "your profile" }), "."));
+
+        const box = element("dialog", { className: "wiki-dialog comms-settings-dialog" });
+        const close = () => {
+            box.close();
+            box.remove();
+        };
+        box.append(element("button", { type: "button", className: "wiki-dialog-close", "aria-label": "Close", title: "Close (Esc)", text: "×", onclick: close }),
+            element("h2", { text: "Settings" }),
+            ...body,
+            element("div", { className: "wiki-dialog-actions" }, element("button", { type: "button", className: "wiki-primary", text: "Done", onclick: close })));
+        box.addEventListener("close", () => box.remove());
+        // Clicking the dimmed page around it closes it too
+        box.addEventListener("click", (event) => {
+            const edges = box.getBoundingClientRect();
+            if (event.target === box && (event.clientX < edges.left || event.clientX > edges.right || event.clientY < edges.top || event.clientY > edges.bottom)) close();
+        });
+        document.body.append(box);
+        box.showModal();
+    }
+
+    // Threads under the open channel in the sidebar
+    function threadList(channel) {
+        const pick = (id) => {
+            openThread = id;
+            render();
+        };
+        const row = (id, label, count) => element("li", {},
+            element("button", {
+                type: "button",
+                className: `thread-link${openThread === id ? " is-current" : ""}`,
+                "aria-current": openThread === id ? "true" : null,
+                onclick: () => pick(id)
+            },
+            element("span", { className: "thread-link-name", text: label }),
+            count === undefined ? null : element("span", { className: "thread-count", text: String(count) })));
+        return element("ul", { className: "channel-thread-list" },
+            row("", "Main chat", (channel.messages || []).length),
+            ...(channel.threads || []).map((thread) => row(thread.id, thread.title, (thread.posts || []).length)),
+            isMine(channel)
+                ? element("li", {}, element("button", { type: "button", className: "thread-add", text: "+ New thread", onclick: () => newThread(channel) }))
+                : null);
     }
 
     // Channel panel ---------------------------------------------------------------------------
@@ -270,12 +516,13 @@
             const statusText = mine && message === lastMine
                 ? (message.pending ? "Sending…" : seen.length ? `Read by ${seen.join(", ")}` : "Delivered")
                 : "";
-            return element("li", { className: `channel-message${message.pending ? " is-pending" : ""}` },
+            const aimedAtMe = !mine && mentionsIn(channel, message.text).some((name) => name === "all" || key(name) === key(me()));
+            return element("li", { className: `channel-message${message.pending ? " is-pending" : ""}${aimedAtMe ? " is-mention" : ""}` },
                 element("div", { className: "idea-meta" },
                     element("span", { className: "idea-author", text: message.author }),
                     " · ",
                     element("time", { datetime: message.date, text: formatTime(message.date) })),
-                element("div", { className: "channel-text", text: message.text }),
+                showMentions(element("div", { className: "channel-text", text: message.text }), channel),
                 statusText ? element("div", { className: "channel-receipt", text: statusText }) : null);
         }));
     }
@@ -289,7 +536,27 @@
     }
 
     function sendBox(channel, threadId) {
-        const input = element("textarea", { rows: "2", maxlength: "4000", placeholder: threadId ? "Reply in this thread…" : `Message ${channel.name}…`, "aria-label": "Your message" });
+        const input = element("textarea", { rows: "2", maxlength: "4000", placeholder: threadId ? "Reply in this thread…" : `Message ${channel.name}… type @ to ping someone`, "aria-label": "Your message" });
+        input.value = drafts.get(`${channel.id}|${threadId}`) || "";
+        // Names offered while typing "@na"; @all pings everyone in the channel
+        const suggestions = element("div", { className: "wiki-mention-list", hidden: true });
+        const typedName = () => input.value.slice(0, input.selectionStart).match(/(?:^|\s)@([^@\n]{0,24})$/);
+        const matching = () => {
+            const typed = typedName();
+            return typed ? mentionNames(channel).filter((name) => name.toLowerCase().startsWith(typed[1].toLowerCase())).slice(0, 6) : [];
+        };
+        const choose = (name) => {
+            const before = input.value.slice(0, input.selectionStart).replace(/@([^@\n]{0,24})$/, `@${name} `);
+            input.value = before + input.value.slice(input.selectionStart);
+            input.selectionStart = input.selectionEnd = before.length;
+            input.focus();
+            suggestions.hidden = true;
+        };
+        const showSuggestions = () => {
+            const names = matching();
+            suggestions.hidden = !names.length;
+            suggestions.replaceChildren(...names.map((name) => element("button", { type: "button", text: `@${name}`, onclick: () => choose(name) })));
+        };
         const button = element("button", { type: "submit", className: "wiki-primary-button", text: "Send" });
         const form = element("form", {
             className: "channel-send",
@@ -298,29 +565,46 @@
                 const text = input.value.trim();
                 if (!text || button.disabled) return;
                 button.disabled = true;
+                suggestions.hidden = true;
+                pending.set(channel.id, (pending.get(channel.id) || 0) + 1);
+                render();
                 try {
                     await store.postChannelMessage(channel.id, text, threadId);
                     input.value = "";
+                    drafts.delete(`${channel.id}|${threadId}`);
                     await load(true);
                     status.textContent = "";
                 } catch (error) {
                     status.textContent = `Couldn't send: ${error.message}`;
+                } finally {
+                    const left = (pending.get(channel.id) || 1) - 1;
+                    if (left > 0) pending.set(channel.id, left);
+                    else pending.delete(channel.id);
                 }
                 button.disabled = false;
+                render();
             }
         }, input, button);
         // Says you're typing at most once per burst; the mark runs out by itself, so stopping costs nothing
         input.addEventListener("input", () => {
+            drafts.set(`${channel.id}|${threadId}`, input.value);
             if (input.value.trim()) store.markChannelPresence(channel.id, { typing: true });
+            showSuggestions();
         });
         // Enter sends, Shift+Enter starts a new line
         input.addEventListener("keydown", (event) => {
+            if (event.key === "Tab" && !suggestions.hidden && matching().length) {
+                event.preventDefault();
+                choose(matching()[0]);
+                return;
+            }
+            if (event.key === "Escape") suggestions.hidden = true;
             if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
                 form.requestSubmit();
             }
         });
-        return form;
+        return element("div", { className: "channel-send-area" }, suggestions, form);
     }
 
     function panel() {
@@ -342,12 +626,18 @@
         const members = (channel.members || []).length;
         const thread = openThread ? (channel.threads || []).find((item) => item.id === openThread) : null;
         const visiting = !(channel.members || []).includes(key(me()));
+        const canStyle = isMine(channel) || store.isAdmin();
         return element("section", { className: "comms-panel" },
+            channel.banner || channel.icon
+                ? element("div", { className: "channel-banner", style: `background-color:${channel.banner || "#1b6b80"}` },
+                    element("span", { className: "channel-banner-icon", "aria-hidden": "true", text: channel.icon || "#" }),
+                    element("span", { className: "channel-banner-name", text: channel.name }))
+                : null,
             element("div", { className: "channel-head" },
                 element("h2", { className: "channel-title" },
-                    element("span", { className: "channel-hash", "aria-hidden": "true", text: "#" }), channel.name),
+                    element("span", { className: "channel-hash", "aria-hidden": "true", text: channel.icon || "#" }), channel.name),
                 element("span", { className: "channel-tools" },
-                    isMine(channel) ? element("button", { type: "button", text: "New thread", onclick: () => newThread(channel) }) : null,
+                    canStyle ? element("button", { type: "button", text: "Appearance", onclick: () => editLook(channel) }) : null,
                     isMine(channel) || store.isAdmin() ? element("button", { type: "button", text: "Members", onclick: () => editMembers(channel) }) : null,
                     isMine(channel) || store.isAdmin()
                         ? element("button", { type: "button", className: "channel-danger", text: "Delete", onclick: () => {
@@ -363,21 +653,8 @@
             element("p", { className: "idea-meta channel-members" },
                 `Started by ${channel.by} · ${members} ${members === 1 ? "person" : "people"}: ${(channel.members || []).join(", ")}`,
                 visiting ? element("span", { className: "channel-visiting", text: " · you're seeing this as an admin, not a member" }) : null),
-            (channel.threads || []).length
-                ? element("div", { className: "channel-threads" },
-                    element("button", {
-                        type: "button", className: `channel-thread-tab${thread ? "" : " is-current"}`, text: "Main chat",
-                        onclick: () => { openThread = ""; render(); }
-                    }),
-                    ...(channel.threads || []).map((item) => element("button", {
-                        type: "button",
-                        className: `channel-thread-tab${thread?.id === item.id ? " is-current" : ""}`,
-                        text: `${item.title} (${(item.posts || []).length})`,
-                        onclick: () => { openThread = item.id; render(); }
-                    })))
-                : null,
             thread
-                ? element("p", { className: "idea-meta", text: `Thread started by ${thread.by} on ${formatTime(thread.date)}` })
+                ? element("p", { className: "idea-meta channel-thread-head", text: `Thread "${thread.title}" · started by ${thread.by} on ${formatTime(thread.date)}` })
                 : null,
             // A full list means older ones went to the archive
             (thread ? (thread.posts || []).length : (channel.messages || []).length) >= store.liveMessages
@@ -390,10 +667,24 @@
     }
 
     function render() {
+        // A refresh in the background shouldn't move the cursor or jump the messages
+        const box = app.querySelector(".channel-send textarea");
+        const caret = box === document.activeElement ? { start: box.selectionStart, end: box.selectionEnd } : null;
+        const list = app.querySelector(".channel-messages");
+        const atBottom = list ? list.scrollTop + list.clientHeight >= list.scrollHeight - 30 : true;
+        const scrolled = list ? list.scrollTop : 0;
+        sidebarBox.replaceChildren(...sidebar());
         app.replaceChildren(
             element("p", { className: "wiki-dialog-hint comms-intro", text: "Everything on the wiki people talk through. Channels are private group chats: only the people added to one can see it on the wiki." }),
             status,
-            element("div", { className: "comms-layout" }, sidebar(), panel()));
+            panel());
+        const freshList = app.querySelector(".channel-messages");
+        if (freshList) freshList.scrollTop = atBottom ? freshList.scrollHeight : scrolled;
+        const freshBox = app.querySelector(".channel-send textarea");
+        if (caret && freshBox) {
+            freshBox.focus({ preventScroll: true });
+            freshBox.setSelectionRange(caret.start, caret.end);
+        }
     }
 
     render();
