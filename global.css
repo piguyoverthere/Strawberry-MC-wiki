@@ -3820,20 +3820,8 @@ html.comms-sidebar-hidden .comms-show-button{
     justify-content:center;
     color:#54595d
 }
-.channel-head{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    align-items:center;
-    justify-content:space-between
-}
-.channel-title{
-    display:flex;
-    gap:6px;
-    align-items:center;
-    margin:0;
-    border:0
-}
+
+
 .channel-tools{
     display:flex;
     flex-wrap:wrap;
@@ -3852,10 +3840,7 @@ html.comms-sidebar-hidden .comms-show-button{
     border-color:#d33;
     color:#b3261e
 }
-.channel-members{
-    margin:2px 0 10px;
-    overflow-wrap:anywhere
-}
+
 .channel-visiting{
     color:#7a4b00
 }
@@ -3881,7 +3866,6 @@ html.comms-sidebar-hidden .comms-show-button{
     background-color:#d5ecf2
 }
 .channel-messages{
-    max-height:46vh;
     overflow-y:auto;
     margin:0;
     padding:0;
@@ -4068,11 +4052,7 @@ html[data-reduce-motion] .channel-typing-dots i{
     cursor:pointer;
     font:600 12px/1.2 Arial, Helvetica, sans-serif
 }
-.channel-thread-head{
-    margin:0 0 8px;
-    padding-bottom:8px;
-    border-bottom:1px solid #d5e5ea
-}
+
 .channel-message.is-mention{
     margin:0 -8px;
     padding-left:8px;
@@ -4087,21 +4067,65 @@ html[data-reduce-motion] .channel-typing-dots i{
     margin:6px 0 0
 }
 /* Channel banner, and the settings gear at the bottom of the sidebar */
-.channel-banner{
+/* One compact line: icon, name, who's in it, and the settings gear */
+.channel-head{
     display:flex;
     gap:10px;
     align-items:center;
-    margin:-14px -16px 12px;
-    padding:14px 16px;
+    margin:-14px -16px 10px;
+    padding:8px 16px;
+    border-bottom:1px solid #d5e5ea
+}
+.channel-head.has-banner{
+    border-bottom:0;
     border-radius:8px 8px 0 0;
     color:#ffffff
 }
-.channel-banner-icon{
-    font-size:1.6em
+.channel-head-icon{
+    font-size:1.4em;
+    line-height:1
 }
-.channel-banner-name{
-    font-size:1.2em;
-    font-weight:700
+.channel-head-text{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px 10px;
+    align-items:baseline
+}
+.channel-title{
+    margin:0;
+    border:0;
+    font-size:1.15em;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis
+}
+.channel-members{
+    font-size:.85em;
+    opacity:.85;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis
+}
+.channel-head.has-banner .channel-menu-button{
+    border-color:rgba(255, 255, 255, .6);
+    background-color:rgba(255, 255, 255, .15);
+    color:#ffffff
+}
+.channel-head.has-banner .channel-menu-caret{
+    color:rgba(255, 255, 255, .8)
+}
+/* The messages take whatever height is left */
+.comms-panel{
+    display:flex;
+    flex-direction:column;
+    min-height:min(74vh, 640px)
+}
+.channel-messages{
+    flex:1 1 auto;
+    min-height:140px
 }
 .comms-sidebar-foot{
     margin-top:16px;
@@ -4386,4 +4410,104 @@ html[data-reduce-motion] .channel-typing-dots i{
 }
 .channel-message.is-pending{
     opacity:1
+}
+/* Deleting a thread from the sidebar */
+.thread-row{
+    display:flex;
+    gap:2px;
+    align-items:center
+}
+.thread-menu{
+    position:relative;
+    flex:0 0 auto
+}
+.thread-menu-button{
+    padding:0 6px;
+    border:0;
+    border-radius:4px;
+    background:none;
+    color:#9aa0a6;
+    cursor:pointer;
+    font:15px/1.4 Arial, Helvetica, sans-serif;
+    opacity:0
+}
+.thread-row:hover .thread-menu-button,
+.thread-menu-button:focus,
+.thread-menu-button[aria-expanded="true"]{
+    opacity:1
+}
+.thread-menu-button:hover{
+    background-color:#e4f4f8;
+    color:#202122
+}
+.thread-menu .message-menu-items{
+    right:auto;
+    left:0
+}
+/* The "…" menu on your own messages, and the (edited) note */
+.channel-line{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    gap:4px
+}
+.channel-line .channel-text{
+    flex:1;
+    min-width:0
+}
+.channel-edited{
+    flex:0 0 auto;
+    align-self:flex-end;
+    color:#9aa0a6;
+    font-size:.78em
+}
+.message-menu{
+    position:relative;
+    flex:0 0 auto;
+    margin-left:auto
+}
+.message-menu-button{
+    padding:0 6px;
+    border:0;
+    border-radius:4px;
+    background:none;
+    color:#9aa0a6;
+    cursor:pointer;
+    font:15px/1.2 Arial, Helvetica, sans-serif;
+    opacity:0
+}
+.channel-message:hover .message-menu-button,
+.message-menu-button:focus,
+.message-menu-button[aria-expanded="true"]{
+    opacity:1
+}
+.message-menu-button:hover{
+    background-color:#eaecf0;
+    color:#202122
+}
+.message-menu-items{
+    position:absolute;
+    z-index:30;
+    top:calc(100% + 2px);
+    right:0;
+    display:flex;
+    flex-direction:column;
+    min-width:170px;
+    padding:4px 0;
+    border:1px solid #a2a9b1;
+    border-radius:6px;
+    background-color:#ffffff;
+    box-shadow:0 6px 16px rgba(0, 0, 0, .18)
+}
+.message-menu-items[hidden]{
+    display:none
+}
+/* Communications is an app page, so the page-writing tools are out of the way there */
+html.wiki-no-page-tools .wiki-editor-toolbar [data-action="edit"],
+html.wiki-no-page-tools .wiki-editor-toolbar [data-action="save"],
+html.wiki-no-page-tools .wiki-editor-toolbar [data-action="cancel"],
+html.wiki-no-page-tools .wiki-editor-toolbar [data-action="commit"],
+html.wiki-no-page-tools .wiki-editor-toolbar .wiki-more-menu,
+html.wiki-no-page-tools .wiki-history-button{
+    display:none
 }

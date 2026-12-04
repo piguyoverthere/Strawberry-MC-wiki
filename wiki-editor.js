@@ -1045,6 +1045,10 @@
         }
     }
 
+    // Communications is an app page, not something anyone writes, so the page-editing tools are hidden there
+    // (hidden rather than removed, so everything that refers to them still works)
+    if (currentPage === "communications.html") document.documentElement.classList.add("wiki-no-page-tools");
+
     const editButton = toolbar.querySelector('[data-action="edit"]');
     const saveButton = toolbar.querySelector('[data-action="save"]');
     const cancelButton = toolbar.querySelector('[data-action="cancel"]');
@@ -5740,6 +5744,123 @@
                 }
             });
         },
+        // Changing your own words. The message keeps an "edited" time so it can say so.
+        editChannelMessage(id, messageId, text, threadId = "") {
+            const trimmed = String(text || "").trim();
+            if (!trimmed) throw new Error("Write something first.");
+            if (trimmed.length > 4000) throw new Error("That message is too long.");
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                const list = threadId
+                    ? (channel.threads || []).find((thread) => thread.id === threadId)?.posts || []
+                    : channel.messages || [];
+                const message = list.find((item) => item.id === messageId);
+                if (!message) throw new Error("That message is no longer there.");
+                if (accountKey(message.author) !== accountKey(me)) throw new Error("You can only change your own messages.");
+                if (message.text === trimmed) return false;
+                message.text = trimmed;
+                message.edited = new Date().toISOString();
+            });
+        },
+        // Deleting a message keeps it too: it moves into the channel's archive, in one commit with channels.json
+        async deleteChannelMessage(id, messageId, threadId = "") {
+            const token = readToken();
+            const me = readAccount();
+            if (!token || !me) throw new Error("Log in first.");
+            await checkAccount(token);
+            const archive = await window.wikiStore.readChannelArchive(id);
+            await commitTogether(token, channelCommit, async () => {
+                const data = JSON.parse((await getRepositoryFile(token, channelsFile))?.text || "{}");
+                const channel = (data.channels || []).find((item) => item.id === id);
+                if (!channel) throw new Error("That channel no longer exists.");
+                const thread = threadId ? (channel.threads || []).find((item) => item.id === threadId) : null;
+                if (threadId && !thread) throw new Error("That thread no longer exists.");
+                const list = thread ? thread.posts || [] : channel.messages || [];
+                const message = list.find((item) => item.id === messageId);
+                if (!message) return [];
+                if (accountKey(message.author) !== accountKey(me) && !isAdminRole(readRole())) {
+                    throw new Error("You can only delete your own messages.");
+                }
+                archive.deletedMessages = archive.deletedMessages || [];
+                archive.deletedMessages.push({ ...message, thread: threadId || "", deleted: new Date().toISOString(), deletedBy: me });
+                const kept = list.filter((item) => item.id !== messageId);
+                if (thread) thread.posts = kept;
+                else channel.messages = kept;
+                return [
+                    { path: channelsFile, text: `${JSON.stringify(data, null, 1)}\n` },
+                    { path: channelArchivePath(id), text: `${JSON.stringify(archive, null, 1)}\n` }
+                ];
+            });
+        },
+        renameChannelThread(id, threadId, title) {
+            const trimmed = String(title || "").trim();
+            if (!trimmed) throw new Error("Give the thread a title.");
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) {
+                    throw new Error("Only the person who made this channel, or an admin, can rename a thread.");
+                }
+                const thread = (channel.threads || []).find((item) => item.id === threadId);
+                if (!thread) throw new Error("That thread no longer exists.");
+                if (thread.title === trimmed.slice(0, 80)) return false;
+                thread.title = trimmed.slice(0, 80);
+            });
+        },
+        // Deleting a thread keeps it: the whole thing, posts and all, moves into the channel's archive file
+        // under deletedThreads, in one commit with channels.json. restoreChannelThread puts it back.
+        async deleteChannelThread(id, threadId) {
+            const token = readToken();
+            const me = readAccount();
+            if (!token || !me) throw new Error("Log in first.");
+            await checkAccount(token);
+            const archive = await window.wikiStore.readChannelArchive(id);
+            await commitTogether(token, channelCommit, async () => {
+                const data = JSON.parse((await getRepositoryFile(token, channelsFile))?.text || "{}");
+                const channel = (data.channels || []).find((item) => item.id === id);
+                if (!channel) throw new Error("That channel no longer exists.");
+                if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) {
+                    throw new Error("Only the person who made this channel, or an admin, can delete a thread.");
+                }
+                const thread = (channel.threads || []).find((item) => item.id === threadId);
+                if (!thread) return [];
+                archive.deletedThreads = archive.deletedThreads || [];
+                archive.deletedThreads.push({
+                    ...thread,
+                    // Older posts of this thread were already in the archive; they travel with it
+                    posts: [...(archive.threads?.[threadId] || []), ...(thread.posts || [])],
+                    deleted: new Date().toISOString(),
+                    deletedBy: me
+                });
+                if (archive.threads) delete archive.threads[threadId];
+                channel.threads = (channel.threads || []).filter((item) => item.id !== threadId);
+                return [
+                    { path: channelsFile, text: `${JSON.stringify(data, null, 1)}\n` },
+                    { path: channelArchivePath(id), text: `${JSON.stringify(archive, null, 1)}\n` }
+                ];
+            });
+        },
+        async restoreChannelThread(id, threadId) {
+            const token = readToken();
+            const me = readAccount();
+            if (!token || !me) throw new Error("Log in first.");
+            await checkAccount(token);
+            const archive = await window.wikiStore.readChannelArchive(id);
+            await commitTogether(token, channelCommit, async () => {
+                const data = JSON.parse((await getRepositoryFile(token, channelsFile))?.text || "{}");
+                const channel = (data.channels || []).find((item) => item.id === id);
+                if (!channel) throw new Error("That channel no longer exists.");
+                if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) {
+                    throw new Error("Only the person who made this channel, or an admin, can bring a thread back.");
+                }
+                const kept = (archive.deletedThreads || []).find((item) => item.id === threadId);
+                if (!kept) return [];
+                archive.deletedThreads = archive.deletedThreads.filter((item) => item.id !== threadId);
+                const { deleted, deletedBy, ...thread } = kept;
+                (channel.threads = channel.threads || []).push(thread);
+                return [
+                    { path: channelsFile, text: `${JSON.stringify(data, null, 1)}\n` },
+                    { path: channelArchivePath(id), text: `${JSON.stringify(archive, null, 1)}\n` }
+                ];
+            });
+        },
         setChannelMembers(id, members) {
             return window.wikiStore.updateChannel(id, (channel, me) => {
                 if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) throw new Error("Only the person who made this channel can change who's in it.");
@@ -5815,12 +5936,12 @@
             const file = token
                 ? await getRepositoryFile(token, path).catch(() => null)
                 : await fetch(path, { cache: "no-cache" }).then((response) => response.ok ? response.text() : null).then((text) => text && { text }).catch(() => null);
-            if (!file) return { messages: [], threads: {} };
+            if (!file) return { messages: [], threads: {}, deletedThreads: [], deletedMessages: [] };
             try {
                 const data = JSON.parse(file.text);
-                return { messages: data.messages || [], threads: data.threads || {} };
+                return { messages: data.messages || [], threads: data.threads || {}, deletedThreads: data.deletedThreads || [], deletedMessages: data.deletedMessages || [] };
             } catch {
-                return { messages: [], threads: {} };
+                return { messages: [], threads: {}, deletedThreads: [], deletedMessages: [] };
             }
         },
         // Moves everything past the newest liveMessages into the archive, in one commit with channels.json.

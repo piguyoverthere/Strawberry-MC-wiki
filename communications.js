@@ -312,6 +312,7 @@
                     act(() => store.leaveChannel(channel.id), "You left the channel.");
                 }, "channel-danger"),
             element("span", { className: "channel-menu-split" }),
+            ...(canRun ? [item("Deleted threads…", () => showDeletedThreads(channel))] : []),
             item("Wiki settings…", openSettings));
         // Clicking anywhere else closes it
         document.addEventListener("click", close);
@@ -336,6 +337,87 @@
             localStorage.setItem(mutedKey, JSON.stringify([...list]));
         } catch {
             // Storage blocked; it just stays unmuted.
+        }
+    }
+
+    // The "…" by each thread, for whoever made the channel and for admins
+    function threadMenu(channel, threadId, title) {
+        const items = element("div", { className: "message-menu-items", hidden: true });
+        const button = element("button", {
+            type: "button", className: "thread-menu-button", "aria-haspopup": "true", "aria-expanded": "false",
+            title: `More for "${title}"`, "aria-label": `More for the thread "${title}"`, text: "⋯",
+            onclick: (event) => {
+                event.stopPropagation();
+                const open = items.hidden;
+                items.hidden = !open;
+                button.setAttribute("aria-expanded", String(open));
+            }
+        });
+        const close = () => {
+            items.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        };
+        const item = (text, onclick, className = "") => element("button", {
+            type: "button", className: `channel-menu-item${className ? ` ${className}` : ""}`, text,
+            onclick: (event) => {
+                event.stopPropagation();
+                close();
+                onclick();
+            }
+        });
+        items.append(
+            item("Rename thread", () => {
+                const box = element("input", { type: "text", maxlength: "80", value: title, required: true });
+                dialog("Rename this thread", [element("label", {}, "Thread title", box)], "Save", async (shut) => {
+                    const wanted = box.value;
+                    shut();
+                    await act(() => store.renameChannelThread(channel.id, threadId, wanted), "Thread renamed.", channel.id);
+                });
+            }),
+            item("Delete thread", () => {
+                if (!window.confirm(`Delete the thread "${title}"? It's kept in the channel's archive, so you can bring it back.`)) return;
+                if (openThread === threadId) openThread = "";
+                act(() => store.deleteChannelThread(channel.id, threadId), "Thread deleted and archived.", channel.id);
+            }, "channel-danger"));
+        document.addEventListener("click", close);
+        return element("span", { className: "thread-menu" }, button, items);
+    }
+
+    // Threads that were deleted; they sit in the channel's archive until someone brings one back
+    async function showDeletedThreads(channel) {
+        const body = element("div", { className: "comms-roles" }, element("p", { className: "idea-meta", text: "Loading…" }));
+        const box = element("dialog", { className: "wiki-dialog" });
+        const close = () => {
+            box.close();
+            box.remove();
+        };
+        box.append(
+            element("button", { type: "button", className: "wiki-dialog-close", "aria-label": "Close", title: "Close (Esc)", text: "×", onclick: close }),
+            element("h2", { text: `Deleted threads in ${channel.name}` }),
+            element("p", { className: "wiki-dialog-hint", text: "Deleting a thread doesn't throw it away: it's kept here with everything written in it." }),
+            body,
+            element("div", { className: "wiki-dialog-actions" }, element("button", { type: "button", className: "wiki-primary", text: "Done", onclick: close })));
+        box.addEventListener("close", () => box.remove());
+        document.body.append(box);
+        box.showModal();
+        try {
+            const archive = await store.readChannelArchive(channel.id);
+            const kept = archive.deletedThreads || [];
+            body.replaceChildren(...(kept.length
+                ? kept.map((thread) => element("div", { className: "comms-role-row" },
+                    element("span", { className: "comms-role-name" },
+                        element("strong", { text: thread.title }),
+                        element("span", { className: "idea-meta", text: ` ${(thread.posts || []).length} message${(thread.posts || []).length === 1 ? "" : "s"} · deleted by ${thread.deletedBy || "someone"}` })),
+                    element("button", {
+                        type: "button", text: "Bring it back",
+                        onclick: async () => {
+                            close();
+                            await act(() => store.restoreChannelThread(channel.id, thread.id), `"${thread.title}" is back.`, channel.id);
+                        }
+                    })))
+                : [element("p", { className: "idea-meta", text: "None have been deleted." })]));
+        } catch (error) {
+            body.replaceChildren(element("p", { className: "idea-meta", text: `Couldn't load them: ${error.message}` }));
         }
     }
 
@@ -561,7 +643,8 @@
             quoting = null;
             render();
         };
-        const row = (id, label, count) => element("li", {},
+        const canRun = isMine(channel) || store.isAdmin();
+        const row = (id, label, count) => element("li", { className: "thread-row" },
             element("button", {
                 type: "button",
                 className: `thread-link${openThread === id ? " is-current" : ""}`,
@@ -569,7 +652,8 @@
                 onclick: () => pick(id)
             },
             element("span", { className: "thread-link-name", text: label }),
-            count === undefined ? null : element("span", { className: "thread-count", text: String(count) })));
+            count === undefined ? null : element("span", { className: "thread-count", text: String(count) })),
+            id && canRun ? threadMenu(channel, id, label) : null);
         return element("ul", { className: "channel-thread-list" },
             row("", "Main chat", (channel.messages || []).length),
             ...(channel.threads || []).map((thread) => row(thread.id, thread.title, (thread.posts || []).length)),
@@ -651,6 +735,54 @@
             })), add, picker };
     }
 
+    // The "…" by your own messages: react, change the words, or delete (which archives it)
+    function ownMenu(channel, message, react) {
+        const items = element("div", { className: "message-menu-items", hidden: true });
+        const button = element("button", {
+            type: "button", className: "message-menu-button", "aria-haspopup": "true", "aria-expanded": "false",
+            title: "More", "aria-label": "More for this message", text: "⋯",
+            onclick: (event) => {
+                event.stopPropagation();
+                const open = items.hidden;
+                items.hidden = !open;
+                button.setAttribute("aria-expanded", String(open));
+            }
+        });
+        const close = () => {
+            items.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        };
+        const item = (text, onclick, className = "") => element("button", {
+            type: "button", className: `channel-menu-item${className ? ` ${className}` : ""}`, text,
+            onclick: () => {
+                close();
+                onclick();
+            }
+        });
+        items.append(
+            item("Add a reaction", () => react.add.click()),
+            item("Edit message", () => editMessage(channel, message)),
+            item("Delete message", () => {
+                if (!window.confirm("Delete this message? It's kept in the channel's archive.")) return;
+                act(() => store.deleteChannelMessage(channel.id, message.id, openThread), "Message deleted and archived.", channel.id);
+            }, "channel-danger"));
+        document.addEventListener("click", close);
+        return element("span", { className: "message-menu" }, button, items);
+    }
+
+    function editMessage(channel, message) {
+        const box = element("textarea", { rows: "3", maxlength: "4000" });
+        box.value = message.text;
+        dialog("Edit your message", [
+            element("label", {}, "Message", box),
+            element("p", { className: "wiki-dialog-hint", text: "It will say (edited) afterwards. The words before your change aren't kept." })
+        ], "Save", async (close) => {
+            const text = box.value.trim();
+            close();
+            await act(() => store.editChannelMessage(channel.id, message.id, text, openThread), "Message changed.", channel.id);
+        });
+    }
+
     // React, quote, or copy this message into another channel. One row, shown on hover, so a quiet
     // message takes up only the lines it needs.
     function messageActions(channel, message, react) {
@@ -719,7 +851,11 @@
                         element("span", { className: "channel-quote-who", text: message.quote.author }),
                         element("span", { className: "channel-quote-text", text: message.quote.text }))
                     : null,
-                showMentions(element("div", { className: "channel-text", text: message.text }), channel),
+                element("div", { className: "channel-line" },
+                    showMentions(element("div", { className: "channel-text", text: message.text }), channel),
+                    message.edited ? element("span", { className: "channel-edited", text: " (edited)", title: `Changed ${formatTime(message.edited)}` }) : null,
+                    // The "…" menu belongs to whoever wrote it
+                    mine && !message.pending ? ownMenu(channel, message, react) : null),
                 react.row,
                 message.pending ? null : messageActions(channel, message, react),
                 statusText ? element("div", { className: "channel-receipt", text: statusText }) : null);
@@ -848,22 +984,23 @@
         const thread = openThread ? (channel.threads || []).find((item) => item.id === openThread) : null;
         const visiting = !(channel.members || []).includes(key(me()));
         const canStyle = isMine(channel) || store.isAdmin();
+        const banner = Boolean(channel.banner || channel.icon);
+        // The name, who's in it and the settings sit on one line, in the banner when there is one, so the
+        // messages get the height instead
+        const whoLine = element("span", { className: "channel-members", title: (channel.members || []).join(", ") },
+            `${channel.by} · ${members} ${members === 1 ? "person" : "people"}`,
+            visiting ? element("span", { className: "channel-visiting", text: " · admin view" }) : null,
+            thread ? element("span", { className: "channel-thread-head", text: ` · thread by ${thread.by}` }) : null);
         return element("section", { className: "comms-panel" },
-            channel.banner || channel.icon
-                ? element("div", { className: "channel-banner", style: `background-color:${channel.banner || "#1b6b80"}` },
-                    element("span", { className: "channel-banner-icon", "aria-hidden": "true", text: channel.icon || "#" }),
-                    element("span", { className: "channel-banner-name", text: channel.name }))
-                : null,
-            element("div", { className: "channel-head" },
-                element("h2", { className: "channel-title" },
-                    element("span", { className: "channel-hash", "aria-hidden": "true", text: channel.icon || "#" }), channel.name),
+            element("div", {
+                className: `channel-head${banner ? " has-banner" : ""}`,
+                style: banner ? `background-color:${channel.banner || "#1b6b80"}` : null
+            },
+                element("span", { className: "channel-head-icon", "aria-hidden": "true", text: channel.icon || "#" }),
+                element("span", { className: "channel-head-text" },
+                    element("span", { className: "channel-title", text: thread ? thread.title : channel.name }),
+                    whoLine),
                 channelMenu(channel, canStyle)),
-            element("p", { className: "idea-meta channel-members" },
-                `Started by ${channel.by} · ${members} ${members === 1 ? "person" : "people"}: ${(channel.members || []).join(", ")}`,
-                visiting ? element("span", { className: "channel-visiting", text: " · you're seeing this as an admin, not a member" }) : null),
-            thread
-                ? element("p", { className: "idea-meta channel-thread-head", text: `Thread "${thread.title}" · started by ${thread.by} on ${formatTime(thread.date)}` })
-                : null,
             // A full list means older ones went to the archive
             (thread ? (thread.posts || []).length : (channel.messages || []).length) >= store.liveMessages
                 ? olderButton(channel, thread ? thread.id : "")
@@ -892,10 +1029,15 @@
         const atBottom = list ? list.scrollTop + list.clientHeight >= list.scrollHeight - 30 : true;
         const scrolled = list ? list.scrollTop : 0;
         sidebarBox.replaceChildren(...sidebar());
-        app.replaceChildren(
-            element("p", { className: "wiki-dialog-hint comms-intro", text: "Everything on the wiki people talk through. Channels are private group chats: only the people added to one can see it on the wiki." }),
+        // replaceChildren would print the word "null", so empty slots are dropped first
+        app.replaceChildren(...[
+            // The explanation is only worth the space before you've picked a channel
+            openId && channels.some((item) => item.id === openId)
+                ? null
+                : element("p", { className: "wiki-dialog-hint comms-intro", text: "Everything on the wiki people talk through. Channels are private group chats: only the people added to one can see it on the wiki." }),
             status,
-            panel());
+            panel()
+        ].filter(Boolean));
         const freshList = app.querySelector(".channel-messages");
         if (freshList) freshList.scrollTop = atBottom ? freshList.scrollHeight : scrolled;
         const freshBox = app.querySelector(".channel-send textarea");
