@@ -727,13 +727,21 @@
    "description": "Not a bug, just saying that there should be a symbol to indicate that the idea should be indicated when the disapproves-approves-needs convincing=4 or more.",
    "steps": "go to ideas.",
    "area": "wiki",
-   "status": "unresolved",
+   "status": "resolved",
    "severity": "minor",
    "reporter": "Alex",
    "reported": "2026-11-30T19:44:52.249Z",
-   "updated": "2026-11-30T19:44:52.249Z",
+   "updated": "2026-12-04T21:02:40.003Z",
    "comments": [],
-   "history": []
+   "history": [
+    {
+     "author": "Eric",
+     "date": "2026-12-04T21:02:40.003Z",
+     "field": "status",
+     "from": "unresolved",
+     "to": "resolved"
+    }
+   ]
   },
   {
    "id": "bug-22",
