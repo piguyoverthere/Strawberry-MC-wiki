@@ -104,10 +104,12 @@
 
     function describeLine(line) {
         let match;
-        if (/^Remove answered restore request for |^Remove answered appeal of |^Editing status: |^Add .+ to search$|^Rename .+ in search$|^Update review queue for |^Remove unresolved notes from .+ page$|^Add unresolved note to .+ page$/.test(line)) return null;
+        // Channels are private: their saves never appear in the feed, which is also why their commit messages
+        // say nothing about who was talking or what about
+        if (/^Update channels$|^Update channel activity$|^Remove answered restore request for |^Remove answered appeal of |^Editing status: |^Add .+ to search$|^Rename .+ in search$|^Update review queue for |^Remove unresolved notes from .+ page$|^Add unresolved note to .+ page$/.test(line)) return null;
         if ((match = line.match(/^([^:]+?) (approves|disapproves) ((?:idea|bug): .+|all waiting changes in .+|comment by .+|reply by .+|.+'s vote on idea: .+|(?:a change|all changes) to .+ page|the draft .+ page)$/)))
             return { type: "review", who: match[1], text: ` ${match[2]} `, target: match[3], href: null, vote: match[2] === "approves" ? "approve" : "disapprove" };
-        if ((match = line.match(/^([^:]+?) sets role of ([^:]+) to (admin|editor|reviewer)$/))) return { type: "account", who: match[1], text: ` made ${match[2]} ${match[3] === "admin" ? "an admin" : match[3] === "editor" ? "an editor" : "a reviewer"}`, target: "", href: null };
+        if ((match = line.match(/^([^:]+?) sets role of ([^:]+) to (admin|operator|editor|reviewer)$/))) return { type: "account", who: match[1], text: ` made ${match[2]} ${{ admin: "an admin", operator: "an operator", editor: "an editor", reviewer: "a reviewer" }[match[3]]}`, target: "", href: null };
         if ((match = line.match(/^([^:]+?) (bans [^:]+ until .+|changes the ban of [^:]+|unbans [^:]+|puts a restraining order on [^:]+ until .+|changes the restraining order on [^:]+|lifts the restraining order on [^:]+)$/))) return { type: "account", who: match[1], text: ` ${match[2]}`, target: "", href: null };
         if ((match = line.match(/^([^:]+?) (blocks [^:]+ until .+|unblocks [^:]+)$/))) return { type: "account", who: match[1], text: ` ${match[2]}`, target: "", href: null };
         if (/^.+ confirms an email address$|^Reset personal password: |^.+ changes their personal password$/.test(line)) return null;

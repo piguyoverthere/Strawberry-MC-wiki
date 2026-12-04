@@ -41,9 +41,17 @@
         render();
     }
 
-    function setRole(key, role) {
-        const name = accounts[key].name;
-        change((data) => { data.accounts[key].role = role; }, `${me} sets role of ${name} to ${role}`, `${name} is now ${{ admin: "an admin", editor: "an editor", reviewer: "a reviewer" }[role]}.`);
+    // Operators have every admin power except this one: only a full admin can appoint or remove admins and operators
+    async function setRole(key, role) {
+        status.textContent = "Saving…";
+        try {
+            const { data, said } = await store.setAccountRole(key, role);
+            accounts = data.accounts || {};
+            status.textContent = said;
+        } catch (error) {
+            status.textContent = `Could not save: ${error.message}`;
+        }
+        render();
     }
 
     function block(key, until) {
@@ -424,10 +432,12 @@
             const custom = element("input", { type: "datetime-local", "aria-label": `Block ${account.name} until` });
             return element("tr", {},
                 element("td", {}, element("strong", { text: account.name }), self ? " (you)" : null),
-                element("td", {}, self
+                element("td", {}, self || (!store.isFullAdmin() && ["admin", "operator"].includes(role))
                     ? element("span", { className: `idea-badge role-badge role-${role}`, text: role })
                     : element("select", { "aria-label": `Role of ${account.name}`, onchange: (event) => setRole(key, event.target.value) },
-                        ...store.roles.map((value) => element("option", { value, selected: value === role, text: value })))),
+                        ...store.roles
+                            .filter((value) => store.isFullAdmin() || !["admin", "operator"].includes(value))
+                            .map((value) => element("option", { value, selected: value === role, text: value })))),
                 element("td", { text: account.created ? formatTime(account.created) : "" }),
                 element("td", { text: account.emailConfirmed ? "✓ Confirmed" : "—" }),
                 element("td", {}, activeBan(key)
@@ -454,7 +464,7 @@
                     element("thead", {}, element("tr", {}, ...["Account", "Role", "Registered", "Email", "Status", "Block", "Warn, restrain or ban"].map((text) => element("th", { text })))),
                     element("tbody", {}, ...rows)))
                 : element("p", { text: "No accounts yet." }),
-            element("p", { className: "wiki-dialog-hint", text: "Admins: everything goes live, approve reviews, use this panel. Editors: everything goes live, approve reviews. Reviewers: votes count straight away, other changes wait for an admin or editor, can't start threads, new pages are [draft] pages. Blocked reviewers can't log in or save until the block ends. Banned accounts (any role) can't open the wiki at all until the ban ends; they see your message instead. Accounts under a restraining order see your message once, then work like reviewers until it ends. A warning is just a message they see once. Banned and restrained accounts can send one appeal, which shows up under Waiting for review. The record keeps every warning, ban and order." }));
+            element("p", { className: "wiki-dialog-hint", text: "Admins: everything goes live, approve reviews, use this panel. Editors: everything goes live, approve reviews. Operators: everything an admin can do, except appointing or removing admins and operators. Reviewers: votes count straight away, other changes wait for an admin or editor, can't start threads, new pages are [draft] pages. Blocked reviewers can't log in or save until the block ends. Banned accounts (any role) can't open the wiki at all until the ban ends; they see your message instead. Accounts under a restraining order see your message once, then work like reviewers until it ends. A warning is just a message they see once. Banned and restrained accounts can send one appeal, which shows up under Waiting for review. The record keeps every warning, ban and order." }));
     }
 
     function renderReviewPassword(isSet) {

@@ -887,7 +887,7 @@
     let originalNavMarkup = null;
     const navMenus = [
         ["Wiki", [["all-pages.html", "All Pages"], ["credits.html", "Credits"], ["page-bookmarked-pages.html", "Bookmarked Pages"], ["todo.html", "To Do"], ["bugs.html", "Bug Tracker"], ["changelog.html", "Changelog"], ["page-standardized-grammar-conventions-for-wiki-pages.html", "Grammar"]]],
-        ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["notifications.html", "Notifications"], ["archives.html", "Archives"], ["assets.html", "Assets"]]]
+        ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["communications.html", "Communications"], ["notifications.html", "Notifications"], ["archives.html", "Archives"], ["assets.html", "Assets"]]]
     ];
 
     function buildNavMenu(label, links) {
@@ -4747,7 +4747,8 @@
     const profilesFile = "profiles.json";
     const reviewTokenFile = "wiki-token-review.json";
     const accountIterations = 310000;
-    const roles = ["admin", "editor", "reviewer"];
+    // Operators have every admin power except appointing other admins and operators
+    const roles = ["admin", "operator", "editor", "reviewer"];
 
     function readSession(key) {
         try {
@@ -4901,14 +4902,47 @@
     }
 
     function canReviewRole(role) {
-        return role === "admin" || role === "editor";
+        return isAdminRole(role) || role === "editor";
+    }
+
+    function isAdminRole(role) {
+        return role === "admin" || role === "operator";
+    }
+
+    // Channels (private group chats). Every channel save uses this one commit message, so the public history
+    // never says who talked to whom or about what.
+    const channelsFile = "channels.json";
+    const channelCommit = "Update channels";
+    // Channel saves run one after another, so two messages sent close together don't overwrite each other
+    let channelQueue = Promise.resolve();
+    const channelPresenceFile = "channel-presence.json";
+    // Newest messages kept in channels.json; older ones move to the channel's own archive file
+    const liveMessages = 100;
+    const channelArchivePath = (id) => `channel-archives/${String(id).replace(/[^a-z0-9-]/gi, "")}.json`;
+    // A typing mark counts for this long, then disappears on its own without needing a save to clear it
+    const typingWindow = 25000;
+    // What this tab last wrote, so it doesn't write the same thing again
+    const channelPresenceSent = new Map();
+
+    // You're in a channel if you're a member; admins and operators can open any channel
+    function channelMembership(channel) {
+        const me = readAccount();
+        if (!me || !readToken()) return false;
+        if ((channel.members || []).includes(accountKey(me))) return true;
+        return isAdminRole(readRole()) ? "admin" : false;
+    }
+
+    function lastChannelDate(channel) {
+        const dates = [channel.created, ...(channel.messages || []).map((message) => message.date),
+            ...(channel.threads || []).flatMap((thread) => [thread.date, ...(thread.posts || []).map((post) => post.date)])];
+        return dates.filter(Boolean).sort().pop() || "";
     }
 
     // Saves already on their way; pressing a button twice while one is loading shouldn't post twice.
     const savesInFlight = new Map();
 
     function requireAdmin() {
-        if (readRole() !== "admin") {
+        if (!isAdminRole(readRole())) {
             throw new Error("Only admins can do that.");
         }
         return readToken();
@@ -5050,12 +5084,12 @@
                 status.textContent = `New priority task from ${item.author} on ${annotation.pageTitle}.`;
             }
             knownTasks = tasks.length;
-            header.querySelectorAll(".nav-badge").forEach((badge) => badge.remove());
+            header.querySelectorAll(".nav-badge.task-badge").forEach((badge) => badge.remove());
             if (!tasks.length || readLook().headerBadge === false) return;
             // Both the Community menu and the narrow-screen Menu have a Notifications link
             for (const link of header.querySelectorAll('.nav-menu a[href="notifications.html"]')) {
                 for (const target of [link, link.closest(".nav-menu")?.querySelector("button")]) {
-                    if (target) target.append(Object.assign(document.createElement("span"), { className: "nav-badge", textContent: String(tasks.length), title: `${tasks.length} priority task${tasks.length === 1 ? "" : "s"} for you` }));
+                    if (target) target.append(Object.assign(document.createElement("span"), { className: "nav-badge task-badge", textContent: String(tasks.length), title: `${tasks.length} priority task${tasks.length === 1 ? "" : "s"} for you` }));
                 }
             }
         });
@@ -5074,6 +5108,87 @@
         tutorialScript.src = "tutorial.js";
         tutorialScript.dataset.wikiInjected = "";
         document.body.append(tutorialScript);
+    }
+
+
+    // New channel messages: a count on the Communications menu item, and a notification on your device if you
+    // allowed them. This runs on every page, so an open wiki tab is enough to be told.
+    if (readToken() && readAccount() && !/^(login|new-page)\.html$/.test(currentPage)) {
+        const readKey = "strawberry-wiki-channels-read";
+        const toldKey = "strawberry-wiki-channels-told";
+        const mine = () => accountKey(readAccount());
+        const readMap = (storageKey) => {
+            try {
+                return JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+            } catch {
+                return {};
+            }
+        };
+        const writeMap = (storageKey, value) => {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(value));
+            } catch {
+                // Without storage you're told again next time.
+            }
+        };
+        const newOnes = (channel, since) => [...(channel.messages || []),
+            ...(channel.threads || []).flatMap((thread) => (thread.posts || []).map((post) => ({ ...post, thread: thread.title })))]
+            .filter((message) => message.date > (since || "") && accountKey(message.author) !== mine());
+
+        let askedToAllow = false;
+        watchJson(channelsFile, (data) => {
+            const channels = (data.channels || []).filter((channel) => (channel.members || []).includes(mine()));
+            const seen = readMap(readKey);
+            const told = readMap(toldKey);
+            let unread = 0;
+            const fresh = [];
+            for (const channel of channels) {
+                const waiting = newOnes(channel, seen[channel.id]);
+                unread += waiting.length;
+                // On this page, only announce what hasn't been announced on this device yet
+                for (const message of newOnes(channel, told[channel.id] || seen[channel.id])) fresh.push({ channel, message });
+                if (waiting.length) told[channel.id] = lastChannelDate(channel);
+            }
+            writeMap(toldKey, told);
+
+            // The count sits on Communications in the Community menu, and on the menu button itself
+            const showBadge = unread && readLook().headerBadge !== false;
+            for (const link of document.querySelectorAll('.nav-menu a[href="communications.html"]')) {
+                for (const target of [link, link.closest(".nav-menu")?.querySelector("button")]) {
+                    target?.querySelector(".nav-badge.channel-badge")?.remove();
+                    if (showBadge && target) {
+                        target.append(Object.assign(document.createElement("span"), {
+                            className: "nav-badge channel-badge",
+                            textContent: String(unread),
+                            title: `${unread} new channel message${unread === 1 ? "" : "s"}`
+                        }));
+                    }
+                }
+            }
+            if (currentPage === "communications.html" || !fresh.length) return;
+            if (typeof Notification === "undefined") return;
+            if (Notification.permission === "default" && !askedToAllow) {
+                askedToAllow = true;
+                // Asked once, after a real message arrives, so it isn't a pop-up out of nowhere
+                Notification.requestPermission().catch(() => {});
+                return;
+            }
+            if (Notification.permission !== "granted") return;
+            for (const { channel, message } of fresh.slice(-3)) {
+                try {
+                    const note = new Notification(`${message.author} in #${channel.name}${message.thread ? ` · ${message.thread}` : ""}`, {
+                        body: message.text.slice(0, 160),
+                        tag: `${channel.id}-${message.id}`
+                    });
+                    note.addEventListener("click", () => {
+                        window.focus();
+                        location.href = `communications.html#${new URLSearchParams({ channel: channel.id })}`;
+                    });
+                } catch {
+                    // Notifications aren't available here; the count still shows.
+                }
+            }
+        });
     }
 
     // Password recovery ---------------------------------------------------------------------------
@@ -5275,7 +5390,9 @@
         },
         // "admin", "editor" or "reviewer" while signed in, otherwise ""
         getRole: readRole,
-        isAdmin: () => readRole() === "admin",
+        isAdmin: () => isAdminRole(readRole()),
+        // True admins only: operators can't appoint admins or operators
+        isFullAdmin: () => readRole() === "admin",
         isReviewer: () => readRole() === "reviewer",
         canReview: () => canReviewRole(readRole()),
         isEditing: () => editing,
@@ -5298,8 +5415,16 @@
         },
         // Read the JSON file from GitHub, apply change(data, role) and commit it, retrying if someone else saved first.
         // A reviewer's commit is marked as needing review.
-        updateJson(file, change, message, { needsReview = true } = {}) {
-            const key = `${file}\n${message}`;
+        // dedupeKey: saves already on their way with the same key are joined rather than repeated. Channel saves
+        // all share one commit message, so they pass their own key and queue up instead.
+        updateJson(file, change, message, { needsReview = true, dedupeKey } = {}) {
+            const key = dedupeKey === null ? null : `${file}\n${dedupeKey || message}`;
+            if (key === null) {
+                channelQueue = channelQueue.then(() => window.wikiStore.updateJson(file, change, message, { needsReview, dedupeKey: `one-at-a-time-${Math.random()}` }));
+                const running = channelQueue;
+                channelQueue = running.catch(() => {});
+                return running;
+            }
             if (!savesInFlight.has(key)) {
                 const saving = (async () => {
                     const token = readToken();
@@ -5437,10 +5562,217 @@
         async updateAccounts(change, message) {
             const token = requireAdmin();
             await checkAccount(token);
-            if (readRole() !== "admin") {
+            if (!isAdminRole(readRole())) {
                 throw new Error("Only admins can do that.");
             }
             return updateRepositoryJson(token, accountsFile, change, message);
+        },
+        // Changing someone's role. Only true admins can make someone an admin or an operator, or take those away,
+        // so an operator can't promote themselves or anyone else.
+        async setAccountRole(key, role) {
+            const token = requireAdmin();
+            await checkAccount(token);
+            if (!roles.includes(role)) throw new Error("That isn't a role.");
+            const accounts = (await readAccounts(token)).accounts || {};
+            const was = accounts[key]?.role || "editor";
+            if (readRole() !== "admin" && (isAdminRole(role) || isAdminRole(was))) {
+                throw new Error("Only admins can appoint or remove admins and operators.");
+            }
+            const name = accounts[key]?.name || key;
+            const wording = { admin: "an admin", operator: "an operator", editor: "an editor", reviewer: "a reviewer" };
+            return updateRepositoryJson(token, accountsFile, (data) => {
+                if (!data.accounts?.[key]) throw new Error("That account no longer exists.");
+                if (data.accounts[key].role === role) return false;
+                data.accounts[key].role = role;
+            }, `${readAccount()} sets role of ${name} to ${role}`).then((data) => ({ data, said: `${name} is now ${wording[role]}.` }));
+        },
+        // Channels: private group chats in channels.json. Only members see a channel on the site, and commit
+        // messages for channels never say who or what, so nothing shows in Changes. The repository is public,
+        // so this hides chats from other people on the wiki rather than keeping them secret from GitHub.
+        channelsFile,
+        channelMembership,
+        // Every channel this account is in, newest activity first. Admins and operators see every channel.
+        async readChannels() {
+            const data = await fetch(channelsFile, { cache: "no-cache" }).then((response) => response.ok ? response.json() : {}).catch(() => ({}));
+            return (data.channels || []).filter((channel) => channelMembership(channel))
+                .sort((a, b) => (lastChannelDate(b) || "").localeCompare(lastChannelDate(a) || ""));
+        },
+        lastChannelDate,
+        async createChannel(name, members) {
+            const me = readAccount();
+            const token = readToken();
+            if (!token || !me) throw new Error("Log in first.");
+            await checkAccount(token);
+            name = String(name || "").trim();
+            if (!name) throw new Error("Give the channel a name.");
+            if (name.length > 60) throw new Error("Keep the channel name under 60 characters.");
+            const id = `channel-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+            const list = [...new Set([accountKey(me), ...members.map(accountKey)])];
+            await window.wikiStore.updateJson(channelsFile, (data) => {
+                data.channels = data.channels || [];
+                data.channels.push({ id, name, by: me, created: new Date().toISOString(), members: list, messages: [], threads: [] });
+            }, channelCommit, { needsReview: false, dedupeKey: null });
+            return id;
+        },
+        // change(channel) edits one channel; only its members (or an admin) can
+        async updateChannel(id, change) {
+            const me = readAccount();
+            const token = readToken();
+            if (!token || !me) throw new Error("Log in first.");
+            await checkAccount(token);
+            return window.wikiStore.updateJson(channelsFile, (data) => {
+                const channel = (data.channels || []).find((item) => item.id === id);
+                if (!channel) throw new Error("That channel no longer exists.");
+                if (!channelMembership(channel)) throw new Error("You aren't in that channel.");
+                return change(channel, me);
+            }, channelCommit, { needsReview: false, dedupeKey: null });
+        },
+        postChannelMessage(id, text, threadId = "") {
+            const trimmed = String(text || "").trim();
+            if (!trimmed) throw new Error("Write something first.");
+            if (trimmed.length > 4000) throw new Error("That message is too long.");
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                const message = { id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, author: me, text: trimmed, date: new Date().toISOString() };
+                if (threadId) {
+                    const thread = (channel.threads || []).find((item) => item.id === threadId);
+                    if (!thread) throw new Error("That thread no longer exists.");
+                    (thread.posts = thread.posts || []).push(message);
+                } else {
+                    (channel.messages = channel.messages || []).push(message);
+                }
+            }).then(async (saved) => {
+                // Once a channel grows past the limit, its older messages move to the archive
+                try {
+                    await window.wikiStore.archiveChannel(id);
+                } catch {
+                    // Archiving can wait for the next message; nothing is lost.
+                }
+                return saved;
+            });
+        },
+        // Only the person who made the channel adds threads to it
+        addChannelThread(id, title) {
+            const trimmed = String(title || "").trim();
+            if (!trimmed) throw new Error("Give the thread a title.");
+            const threadId = `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                if (accountKey(channel.by) !== accountKey(me)) throw new Error("Only the person who made this channel can add threads.");
+                (channel.threads = channel.threads || []).push({ id: threadId, title: trimmed.slice(0, 80), by: me, date: new Date().toISOString(), posts: [] });
+            }).then(() => threadId);
+        },
+        setChannelMembers(id, members) {
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) throw new Error("Only the person who made this channel can change who's in it.");
+                channel.members = [...new Set([accountKey(channel.by), ...members.map(accountKey)])];
+            });
+        },
+        leaveChannel(id) {
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                if (accountKey(channel.by) === accountKey(me)) throw new Error("The person who made a channel can't leave it. Delete it instead.");
+                channel.members = (channel.members || []).filter((member) => member !== accountKey(me));
+            });
+        },
+        deleteChannel(id) {
+            const me = readAccount();
+            const token = readToken();
+            if (!token || !me) throw new Error("Log in first.");
+            return window.wikiStore.updateJson(channelsFile, (data) => {
+                const channel = (data.channels || []).find((item) => item.id === id);
+                if (!channel) return false;
+                if (accountKey(channel.by) !== accountKey(me) && !isAdminRole(readRole())) throw new Error("Only the person who made this channel can delete it.");
+                data.channels = data.channels.filter((item) => item.id !== id);
+            }, channelCommit, { needsReview: false, dedupeKey: null });
+        },
+        // Who's typing and who has read what, in a small file of its own so it never rewrites the messages.
+        // Kept cheap on purpose: typing is written once per burst and expires by itself, and reading a channel
+        // is written once per visit, so a conversation costs a handful of saves rather than one per keystroke.
+        channelPresenceFile,
+        typingWindow,
+        // typing: true while you're writing. read: the time of the newest message you've seen.
+        // Returns true if anything was actually saved.
+        async markChannelPresence(id, { typing = false, read = "" } = {}) {
+            const me = readAccount();
+            if (!readToken() || !me) return false;
+            const key = accountKey(me);
+            const now = Date.now();
+            const mark = channelPresenceSent.get(id) || {};
+            const sayTyping = typing && now - (mark.typing || 0) > typingWindow - 5000;
+            const sayRead = read && read > (mark.read || "");
+            if (!sayTyping && !sayRead) return false;
+            channelPresenceSent.set(id, { typing: sayTyping ? now : mark.typing, read: sayRead ? read : mark.read });
+            try {
+                await window.wikiStore.updateJson(channelPresenceFile, (data) => {
+                    data.channels = data.channels || {};
+                    const people = data.channels[id] = data.channels[id] || {};
+                    const was = people[key] || {};
+                    const entry = { name: me, ...was };
+                    if (sayTyping) entry.typing = new Date(now).toISOString();
+                    if (sayRead) entry.read = read;
+                    people[key] = entry;
+                    // Typing marks that have run out are dropped whenever this file is saved
+                    for (const [channelId, list] of Object.entries(data.channels)) {
+                        for (const [person, item] of Object.entries(list)) {
+                            if (item.typing && Date.now() - Date.parse(item.typing) > typingWindow) delete item.typing;
+                            if (!item.typing && !item.read) delete list[person];
+                        }
+                        if (!Object.keys(list).length) delete data.channels[channelId];
+                    }
+                }, "Update channel activity", { needsReview: false, dedupeKey: null });
+                return true;
+            } catch {
+                // Typing and read marks are a courtesy; chatting carries on without them.
+                return false;
+            }
+        },
+        // Old messages move out of channels.json into a file of their own per channel, so the file every page
+        // loads stays small and chatting doesn't get slower as a channel fills up. They're still there to read:
+        // readChannelArchive fetches them when someone asks for older messages.
+        channelArchivePath,
+        liveMessages,
+        async readChannelArchive(id) {
+            const token = readToken();
+            const path = channelArchivePath(id);
+            const file = token
+                ? await getRepositoryFile(token, path).catch(() => null)
+                : await fetch(path, { cache: "no-cache" }).then((response) => response.ok ? response.text() : null).then((text) => text && { text }).catch(() => null);
+            if (!file) return { messages: [], threads: {} };
+            try {
+                const data = JSON.parse(file.text);
+                return { messages: data.messages || [], threads: data.threads || {} };
+            } catch {
+                return { messages: [], threads: {} };
+            }
+        },
+        // Moves everything past the newest liveMessages into the archive, in one commit with channels.json.
+        // Only runs when a channel has grown past the limit, so it's a rare extra save.
+        async archiveChannel(id) {
+            const token = readToken();
+            if (!token || !readAccount()) return false;
+            const current = JSON.parse((await getRepositoryFile(token, channelsFile))?.text || "{}");
+            const channel = (current.channels || []).find((item) => item.id === id);
+            if (!channel) return false;
+            const over = (list) => (list || []).length > liveMessages + 25;
+            if (!over(channel.messages) && !(channel.threads || []).some((thread) => over(thread.posts))) return false;
+            const archive = await window.wikiStore.readChannelArchive(id);
+            await commitTogether(token, "Update channels", async () => {
+                const data = JSON.parse((await getRepositoryFile(token, channelsFile))?.text || "{}");
+                const live = (data.channels || []).find((item) => item.id === id);
+                if (!live) return [];
+                if (over(live.messages)) {
+                    archive.messages = [...archive.messages, ...live.messages.slice(0, -liveMessages)];
+                    live.messages = live.messages.slice(-liveMessages);
+                }
+                for (const thread of live.threads || []) {
+                    if (!over(thread.posts)) continue;
+                    archive.threads[thread.id] = [...(archive.threads[thread.id] || []), ...thread.posts.slice(0, -liveMessages)];
+                    thread.posts = thread.posts.slice(-liveMessages);
+                }
+                return [
+                    { path: channelsFile, text: `${JSON.stringify(data, null, 1)}\n` },
+                    { path: channelArchivePath(id), text: `${JSON.stringify(archive, null, 1)}\n` }
+                ];
+            });
+            return true;
         },
         // Pages with edits saved in this browser that aren't committed yet
         uncommittedEdits() {
@@ -5678,7 +6010,7 @@
         async updateBans(change, message) {
             const token = requireAdmin();
             await checkAccount(token);
-            if (readRole() !== "admin") {
+            if (!isAdminRole(readRole())) {
                 throw new Error("Only admins can do that.");
             }
             const data = await updateRepositoryJson(token, bansFile, (data) => {
