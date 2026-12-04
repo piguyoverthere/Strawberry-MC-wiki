@@ -57,8 +57,7 @@
    },
    "eric": {
     "name": "Eric",
-    "read": "2026-12-04T18:41:30.942Z",
-    "typing": "2026-12-04T18:42:17.062Z"
+    "read": "2026-12-04T18:41:30.942Z"
    },
    "alex": {
     "name": "Alex",
@@ -67,6 +66,12 @@
    "chen_l": {
     "name": "Chen_L",
     "read": "2026-12-04T18:41:37.582Z"
+   }
+  },
+  "channel-mx9bzywf-pq530": {
+   "theodore": {
+    "name": "Theodore",
+    "typing": "2026-12-04T18:43:00.537Z"
    }
   }
  }
