@@ -16,6 +16,23 @@
    ],
    "messages": [],
    "threads": []
+  },
+  {
+   "id": "channel-mx88lr00-r64vx",
+   "name": "test channel",
+   "by": "Eric",
+   "created": "2026-12-04T00:20:08.726Z",
+   "members": [
+    "eric",
+    "aadi",
+    "alex",
+    "ansh the chunkchu",
+    "chen_l",
+    "rishaan",
+    "sai"
+   ],
+   "messages": [],
+   "threads": []
   }
  ]
 }
