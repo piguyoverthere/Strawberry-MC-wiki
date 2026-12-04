@@ -115,6 +115,18 @@
     "by": "Eric",
     "id": "warning-mx89n9gj",
     "date": "2026-12-04T00:49:18.499Z"
+   },
+   {
+    "type": "warn",
+    "name": "Ansh the Chunkchu",
+    "title": "Warning",
+    "message": "This website will be down on 12/4/2026 @ ~ 4:30 for a scheduled maitenence session. All commits will not be able to reach github but the site will still be in operation.",
+    "style": "red",
+    "icon": "⚠️",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mx9h660m",
+    "date": "2026-12-04T21:07:43.989Z"
    }
   ],
   "unknown_person.123": [
@@ -242,6 +254,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T00:49:18.499Z"
+   },
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "This website will be down on 12/4/2026 @ ~ 4:30 for a scheduled maitenence session. All commits will not be able to reach github but the site will still be in operation.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-04T21:07:43.989Z"
    }
   ],
   "unknown_person.123": [
