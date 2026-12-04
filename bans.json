@@ -13,6 +13,18 @@
     "by": "Eric",
     "id": "warning-mweji6pt",
     "date": "2026-11-13T05:32:12.545Z"
+   },
+   {
+    "type": "warn",
+    "name": "aadi",
+    "title": "Note",
+    "message": "This website will be down on 12/4/2026 @ ~ 4:30 for a scheduled maitenence session. All commits will not be able to reach github but the site will still be in operation.",
+    "style": "red",
+    "icon": "⚠️",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mx9h5oxc",
+    "date": "2026-12-04T21:07:21.840Z"
    }
   ],
   "sai": [
@@ -182,6 +194,14 @@
     "note": "test",
     "by": "Eric",
     "date": "2026-11-13T05:32:12.545Z"
+   },
+   {
+    "type": "warn",
+    "title": "Note",
+    "message": "This website will be down on 12/4/2026 @ ~ 4:30 for a scheduled maitenence session. All commits will not be able to reach github but the site will still be in operation.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-04T21:07:21.840Z"
    }
   ],
   "alex": [
