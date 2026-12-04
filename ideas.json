@@ -8502,6 +8502,17 @@
     }
    ],
    "lastVoteDate": "2026-12-03T21:54:02.636Z"
+  },
+  {
+   "id": "idea-mx99w0vx-4mc2r",
+   "author": "Alex",
+   "title": "Chisel",
+   "description": "- A tool that allows players to chisel away individual pixels in a block\n- when a pixel is broken, the player receives a Pixel Bit of the corresponding block type (for example, a diamond block would drop a Diamon Block Pixel Bit).\n- Could be used to make art\n- Has tiers (Wooden, Stone, Iron, Gold, Diamond, Netherite, Amethyst, Spectral)\n- Crafting Recipe:\n\nEmpty    Empty    Tiered Resource\nEmpty    Stick      Empty\nEmpty    Empty    Empty",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-04T17:43:53.469Z",
+   "votes": {}
   }
  ]
 }
