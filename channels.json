@@ -1,3 +1,21 @@
 {
- "channels": []
+ "channels": [
+  {
+   "id": "channel-mx88l6qg-ssjye",
+   "name": "Strawberry MC test",
+   "by": "Eric",
+   "created": "2026-12-04T00:19:42.461Z",
+   "members": [
+    "eric",
+    "aadi",
+    "alex",
+    "ansh the chunkchu",
+    "chen_l",
+    "rishaan",
+    "sai"
+   ],
+   "messages": [],
+   "threads": []
+  }
+ ]
 }
