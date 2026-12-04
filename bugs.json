@@ -735,11 +735,11 @@
    "description": "I Want to implement some ideas, but theres no way to ready to implement them",
    "steps": "add a button\nonly let someone press the button when the requirements are met\ni belive this is sais idea?",
    "area": "wiki",
-   "status": "reviewing",
+   "status": "intended",
    "severity": "minor",
    "reporter": "Rishaan",
    "reported": "2026-12-02T23:22:59.695Z",
-   "updated": "2026-12-04T20:58:30.360Z",
+   "updated": "2026-12-04T20:59:03.787Z",
    "comments": [
     {
      "author": "Alex",
@@ -761,6 +761,13 @@
      "field": "status",
      "from": "unresolved",
      "to": "reviewing"
+    },
+    {
+     "author": "Eric",
+     "date": "2026-12-04T20:59:03.787Z",
+     "field": "status",
+     "from": "reviewing",
+     "to": "intended"
     }
    ]
   }
