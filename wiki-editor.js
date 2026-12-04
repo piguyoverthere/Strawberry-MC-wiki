@@ -4916,6 +4916,8 @@
     // Channel saves run one after another, so two messages sent close together don't overwrite each other
     let channelQueue = Promise.resolve();
     const channelPresenceFile = "channel-presence.json";
+    // Reactions people can leave on a message
+    const reactionChoices = [["up", "👍"], ["down", "👎"], ["ok", "👌"], ["beans", "🫘"], ["foot", "🦶"], ["heart", "❤️"]];
     // Newest messages kept in channels.json; older ones move to the channel's own archive file
     const liveMessages = 100;
     const channelArchivePath = (id) => `channel-archives/${String(id).replace(/[^a-z0-9-]/gi, "")}.json`;
@@ -5137,7 +5139,13 @@
 
         let askedToAllow = false;
         watchJson(channelsFile, (data) => {
-            const channels = (data.channels || []).filter((channel) => (channel.members || []).includes(mine()));
+            let hushed = new Set();
+            try {
+                hushed = new Set(JSON.parse(localStorage.getItem("strawberry-wiki-channels-muted") || "[]"));
+            } catch {
+                // Nothing muted.
+            }
+            const channels = (data.channels || []).filter((channel) => (channel.members || []).includes(mine()) && !hushed.has(channel.id));
             const seen = readMap(readKey);
             const told = readMap(toldKey);
             let unread = 0;
@@ -5635,12 +5643,17 @@
                 return change(channel, me);
             }, channelCommit, { needsReview: false, dedupeKey: null });
         },
-        postChannelMessage(id, text, threadId = "") {
+        // quote: { author, text, from } shown above the message. forwarded: where it was copied from.
+        postChannelMessage(id, text, threadId = "", extra = {}) {
             const trimmed = String(text || "").trim();
-            if (!trimmed) throw new Error("Write something first.");
+            if (!trimmed && !extra.quote) throw new Error("Write something first.");
             if (trimmed.length > 4000) throw new Error("That message is too long.");
             return window.wikiStore.updateChannel(id, (channel, me) => {
-                const message = { id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, author: me, text: trimmed, date: new Date().toISOString() };
+                const message = {
+                    id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, author: me, text: trimmed, date: new Date().toISOString(),
+                    ...(extra.quote ? { quote: { author: String(extra.quote.author || ""), text: String(extra.quote.text || "").slice(0, 300), from: String(extra.quote.from || "") } } : {}),
+                    ...(extra.forwarded ? { forwarded: String(extra.forwarded).slice(0, 80) } : {})
+                };
                 if (threadId) {
                     const thread = (channel.threads || []).find((item) => item.id === threadId);
                     if (!thread) throw new Error("That thread no longer exists.");
@@ -5656,6 +5669,32 @@
                     // Archiving can wait for the next message; nothing is lost.
                 }
                 return saved;
+            });
+        },
+        // The few reactions people can leave on a message
+        reactionChoices,
+        // Adds your name to that reaction, or takes it off if you already left it
+        toggleChannelReaction(id, messageId, reaction, threadId = "") {
+            if (!reactionChoices.some(([key]) => key === reaction)) throw new Error("That isn't one of the reactions.");
+            return window.wikiStore.updateChannel(id, (channel, me) => {
+                const list = threadId
+                    ? (channel.threads || []).find((thread) => thread.id === threadId)?.posts || []
+                    : channel.messages || [];
+                const message = list.find((item) => item.id === messageId);
+                if (!message) throw new Error("That message is no longer there.");
+                message.reactions = message.reactions || {};
+                const people = message.reactions[reaction] || [];
+                const key = accountKey(me);
+                message.reactions[reaction] = people.includes(key) ? people.filter((person) => person !== key) : [...people, key];
+                if (!message.reactions[reaction].length) delete message.reactions[reaction];
+                if (!Object.keys(message.reactions).length) delete message.reactions;
+            });
+        },
+        // Copies a message into another channel you're in, saying where it came from
+        forwardChannelMessage(toId, message, fromChannelName) {
+            return window.wikiStore.postChannelMessage(toId, message.text, "", {
+                forwarded: `${message.author} in #${fromChannelName}`,
+                ...(message.quote ? { quote: message.quote } : {})
             });
         },
         // Only the person who made the channel adds threads to it

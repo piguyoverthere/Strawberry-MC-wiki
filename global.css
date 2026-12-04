@@ -4166,3 +4166,189 @@ html[data-reduce-motion] .channel-typing-dots i{
     flex:1;
     min-width:120px
 }
+/* Quoting, forwarding and reactions on channel messages */
+.channel-quote{
+    display:block;
+    margin:4px 0;
+    padding:4px 10px;
+    border-left:3px solid #a2c7d1;
+    background-color:#f7fbfc;
+    font-size:.92em
+}
+.channel-quote-who{
+    display:block;
+    color:#1b6b80;
+    font-weight:600
+}
+.channel-quote-text{
+    display:block;
+    color:#54595d;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere
+}
+.channel-forwarded{
+    color:#72777d;
+    font-style:italic
+}
+.channel-quoting{
+    display:flex;
+    gap:6px;
+    align-items:flex-start;
+    margin-bottom:6px
+}
+.channel-quoting .channel-quote{
+    flex:1;
+    margin:0
+}
+.channel-quote-drop{
+    padding:2px 8px;
+    border:1px solid #c8ccd1;
+    border-radius:4px;
+    background-color:#ffffff;
+    color:#54595d;
+    cursor:pointer;
+    font:15px/1 Arial, Helvetica, sans-serif
+}
+.channel-reactions{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+    margin-top:4px
+}
+.channel-reaction{
+    display:flex;
+    gap:4px;
+    align-items:center;
+    padding:1px 7px;
+    border:1px solid #c8ccd1;
+    border-radius:12px;
+    background-color:#ffffff;
+    cursor:pointer;
+    font:13px/1.5 Arial, Helvetica, sans-serif
+}
+.channel-reaction.is-mine{
+    border-color:#1b6b80;
+    background-color:#d5ecf2
+}
+.channel-reaction-count{
+    color:#54595d;
+    font-size:.9em
+}
+.channel-react-add{
+    padding:1px 7px;
+    border:1px dashed #c8ccd1;
+    border-radius:12px;
+    background:none;
+    color:#72777d;
+    cursor:pointer;
+    font:13px/1.5 Arial, Helvetica, sans-serif
+}
+.channel-reaction-picker{
+    position:absolute;
+    z-index:20;
+    bottom:100%;
+    left:0;
+    display:flex;
+    gap:2px;
+    margin-bottom:4px;
+    padding:4px;
+    border:1px solid #a2a9b1;
+    border-radius:18px;
+    background-color:#ffffff;
+    box-shadow:0 4px 12px rgba(0, 0, 0, .18)
+}
+.channel-reaction-picker[hidden]{
+    display:none
+}
+.channel-reaction-choice{
+    padding:3px 6px;
+    border:0;
+    border-radius:50%;
+    background:none;
+    cursor:pointer;
+    font-size:16px
+}
+.channel-reaction-choice:hover{
+    background-color:#e4f4f8
+}
+.channel-actions{
+    display:flex;
+    gap:10px;
+    margin-top:3px;
+    opacity:0;
+    transition:opacity .12s
+}
+.channel-message:hover .channel-actions,
+.channel-message:focus-within .channel-actions{
+    opacity:1
+}
+.channel-actions button{
+    color:#1b6b80;
+    font-size:.82em
+}
+@media (hover:none){
+    .channel-actions{
+        opacity:1
+    }
+}
+/* Each channel's settings, in a dropdown by its name */
+.channel-menu{
+    position:relative
+}
+.channel-menu-button{
+    display:flex;
+    gap:3px;
+    align-items:center;
+    padding:5px 9px;
+    border:1px solid #a2a9b1;
+    border-radius:4px;
+    background-color:#ffffff;
+    color:#202122;
+    cursor:pointer;
+    font:600 14px/1.2 Arial, Helvetica, sans-serif
+}
+.channel-menu-button:hover{
+    background-color:#e4f4f8
+}
+.channel-menu-caret{
+    color:#72777d;
+    font-size:.8em
+}
+.channel-menu-items{
+    position:absolute;
+    z-index:30;
+    top:calc(100% + 4px);
+    right:0;
+    display:flex;
+    flex-direction:column;
+    min-width:200px;
+    padding:4px 0;
+    border:1px solid #a2a9b1;
+    border-radius:6px;
+    background-color:#ffffff;
+    box-shadow:0 6px 16px rgba(0, 0, 0, .18)
+}
+.channel-menu-items[hidden]{
+    display:none
+}
+.channel-menu-item{
+    padding:8px 14px;
+    border:0;
+    background:none;
+    color:#202122;
+    cursor:pointer;
+    font:14px/1.3 Arial, Helvetica, sans-serif;
+    text-align:left;
+    white-space:nowrap
+}
+.channel-menu-item:hover{
+    background-color:#e4f4f8
+}
+.channel-menu-item.channel-danger{
+    color:#b3261e
+}
+.channel-menu-split{
+    margin:4px 0;
+    border-top:1px solid #e5e9ec
+}

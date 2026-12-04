@@ -31,6 +31,8 @@
     // What you've typed but not sent, per channel and thread, so a refresh in the background doesn't lose it
     const drafts = new Map();
     const draftKey = () => `${openId}|${openThread}`;
+    // The message you're replying to, shown above the box until you send or drop it
+    let quoting = null;
     let accountNames = [];
     let openId = new URLSearchParams(location.hash.slice(1)).get("channel") || "";
     let openThread = "";
@@ -112,6 +114,7 @@
 
     // Messages in this channel, from others, since you last looked
     function unreadCount(channel) {
+        if (muted(channel.id)) return 0;
         const since = readRead()[channel.id] || "";
         const mine = key(me());
         return [...(channel.messages || []), ...(channel.threads || []).flatMap((thread) => thread.posts || [])]
@@ -249,6 +252,79 @@
         });
     }
 
+    // Everything about this one channel, in a dropdown by its name
+    function channelMenu(channel, canStyle) {
+        const canRun = isMine(channel) || store.isAdmin();
+        const items = element("div", { className: "channel-menu-items", hidden: true });
+        const button = element("button", {
+            type: "button", className: "channel-menu-button", "aria-haspopup": "true", "aria-expanded": "false",
+            title: `Settings for ${channel.name}`, "aria-label": `Settings for ${channel.name}`,
+            onclick: (event) => {
+                event.stopPropagation();
+                const open = items.hidden;
+                items.hidden = !open;
+                button.setAttribute("aria-expanded", String(open));
+            }
+        }, element("span", { className: "comms-gear", "aria-hidden": "true", text: "⚙" }), element("span", { className: "channel-menu-caret", "aria-hidden": "true", text: "▾" }));
+        const close = () => {
+            items.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        };
+        const item = (text, onclick, className = "") => element("button", {
+            type: "button", className: `channel-menu-item${className ? ` ${className}` : ""}`, text,
+            onclick: () => {
+                close();
+                onclick();
+            }
+        });
+        items.append(
+            ...(isMine(channel) ? [item("New thread", () => newThread(channel))] : []),
+            ...(canStyle ? [item("Icon and banner", () => editLook(channel))] : []),
+            ...(canRun ? [item("Who's in it", () => editMembers(channel))] : []),
+            item(muted(channel.id) ? "Turn notifications back on" : "Mute notifications", () => {
+                setMuted(channel.id, !muted(channel.id));
+                render();
+            }),
+            element("span", { className: "channel-menu-split" }),
+            canRun
+                ? item("Delete channel", () => {
+                    if (!window.confirm(`Delete the channel "${channel.name}" and all its messages for everyone?`)) return;
+                    openId = "";
+                    act(() => store.deleteChannel(channel.id), "Channel deleted.");
+                }, "channel-danger")
+                : item("Leave channel", () => {
+                    if (!window.confirm(`Leave "${channel.name}"? You won't see it any more unless someone adds you back.`)) return;
+                    openId = "";
+                    act(() => store.leaveChannel(channel.id), "You left the channel.");
+                }, "channel-danger"),
+            element("span", { className: "channel-menu-split" }),
+            item("Wiki settings…", openSettings));
+        // Clicking anywhere else closes it
+        document.addEventListener("click", close);
+        return element("span", { className: "channel-menu" }, button, items);
+    }
+
+    // Channels you've muted on this device: no count and no notification
+    const mutedKey = "strawberry-wiki-channels-muted";
+    function mutedList() {
+        try {
+            return new Set(JSON.parse(localStorage.getItem(mutedKey) || "[]"));
+        } catch {
+            return new Set();
+        }
+    }
+    const muted = (id) => mutedList().has(id);
+    function setMuted(id, on) {
+        const list = mutedList();
+        if (on) list.add(id);
+        else list.delete(id);
+        try {
+            localStorage.setItem(mutedKey, JSON.stringify([...list]));
+        } catch {
+            // Storage blocked; it just stays unmuted.
+        }
+    }
+
     function editLook(channel) {
         const icon = element("input", { type: "text", maxlength: "4", value: channel.icon || "", placeholder: "#" });
         const banner = element("input", { type: "color", value: channel.banner || "#1b6b80" });
@@ -293,6 +369,7 @@
                     onclick: () => {
                         openId = channel.id;
                         openThread = "";
+                        quoting = null;
                         markRead(channel);
                         history.replaceState(null, "", `#${new URLSearchParams({ channel: channel.id })}`);
                         render();
@@ -320,11 +397,7 @@
                     ? element("ul", { className: "comms-channel-list" }, ...channelList)
                     : element("p", { className: "comms-empty", text: loading ? "Loading…" : "No channels yet. Press + to start one." }))
                 : element("p", { className: "comms-empty" },
-                    element("a", { href: store.loginHref(), text: "Log in" }), " to use channels."),
-            element("div", { className: "comms-sidebar-foot" },
-                element("button", { type: "button", className: "comms-settings-button", title: "Settings", "aria-label": "Settings", onclick: openSettings },
-                    element("span", { className: "comms-gear", "aria-hidden": "true", text: "⚙" }),
-                    element("span", { text: "Settings" })))];
+                    element("a", { href: store.loginHref(), text: "Log in" }), " to use channels.")];
     }
 
     // "@all" pings everyone in the channel; "@name" pings that person. Names come from who's in the channel.
@@ -449,6 +522,7 @@
     function threadList(channel) {
         const pick = (id) => {
             openThread = id;
+            quoting = null;
             render();
         };
         const row = (id, label, count) => element("li", {},
@@ -506,6 +580,70 @@
         });
     }
 
+    // The reactions already left on a message, and a button to add one
+    function reactionRow(channel, message) {
+        const mineKey = key(me());
+        const left = Object.entries(message.reactions || {});
+        const press = (reaction) => act(() => store.toggleChannelReaction(channel.id, message.id, reaction, openThread), "", channel.id);
+        const picker = element("div", { className: "channel-reaction-picker", hidden: true },
+            ...store.reactionChoices.map(([reaction, face]) => element("button", {
+                type: "button", className: "channel-reaction-choice", text: face, title: reaction,
+                onclick: () => {
+                    picker.hidden = true;
+                    press(reaction);
+                }
+            })));
+        const add = element("button", {
+            type: "button", className: "channel-react-add", text: "+", title: "Add a reaction", "aria-label": "Add a reaction",
+            onclick: () => { picker.hidden = !picker.hidden; }
+        });
+        return element("div", { className: "channel-reactions" },
+            ...left.map(([reaction, people]) => {
+                const face = (store.reactionChoices.find(([name]) => name === reaction) || [, reaction])[1];
+                return element("button", {
+                    type: "button",
+                    className: `channel-reaction${people.includes(mineKey) ? " is-mine" : ""}`,
+                    title: people.join(", "),
+                    onclick: () => press(reaction)
+                }, face, element("span", { className: "channel-reaction-count", text: String(people.length) }));
+            }),
+            add, picker);
+    }
+
+    // Quote this message, or copy it into another channel
+    function messageActions(channel, message) {
+        const others = channels.filter((item) => item.id !== channel.id);
+        return element("div", { className: "channel-actions" },
+            element("button", {
+                type: "button", className: "wiki-link-button", text: "Quote",
+                onclick: () => {
+                    quoting = { author: message.author, text: message.text, from: channel.name };
+                    render();
+                    app.querySelector(".channel-send textarea")?.focus();
+                }
+            }),
+            others.length
+                ? element("button", { type: "button", className: "wiki-link-button", text: "Forward", onclick: () => forward(channel, message) })
+                : null);
+    }
+
+    function forward(channel, message) {
+        const others = channels.filter((item) => item.id !== channel.id);
+        const picked = element("select", { "aria-label": "Channel to forward to" },
+            ...others.map((item) => element("option", { value: item.id, text: item.name })));
+        dialog("Forward this message", [
+            element("blockquote", { className: "channel-quote" },
+                element("span", { className: "channel-quote-who", text: message.author }),
+                element("span", { className: "channel-quote-text", text: message.text.slice(0, 300) })),
+            element("label", {}, "Send it to", picked),
+            element("p", { className: "wiki-dialog-hint", text: "It's copied into that channel's main chat, saying where it came from. Only people in that channel will see it." })
+        ], "Forward", async (close) => {
+            const toId = picked.value;
+            close();
+            await act(() => store.forwardChannelMessage(toId, message, channel.name), `Forwarded to ${others.find((item) => item.id === toId)?.name}.`, toId);
+        });
+    }
+
     function messageList(channel, messages, emptyText) {
         if (!messages.length) return element("p", { className: "comms-empty", text: emptyText });
         const lastMine = [...messages].reverse().find((message) => key(message.author) === key(me()));
@@ -521,8 +659,16 @@
                 element("div", { className: "idea-meta" },
                     element("span", { className: "idea-author", text: message.author }),
                     " · ",
-                    element("time", { datetime: message.date, text: formatTime(message.date) })),
+                    element("time", { datetime: message.date, text: formatTime(message.date) }),
+                    message.forwarded ? element("span", { className: "channel-forwarded", text: ` · forwarded from ${message.forwarded}` }) : null),
+                message.quote
+                    ? element("blockquote", { className: "channel-quote" },
+                        element("span", { className: "channel-quote-who", text: message.quote.author }),
+                        element("span", { className: "channel-quote-text", text: message.quote.text }))
+                    : null,
                 showMentions(element("div", { className: "channel-text", text: message.text }), channel),
+                reactionRow(channel, message),
+                message.pending ? null : messageActions(channel, message),
                 statusText ? element("div", { className: "channel-receipt", text: statusText }) : null);
         }));
     }
@@ -563,14 +709,16 @@
             onsubmit: async (event) => {
                 event.preventDefault();
                 const text = input.value.trim();
-                if (!text || button.disabled) return;
+                if ((!text && !quoting) || button.disabled) return;
                 button.disabled = true;
                 suggestions.hidden = true;
                 pending.set(channel.id, (pending.get(channel.id) || 0) + 1);
                 render();
+                const quote = quoting;
                 try {
-                    await store.postChannelMessage(channel.id, text, threadId);
+                    await store.postChannelMessage(channel.id, text, threadId, quote ? { quote } : {});
                     input.value = "";
+                    quoting = null;
                     drafts.delete(`${channel.id}|${threadId}`);
                     await load(true);
                     status.textContent = "";
@@ -604,7 +752,15 @@
                 form.requestSubmit();
             }
         });
-        return element("div", { className: "channel-send-area" }, suggestions, form);
+        return element("div", { className: "channel-send-area" },
+            quoting
+                ? element("div", { className: "channel-quoting" },
+                    element("blockquote", { className: "channel-quote" },
+                        element("span", { className: "channel-quote-who", text: `Replying to ${quoting.author}` }),
+                        element("span", { className: "channel-quote-text", text: quoting.text.slice(0, 200) })),
+                    element("button", { type: "button", className: "channel-quote-drop", text: "×", title: "Don't quote this", "aria-label": "Don't quote this", onclick: () => { quoting = null; render(); } }))
+                : null,
+            suggestions, form);
     }
 
     function panel() {
@@ -636,20 +792,7 @@
             element("div", { className: "channel-head" },
                 element("h2", { className: "channel-title" },
                     element("span", { className: "channel-hash", "aria-hidden": "true", text: channel.icon || "#" }), channel.name),
-                element("span", { className: "channel-tools" },
-                    canStyle ? element("button", { type: "button", text: "Appearance", onclick: () => editLook(channel) }) : null,
-                    isMine(channel) || store.isAdmin() ? element("button", { type: "button", text: "Members", onclick: () => editMembers(channel) }) : null,
-                    isMine(channel) || store.isAdmin()
-                        ? element("button", { type: "button", className: "channel-danger", text: "Delete", onclick: () => {
-                            if (!window.confirm(`Delete the channel "${channel.name}" and all its messages for everyone?`)) return;
-                            openId = "";
-                            act(() => store.deleteChannel(channel.id), "Channel deleted.");
-                        } })
-                        : element("button", { type: "button", className: "channel-danger", text: "Leave", onclick: () => {
-                            if (!window.confirm(`Leave "${channel.name}"? You won't see it any more unless someone adds you back.`)) return;
-                            openId = "";
-                            act(() => store.leaveChannel(channel.id), "You left the channel.");
-                        } }))),
+                channelMenu(channel, canStyle)),
             element("p", { className: "idea-meta channel-members" },
                 `Started by ${channel.by} · ${members} ${members === 1 ? "person" : "people"}: ${(channel.members || []).join(", ")}`,
                 visiting ? element("span", { className: "channel-visiting", text: " · you're seeing this as an admin, not a member" }) : null),
