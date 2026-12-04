@@ -40,16 +40,14 @@
     "read": "2026-12-04T16:09:11.366Z"
    }
   },
-  "channel-mx9brqvy-rj5x0": {
-   "eric": {
-    "name": "Eric",
-    "typing": "2026-12-04T18:36:42.787Z"
-   }
-  },
   "channel-mx9bs0ig-taian": {
    "alex": {
     "name": "Alex",
     "typing": "2026-12-04T18:36:51.163Z"
+   },
+   "eric": {
+    "name": "Eric",
+    "typing": "2026-12-04T18:37:07.463Z"
    }
   }
  }
