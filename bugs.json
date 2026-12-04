@@ -739,12 +739,17 @@
    "severity": "minor",
    "reporter": "Rishaan",
    "reported": "2026-12-02T23:22:59.695Z",
-   "updated": "2026-12-04T20:59:03.787Z",
+   "updated": "2026-12-04T21:00:09.527Z",
    "comments": [
     {
      "author": "Alex",
      "date": "2026-12-04T03:59:41.314Z",
      "text": "you can implement it by simply adding a new page. Eric needs to approve idea by actually adding them to the wiki page"
+    },
+    {
+     "author": "Eric",
+     "date": "2026-12-04T21:00:09.527Z",
+     "text": "Ready to implement will automatically highlight idea green once approves - disapproves - needs convincing > 2 and no activity in the last 24 hours"
     }
    ],
    "history": [
