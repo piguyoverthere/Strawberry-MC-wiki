@@ -92,6 +92,20 @@
     "id": "warning-mx89n9gj",
     "date": "2026-12-04T00:49:18.499Z"
    }
+  ],
+  "unknown_person.123": [
+   {
+    "type": "warn",
+    "name": "unknown_person.123",
+    "title": "hi",
+    "message": "You're an editor now! use that info wisely",
+    "style": "plain",
+    "icon": "",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mx9boa2t",
+    "date": "2026-12-04T18:33:51.365Z"
+   }
   ]
  },
  "record": {
@@ -188,6 +202,16 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T00:49:18.499Z"
+   }
+  ],
+  "unknown_person.123": [
+   {
+    "type": "warn",
+    "title": "hi",
+    "message": "You're an editor now! use that info wisely",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-04T18:33:51.365Z"
    }
   ]
  }
