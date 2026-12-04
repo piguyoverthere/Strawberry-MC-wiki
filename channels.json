@@ -14,7 +14,14 @@
     "rishaan",
     "sai"
    ],
-   "messages": [],
+   "messages": [
+    {
+     "id": "m-mx88pfzo-j0mc",
+     "author": "Eric",
+     "text": "hi",
+     "date": "2026-12-04T00:23:00.660Z"
+    }
+   ],
    "threads": [
     {
      "id": "t-mx88mksg-7rb8",
