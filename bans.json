@@ -78,6 +78,20 @@
     "id": "warning-mwmqr3v6",
     "date": "2026-11-18T23:17:15.474Z"
    }
+  ],
+  "ansh the chunkchu": [
+   {
+    "type": "warn",
+    "name": "Ansh the Chunkchu",
+    "title": "Warning",
+    "message": "A moderation bot noticed unusual activity from your account, which violate our rule of not spamming or posting harmful content.",
+    "style": "plain",
+    "icon": "",
+    "showBy": false,
+    "by": "Eric",
+    "id": "warning-mx89n9gj",
+    "date": "2026-12-04T00:49:18.499Z"
+   }
   ]
  },
  "record": {
@@ -164,6 +178,16 @@
     "note": "",
     "by": "Eric",
     "date": "2026-11-18T23:17:15.474Z"
+   }
+  ],
+  "ansh the chunkchu": [
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "A moderation bot noticed unusual activity from your account, which violate our rule of not spamming or posting harmful content.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-04T00:49:18.499Z"
    }
   ]
  }
