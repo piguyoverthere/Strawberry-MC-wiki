@@ -1,1 +1,12 @@
-{}
+{
+ "url": "https://strawberry-wiki-write-server.xeric314.workers.dev",
+ "key": {
+  "version": 1,
+  "cipher": "AES-GCM-256",
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 600000,
+  "salt": "cQpS/46MxWYhF16AsyT6XQ==",
+  "iv": "GAaM9tjWpFltMVtg",
+  "ciphertext": "4hhnFncXzo2NfPvVOhnH2iE6lvGfxL7WU7TAdmndSrV2CaNSjok1lKfCmfSTYiE79WQnl+yvFFX3Ca5M"
+ }
+}
