@@ -6382,16 +6382,27 @@
             await checkAccount(token);
             const clean = String(url || "").trim().replace(/\/$/, "");
             if (clean && !/^https:\/\/[^\s]+$/.test(clean)) throw new Error("The address should start with https://");
-            if (clean && !key) throw new Error("Put in the key you gave the server as WIKI_KEY.");
+            const already = (await loadWriteServer()).key;
+            if (clean && !key && !already) throw new Error("Put in the key you gave the server as WIKI_KEY.");
             // Checked before saving, so a wrong password can't lock everyone out of the server
             if (clean) await unlockEither(wikiPassword);
-            const settings = clean ? { url: clean, key: await encryptToken(String(key), wikiPassword) } : {};
+            // Leaving the key box empty keeps the key that's already saved
+            const plainKey = key ? String(key) : already ? await decryptToken(already, wikiPassword) : "";
+            const settings = clean ? { url: clean, key: key ? await encryptToken(plainKey, wikiPassword) : already } : {};
             const existing = await getRepositoryFile(token, writeServerFile);
             await putRepositoryFile(token, writeServerFile, `${JSON.stringify(settings, null, 1)}\n`,
                 clean ? `${readAccount()} sets up the write server` : `${readAccount()} turns off the write server`, existing?.sha);
-            writeServerSettings = null;
-            if (clean) await unlockWriteServer(wikiPassword, true);
-            else {
+            // Held on to rather than read back: the published copy of the site is a minute or two behind,
+            // so reading it here would find the settings as they were before this save
+            writeServerSettings = clean ? settings : {};
+            writeServerLookedAt = Date.now();
+            if (clean) {
+                try {
+                    localStorage.setItem(writeKeyStorageKey, plainKey);
+                } catch {
+                    // Without storage this browser keeps writing to GitHub itself.
+                }
+            } else {
                 for (const storage of [sessionStorage, localStorage]) {
                     try {
                         storage.removeItem(writeKeyStorageKey);
