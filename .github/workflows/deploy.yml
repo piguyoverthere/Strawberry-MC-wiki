@@ -35,6 +35,9 @@ jobs:
           fetch-depth: 0
       # Keeps sitemap.xml in step with the pages, without anyone having to remember
       - run: python3 build-sitemap.py
+      # Fills in each page's title, description and link-preview tags for search engines. It edits
+      # the copy being uploaded, not the repository, so nothing is committed back
+      - run: python3 build-meta.py
       - uses: actions/configure-pages@v5
       # The site is plain files, published as they are (no Jekyll); .git and .github are left out
       - uses: actions/upload-pages-artifact@v3
