@@ -245,6 +245,45 @@
         return element("span", { className: "pdf-upload" }, button, input);
     }
 
+    // Saving the file, rather than opening it. On a managed device a PDF link is sometimes handed to an
+    // online viewer instead of the browser's own reader, and then a perfectly good PDF comes back as
+    // that viewer's error rather than the document. A download never reaches a viewer.
+    // "download" is ignored across origins, so the commit-pinned versions, which come from jsDelivr,
+    // are fetched and saved here instead of being linked straight.
+    const saveName = (pdf, version) =>
+        `${pdf.title} ${localDay(version.info.manual || version.date)}.pdf`.replace(/[\\/:*?"<>|]/g, "-");
+
+    function downloadControl(pdf, version) {
+        const name = saveName(pdf, version);
+        if (!/^https?:/i.test(version.href)) {
+            return element("a", { className: "wiki-link-button", href: version.href, download: name }, "Download");
+        }
+        const button = element("button", { type: "button", className: "wiki-link-button", text: "Download" });
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            button.textContent = "Downloading\u2026";
+            let url = "";
+            try {
+                const response = await fetch(version.href);
+                if (!response.ok) throw new Error(`the server said ${response.status}`);
+                url = URL.createObjectURL(await response.blob());
+                const link = element("a", { href: url, download: name });
+                document.body.append(link);
+                link.click();
+                link.remove();
+                status.textContent = `Saved ${name}.`;
+            } catch (failure) {
+                // Falling back to opening it is better than leaving the person with nothing
+                status.textContent = `That version couldn't be downloaded (${failure.message}), so it was opened instead.`;
+                window.open(version.href, "_blank", "noopener");
+            }
+            if (url) setTimeout(() => URL.revokeObjectURL(url), 10000);
+            button.disabled = false;
+            button.textContent = "Download";
+        });
+        return button;
+    }
+
     function changeDateButton(pdf, version) {
         return window.wikiStore?.canReview()
             ? element("button", { type: "button", className: "wiki-link-button", text: "Change date", onclick: () => changeDate(pdf, version) })
@@ -264,6 +303,7 @@
                 element("a", { className: "wiki-primary-button", href: current?.href || filePath(pdf.file), target: "_blank", rel: "noopener" }, "Open latest version"),
                 uploadControl(pdf),
                 current ? element("span", { className: "pdf-version-date" }, describeDate(current)) : null,
+                current ? downloadControl(pdf, current) : null,
                 current ? changeDateButton(pdf, current) : null),
             older.length
                 ? element("details", { className: "pdf-older" },
@@ -272,6 +312,8 @@
                         element("li", {},
                             element("a", { href: version.href, target: "_blank", rel: "noopener" }, `Version from ${formatDate(version.info.manual || version.date)}`),
                             version.info.manual ? " (set by hand) " : " ",
+                            downloadControl(pdf, version),
+                            " ",
                             changeDateButton(pdf, version)))))
                 : element("p", { className: "pdf-version-date" }, "No older versions yet."));
     }
