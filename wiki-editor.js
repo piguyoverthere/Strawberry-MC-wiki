@@ -160,6 +160,17 @@
     let editing = false;
     let savedRange = null;
 
+    // The tab icon, added here so every page gets it without each one having to say so. It's left out when
+    // a page saves, like everything else put in from here.
+    if (!document.querySelector('link[rel="icon"]')) {
+        const icon = document.createElement("link");
+        icon.rel = "icon";
+        icon.type = "image/svg+xml";
+        icon.href = "favicon.svg";
+        icon.dataset.wikiInjected = "";
+        document.head.append(icon);
+    }
+
     // Let phones lay the page out at their own width instead of a zoomed-out desktop view.
     if (!document.querySelector('meta[name="viewport"]')) {
         const viewport = document.createElement("meta");

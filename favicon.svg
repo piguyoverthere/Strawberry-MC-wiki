@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SMCW">
+    <title>Strawberry MC Wiki</title>
+    <rect width="64" height="64" rx="13" fill="#c62a3f"/>
+    <g fill="#ffffff" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" letter-spacing="-1">
+        <!-- Two lines rather than one: four letters across a 16 pixel tab are unreadable -->
+        <text x="32" y="29">SM</text>
+        <text x="32" y="55">CW</text>
+    </g>
+</svg>
