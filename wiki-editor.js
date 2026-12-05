@@ -160,6 +160,18 @@
     let editing = false;
     let savedRange = null;
 
+    // Pages that only make sense once you're signed in stay out of search results. robots.txt can't do this
+    // on a github.io project site, because crawlers only read the one at the top of the domain, but a tag on
+    // the page itself works anywhere.
+    if (["admin.html", "login.html", "communications.html", "new-page.html"].includes(currentPage)
+        && !document.querySelector('meta[name="robots"]')) {
+        const robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex, nofollow";
+        robots.dataset.wikiInjected = "";
+        document.head.append(robots);
+    }
+
     // The tab icon, added here so every page gets it without each one having to say so. It's left out when
     // a page saves, like everything else put in from here.
     if (!document.querySelector('link[rel="icon"]')) {

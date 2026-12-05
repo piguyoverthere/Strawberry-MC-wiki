@@ -30,6 +30,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The sitemap uses each page's last change date, so it needs the history
+          fetch-depth: 0
+      # Keeps sitemap.xml in step with the pages, without anyone having to remember
+      - run: python3 build-sitemap.py
       - uses: actions/configure-pages@v5
       # The site is plain files, published as they are (no Jekyll); .git and .github are left out
       - uses: actions/upload-pages-artifact@v3

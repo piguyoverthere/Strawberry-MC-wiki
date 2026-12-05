@@ -1,0 +1,34 @@
+# Search engines are welcome to list the wiki's pages. Opening one still asks for the wiki
+# password, so what people find in search is the title and a snippet, not the whole page.
+#
+# Note for whoever reads this later: on a github.io project site like this one, crawlers only
+# obey the robots.txt at the top of the domain (piguyoverthere.github.io/robots.txt), not this
+# one. The lines below work properly if the wiki ever moves to its own domain; until then the
+# pages that must stay out of search say so themselves with a noindex tag, which does work.
+User-agent: *
+Allow: /
+
+# The wiki's working files. They're public on GitHub either way, but there's no reason for
+# search engines to copy private chat and account details into their results.
+Disallow: /channels.json
+Disallow: /channel-presence.json
+Disallow: /channel-archives/
+Disallow: /accounts.json
+Disallow: /profiles.json
+Disallow: /appeals.json
+Disallow: /bans.json
+Disallow: /editing.json
+Disallow: /restore-requests.json
+Disallow: /pending-pages.json
+Disallow: /write-server.json
+Disallow: /wiki-token.json
+Disallow: /wiki-token-review.json
+Disallow: /email-config.json
+
+# Pages that only make sense once you're signed in
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /communications.html
+Disallow: /new-page.html
+
+Sitemap: https://piguyoverthere.github.io/Strawberry-MC-wiki/sitemap.xml
