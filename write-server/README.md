@@ -14,36 +14,50 @@ every few seconds.
 
 On the busiest day so far this would have turned 345 channel commits into roughly 60.
 
-## Setting it up
+## Setting it up through the Cloudflare website
 
-You need a free Cloudflare account (you have one) and Node installed. Run these from this folder.
+This way needs nothing installed. (The other way needs Node 18 or newer; this Mac has Node 8, which is too
+old for Cloudflare's command line tool.)
 
-1. Sign in to Cloudflare:
+1. **Make the Worker.** At [dash.cloudflare.com](https://dash.cloudflare.com), go to **Compute (Workers)** →
+   **Create** → **Start from Hello World** → **Deploy**. Name it `strawberry-wiki-write-server`.
 
-       npx wrangler login
+2. **Paste the code.** Open the Worker → **Edit code**. Delete what's there, paste all of `worker.js` from
+   this folder, and press **Deploy**.
 
-2. Make the store it keeps chat in, then paste the id it prints into `wrangler.toml`:
+3. **Make the store it keeps chat in.** In the left menu: **Storage & Databases** → **KV** → **Create**.
+   Call it `wiki`. Then back in the Worker: **Settings** → **Bindings** → **Add** → **KV namespace**, with
+   the variable name `WIKI` pointing at it.
 
-       npx wrangler kv namespace create WIKI
+4. **Add the two plain settings.** Still under **Settings** → **Variables and Secrets**, add:
 
-3. Put in the two secrets. Wrangler asks for each value and never writes them to a file:
+   | Name | Type | Value |
+   |---|---|---|
+   | `REPO` | Text | `piguyoverthere/Strawberry-MC-wiki` |
+   | `BRANCH` | Text | `main` |
 
-       npx wrangler secret put GITHUB_TOKEN
-       npx wrangler secret put WIKI_KEY
+5. **Add the two secrets**, same place, but choose **Secret** so they stay hidden:
 
-   - `GITHUB_TOKEN` is a fine-grained GitHub token for this repository with **Contents: Read and write**.
-     Make a fresh one rather than reusing an old one.
-   - `WIKI_KEY` is any long random text you make up. The wiki keeps it locked with the wiki password, the
-     same way it keeps the GitHub token today, and sends it with each request.
+   | Name | Value |
+   |---|---|
+   | `GITHUB_TOKEN` | a **fresh** fine-grained GitHub token for this repository with **Contents: Read and write** |
+   | `WIKI_KEY` | any long random text you make up |
 
-4. Deploy:
+6. **Set the timer.** **Settings** → **Trigger Events** → **Add** → **Cron Trigger**, set to `* * * * *`
+   (every minute). This is what writes the waiting messages to GitHub.
 
-       npx wrangler deploy
+7. **Deploy** again, and copy the address it shows, like
+   `https://strawberry-wiki-write-server.<your-name>.workers.dev`.
 
-   It prints an address like `https://strawberry-wiki-write-server.<your-name>.workers.dev`.
+8. **Tell the wiki.** Admin panel → **Write server**: paste the address, the same `WIKI_KEY`, and the wiki
+   password. The wiki keeps the key locked with that password, the way it keeps the GitHub token.
 
-5. Tell the wiki about it: open the Admin panel, find **Write server** and paste in that address and the
-   same `WIKI_KEY`. The wiki stores the key locked with the wiki password.
+## Setting it up from the command line instead
+
+Needs Node 18+. From this folder: `npx wrangler login`, then
+`npx wrangler kv namespace create WIKI` (paste the id it prints into `wrangler.toml`), then
+`npx wrangler secret put GITHUB_TOKEN` and `npx wrangler secret put WIKI_KEY`, then `npx wrangler deploy`.
+Finish with step 8 above.
 
 ## Checking it works
 
