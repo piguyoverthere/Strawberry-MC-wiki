@@ -4828,14 +4828,20 @@
     const writeKeyStorageKey = "strawberry-wiki-write-key";
     let writeServerSettings = null;
 
+    // This file is read from the published site, which runs a minute or two behind GitHub. A page open when
+    // the server is first set up would otherwise remember "there isn't one" for as long as it stayed open,
+    // so a page that hasn't found one looks again every so often.
+    let writeServerLookedAt = 0;
     async function loadWriteServer() {
-        if (writeServerSettings) return writeServerSettings;
+        const known = writeServerSettings?.url;
+        if (known || (writeServerSettings && Date.now() - writeServerLookedAt < 60000)) return writeServerSettings;
         try {
             const response = await fetch(writeServerFile, { cache: "no-cache" });
             writeServerSettings = response.ok ? await response.json() : {};
         } catch {
-            writeServerSettings = {};
+            writeServerSettings = writeServerSettings || {};
         }
+        writeServerLookedAt = Date.now();
         return writeServerSettings;
     }
 
@@ -5990,6 +5996,8 @@
         // Where the pages should read typing and read marks from
         writeServerPresence: () => serverPresence,
         usingWriteServer: () => Boolean(writeServer()),
+        // Looks again in case it was set up while this page was open
+        refreshWriteServer: () => loadWriteServer(),
         // typing: true while you're writing. read: the time of the newest message you've seen.
         // Returns true if anything was actually saved.
         async markChannelPresence(id, { typing = false, read = "" } = {}) {
