@@ -775,7 +775,7 @@
    "severity": "minor",
    "reporter": "Rishaan",
    "reported": "2026-12-02T23:22:59.695Z",
-   "updated": "2026-12-04T21:00:09.527Z",
+   "updated": "2026-12-06T23:41:09.531Z",
    "comments": [
     {
      "author": "Alex",
@@ -786,6 +786,11 @@
      "author": "Eric",
      "date": "2026-12-04T21:00:09.527Z",
      "text": "Ready to implement will automatically highlight idea green once approves - disapproves - needs convincing > 2 and no activity in the last 24 hours"
+    },
+    {
+     "author": "Sai",
+     "date": "2026-12-06T23:41:09.531Z",
+     "text": "Change the commenting rule that one makes 0 sense"
     }
    ],
    "history": [
