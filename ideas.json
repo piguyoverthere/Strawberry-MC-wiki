@@ -8740,6 +8740,11 @@
      "name": "Alex",
      "vote": "convince",
      "date": "2026-12-04T18:34:27.990Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-06T23:12:05.087Z"
     }
    },
    "replies": [
@@ -8759,7 +8764,7 @@
      "date": "2026-12-03T18:04:01.516Z"
     }
    ],
-   "lastVoteDate": "2026-12-04T18:34:27.990Z"
+   "lastVoteDate": "2026-12-06T23:12:05.087Z"
   },
   {
    "id": "idea-mx99w0vx-4mc2r",
