@@ -697,10 +697,10 @@
    "steps": "Look at my chat",
    "area": "other",
    "status": "resolved",
-   "severity": "minor",
+   "severity": "critical",
    "reporter": "Sai",
    "reported": "2026-11-29T16:38:56.854Z",
-   "updated": "2026-12-02T23:25:38.654Z",
+   "updated": "2026-12-06T23:41:33.327Z",
    "comments": [
     {
      "author": "Sai",
@@ -732,6 +732,13 @@
      "field": "severity",
      "from": "critical",
      "to": "minor"
+    },
+    {
+     "author": "Sai",
+     "date": "2026-12-06T23:41:33.327Z",
+     "field": "severity",
+     "from": "minor",
+     "to": "critical"
     }
    ]
   },
