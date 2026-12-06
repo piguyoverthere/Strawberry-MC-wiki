@@ -2913,6 +2913,11 @@
      "author": "Sai",
      "text": "freezes mobs in a 3x3 block of ice dealing suffocation damage and freezing damage",
      "date": "2026-12-06T23:04:05.582Z"
+    },
+    {
+     "author": "Sai",
+     "text": "Can also turn lava into obsidian and magma into basalt",
+     "date": "2026-12-06T23:27:53.881Z"
     }
    ]
   },
