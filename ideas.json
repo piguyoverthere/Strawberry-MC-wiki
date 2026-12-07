@@ -6913,14 +6913,21 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T22:24:33.734Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
      "text": "wats a that",
      "date": "2026-12-07T22:24:30.319Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T22:24:33.734Z"
   },
   {
    "id": "idea-doc-154",
