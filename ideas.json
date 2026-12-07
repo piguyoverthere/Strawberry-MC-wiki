@@ -6798,14 +6798,21 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T22:23:48.428Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
      "text": "ender chests exists if you make it a better idea then sure",
      "date": "2026-12-07T22:23:44.604Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T22:23:48.428Z"
   },
   {
    "id": "idea-doc-150",
