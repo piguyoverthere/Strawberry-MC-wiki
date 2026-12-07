@@ -5001,6 +5001,11 @@
      "name": "Rishaan",
      "vote": "convince",
      "date": "2026-12-02T23:09:12.601Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-07T21:42:14.096Z"
     }
    },
    "replies": [
@@ -5010,7 +5015,7 @@
      "date": "2026-12-02T23:09:03.864Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T23:09:12.601Z"
+   "lastVoteDate": "2026-12-07T21:42:14.096Z"
   },
   {
    "id": "idea-doc-92",
