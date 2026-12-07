@@ -4413,6 +4413,11 @@
      "name": "Sai",
      "vote": "disapprove",
      "date": "2026-11-10T19:40:06.484Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "disapprove",
+     "date": "2026-12-07T21:35:30.388Z"
     }
    },
    "replies": [
@@ -4421,7 +4426,8 @@
      "text": "how would you code this, cannot strip mine",
      "date": "2026-12-02T23:04:53.220Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T21:35:30.388Z"
   },
   {
    "id": "idea-doc-71",
