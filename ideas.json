@@ -10337,7 +10337,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-02T21:58:08.778Z",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T22:39:01.411Z"
+    }
+   },
    "replies": [
     {
      "author": "aadi",
@@ -10354,7 +10360,8 @@
      "text": "Sorry anch it wont be for gaming consols because due to copyright reasons, we probarbly wont be able to add it to the minecraft marketplace, aka the only place to download bedrock mods for consols. :(",
      "date": "2026-12-02T22:58:46.374Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T22:39:01.411Z"
   },
   {
    "id": "idea-mx6ogagg-6s564",
