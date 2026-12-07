@@ -5623,8 +5623,14 @@
      "name": "Eric",
      "vote": "approve",
      "source": "document"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T22:14:27.340Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-07T22:14:27.340Z"
   },
   {
    "id": "idea-doc-111",
