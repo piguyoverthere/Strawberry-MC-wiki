@@ -4589,14 +4589,21 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T21:36:56.282Z"
+    }
+   },
    "replies": [
     {
      "author": "Rishaan",
      "text": "why? minecarts are enough",
      "date": "2026-12-02T23:07:08.244Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T21:36:56.282Z"
   },
   {
    "id": "idea-doc-78",
