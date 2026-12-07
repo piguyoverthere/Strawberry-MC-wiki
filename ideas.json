@@ -5303,9 +5303,14 @@
      "name": "ZafarPhaseurliver",
      "vote": "convince",
      "date": "2026-12-07T21:44:30.959Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-07T21:44:49.160Z"
     }
    },
-   "lastVoteDate": "2026-12-07T21:44:30.959Z"
+   "lastVoteDate": "2026-12-07T21:44:49.160Z"
   },
   {
    "id": "idea-doc-100",
