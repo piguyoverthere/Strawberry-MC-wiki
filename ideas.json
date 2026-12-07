@@ -4855,14 +4855,21 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "disapprove",
+     "date": "2026-12-07T21:40:43.552Z"
+    }
+   },
    "replies": [
     {
      "author": "Rishaan",
      "text": "you can dye them",
      "date": "2026-12-02T23:08:27.486Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T21:40:43.552Z"
   },
   {
    "id": "idea-doc-88",
