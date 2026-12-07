@@ -4534,7 +4534,13 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T21:36:39.370Z"
+    }
+   },
    "replies": [
     {
      "author": "Rishaan",
@@ -4542,7 +4548,7 @@
      "date": "2026-12-02T23:06:19.312Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T23:06:45.857Z"
+   "lastVoteDate": "2026-12-07T21:36:39.370Z"
   },
   {
    "id": "idea-doc-76",
