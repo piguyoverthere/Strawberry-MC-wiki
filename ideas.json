@@ -5927,7 +5927,14 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T22:15:38.982Z"
+    }
+   },
+   "lastVoteDate": "2026-12-07T22:15:38.982Z"
   },
   {
    "id": "idea-doc-121",
