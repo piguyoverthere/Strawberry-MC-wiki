@@ -5455,9 +5455,14 @@
      "name": "Sai",
      "vote": "disapprove",
      "date": "2026-12-01T00:51:30.308Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-07T21:45:36.382Z"
     }
    },
-   "lastVoteDate": "2026-12-01T00:51:30.308Z",
+   "lastVoteDate": "2026-12-07T21:45:36.382Z",
    "replies": [
     {
      "author": "ZafarPhaseurliver",
