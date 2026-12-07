@@ -4965,8 +4965,14 @@
      "name": "Rishaan",
      "vote": "disapprove",
      "source": "document"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-07T21:42:05.298Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-07T21:42:05.298Z"
   },
   {
    "id": "idea-doc-91",
