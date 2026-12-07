@@ -1628,6 +1628,11 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-19T22:37:23.223Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "disapprove",
+     "date": "2026-12-07T19:37:23.587Z"
     }
    },
    "replies": [
@@ -1649,7 +1654,7 @@
    ],
    "edited": "2026-11-17T19:18:29.328Z",
    "editedBy": "Alex",
-   "lastVoteDate": "2026-11-19T22:37:23.223Z"
+   "lastVoteDate": "2026-12-07T19:37:23.587Z"
   },
   {
    "id": "idea-doc-24",
