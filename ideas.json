@@ -3678,6 +3678,11 @@
      "name": "Eric",
      "vote": "disapprove",
      "source": "document"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T19:49:49.254Z"
     }
    },
    "replies": [
@@ -3743,7 +3748,8 @@
      "text": ">:)",
      "date": "2026-12-06T23:23:43.433Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T19:49:49.254Z"
   },
   {
    "id": "idea-doc-53",
