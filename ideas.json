@@ -4568,8 +4568,14 @@
      "name": "Rishaan",
      "vote": "approve",
      "source": "document"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T21:36:46.450Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-07T21:36:46.450Z"
   },
   {
    "id": "idea-doc-77",
