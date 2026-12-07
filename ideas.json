@@ -4501,7 +4501,13 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T21:36:30.952Z"
+    }
+   },
    "replies": [
     {
      "author": "Rishaan",
@@ -4514,7 +4520,7 @@
      "date": "2026-12-02T23:08:21.530Z"
     }
    ],
-   "lastVoteDate": "2026-12-02T23:06:39.408Z"
+   "lastVoteDate": "2026-12-07T21:36:30.952Z"
   },
   {
    "id": "idea-doc-75",
