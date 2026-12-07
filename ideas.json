@@ -6710,14 +6710,21 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T22:22:49.414Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
      "text": "no, eyes of ender exists. they can be connected to but shouldnt have to be",
      "date": "2026-12-07T22:22:46.328Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T22:22:49.414Z"
   },
   {
    "id": "idea-doc-147",
