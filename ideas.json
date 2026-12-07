@@ -4946,7 +4946,14 @@
      "vote": "approve",
      "source": "document"
     }
-   }
+   },
+   "replies": [
+    {
+     "author": "ZafarPhaseurliver",
+     "text": "campfires should only repel mobs when player sleeping",
+     "date": "2026-12-07T21:42:07.390Z"
+    }
+   ]
   },
   {
    "id": "idea-doc-90",
