@@ -7345,9 +7345,14 @@
      "name": "Sai",
      "vote": "approve",
      "date": "2026-12-01T01:00:00.605Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T22:27:02.150Z"
     }
    },
-   "lastVoteDate": "2026-12-01T01:00:00.605Z"
+   "lastVoteDate": "2026-12-07T22:27:02.150Z"
   },
   {
    "id": "idea-doc-169",
