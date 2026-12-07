@@ -8391,9 +8391,14 @@
      "name": "Alex",
      "vote": "disapprove",
      "date": "2026-12-03T17:01:40.004Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "disapprove",
+     "date": "2026-12-07T22:33:45.458Z"
     }
    },
-   "lastVoteDate": "2026-12-03T17:01:40.004Z",
+   "lastVoteDate": "2026-12-07T22:33:45.458Z",
    "replies": [
     {
      "author": "Alex",
