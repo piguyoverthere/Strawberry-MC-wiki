@@ -5707,6 +5707,11 @@
      "name": "Sai",
      "vote": "approve",
      "source": "document"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T22:14:38.669Z"
     }
    },
    "replies": [
@@ -5715,7 +5720,8 @@
      "text": "?",
      "date": "2026-12-07T22:14:33.724Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T22:14:38.669Z"
   },
   {
    "id": "idea-doc-114",
