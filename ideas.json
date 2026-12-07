@@ -5637,14 +5637,21 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-07T21:46:47.042Z"
+    }
+   },
    "replies": [
     {
      "author": "Eric",
      "text": "copying zelda alert",
      "date": "2026-12-07T21:46:36.611Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T21:46:47.042Z"
   },
   {
    "id": "idea-doc-112",
