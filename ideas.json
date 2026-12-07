@@ -4800,6 +4800,11 @@
      "name": "Eric",
      "vote": "approve",
      "source": "document"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T21:40:18.261Z"
     }
    },
    "replies": [
@@ -4808,7 +4813,8 @@
      "text": "so uh proximity voice chat?",
      "date": "2026-12-02T23:08:05.433Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T21:40:18.261Z"
   },
   {
    "id": "idea-doc-86",
