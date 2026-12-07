@@ -5240,14 +5240,21 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-07T21:44:23.803Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
      "text": "explain more",
      "date": "2026-12-07T21:44:15.166Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-07T21:44:23.803Z"
   },
   {
    "id": "idea-doc-98",
