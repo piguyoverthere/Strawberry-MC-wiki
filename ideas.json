@@ -3225,6 +3225,11 @@
      "name": "aadi",
      "vote": "disapprove",
      "date": "2026-12-02T23:19:33.497Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T19:46:16.858Z"
     }
    },
    "replies": [
@@ -3282,7 +3287,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-02T23:19:33.497Z"
+   "lastVoteDate": "2026-12-07T19:46:16.858Z"
   },
   {
    "id": "idea-doc-45",
