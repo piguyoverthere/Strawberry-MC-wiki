@@ -4910,8 +4910,8 @@
    "votes": {
     "eric": {
      "name": "Eric",
-     "vote": "approve",
-     "source": "document"
+     "vote": "convince",
+     "date": "2026-12-07T21:41:48.295Z"
     },
     "zafarphaseurliver": {
      "name": "ZafarPhaseurliver",
@@ -4919,7 +4919,7 @@
      "date": "2026-12-07T21:41:32.920Z"
     }
    },
-   "lastVoteDate": "2026-12-07T21:41:32.920Z"
+   "lastVoteDate": "2026-12-07T21:41:48.295Z"
   },
   {
    "id": "idea-doc-89",
