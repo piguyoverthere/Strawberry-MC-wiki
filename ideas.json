@@ -5732,7 +5732,17 @@
      "vote": "approve",
      "date": "2026-11-10T19:41:02.866Z"
     }
-   }
+   },
+   "replies": [
+    {
+     "author": "Eric",
+     "text": "@aadi PLS fix all links",
+     "date": "2026-12-07T21:48:16.075Z",
+     "mentions": [
+      "aadi"
+     ]
+    }
+   ]
   },
   {
    "id": "idea-doc-116",
