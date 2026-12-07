@@ -5293,7 +5293,14 @@
    ],
    "status": "",
    "source": "document",
-   "votes": {}
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T21:44:30.959Z"
+    }
+   },
+   "lastVoteDate": "2026-12-07T21:44:30.959Z"
   },
   {
    "id": "idea-doc-100",
