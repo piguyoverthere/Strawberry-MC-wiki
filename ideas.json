@@ -5273,8 +5273,14 @@
      "name": "Eric",
      "vote": "approve",
      "source": "document"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "approve",
+     "date": "2026-12-07T21:44:26.623Z"
     }
-   }
+   },
+   "lastVoteDate": "2026-12-07T21:44:26.623Z"
   },
   {
    "id": "idea-doc-99",
