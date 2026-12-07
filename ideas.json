@@ -1461,9 +1461,14 @@
      "name": "Theodore",
      "vote": "approve",
      "date": "2026-11-19T22:36:55.477Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-07T19:35:34.832Z"
     }
    },
-   "lastVoteDate": "2026-11-19T22:36:55.477Z"
+   "lastVoteDate": "2026-12-07T19:35:34.832Z"
   },
   {
    "id": "idea-doc-20",
