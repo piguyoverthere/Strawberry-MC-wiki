@@ -5642,6 +5642,11 @@
      "name": "Eric",
      "vote": "convince",
      "date": "2026-12-07T21:46:47.042Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "disapprove",
+     "date": "2026-12-07T22:14:21.849Z"
     }
    },
    "replies": [
@@ -5651,7 +5656,7 @@
      "date": "2026-12-07T21:46:36.611Z"
     }
    ],
-   "lastVoteDate": "2026-12-07T21:46:47.042Z"
+   "lastVoteDate": "2026-12-07T22:14:21.849Z"
   },
   {
    "id": "idea-doc-112",
