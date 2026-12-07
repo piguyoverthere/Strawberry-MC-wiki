@@ -5598,9 +5598,14 @@
      "name": "ZafarPhaseurliver",
      "vote": "disapprove",
      "date": "2026-12-07T21:45:57.659Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-07T21:46:13.266Z"
     }
    },
-   "lastVoteDate": "2026-12-07T21:45:57.659Z"
+   "lastVoteDate": "2026-12-07T21:46:13.266Z"
   },
   {
    "id": "idea-doc-110",
