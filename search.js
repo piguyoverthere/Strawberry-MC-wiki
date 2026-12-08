@@ -4,6 +4,7 @@ const pages = [
     { title: "Threads & Debates", href: "discussions.html", keywords: "mc controversy resolver debates threads discussions archive" },
     { title: "PDF Documents", href: "documents.html", keywords: "pdf open source documents versions older history download mc controversy resolver" },
     { title: "About", href: "about.html", keywords: "about strawberry mc wiki" },
+    { title: "Docs", href: "docs.html", keywords: "docs documents formal articles blogs papers writing specifications design notes" },
     { title: "Changelog", href: "changelog.html", keywords: "changelog patches patch notes site updates new features fixes history" },
     { title: "All Pages", href: "all-pages.html", keywords: "all pages index list alphabetical a-z directory contents" },
     { title: "Archives", href: "archives.html", keywords: "archive archives deleted ideas old debates threads restore" },
@@ -379,6 +380,7 @@ const randomPageButton = document.querySelector("#random-page-button");
 const kinds = {
     page: { label: "Page", plural: "pages", order: 0 },
     news: { label: "News", plural: "news", order: 1 },
+    doc: { label: "Doc", plural: "docs", order: 1 },
     user: { label: "User", plural: "users", order: 2 },
     idea: { label: "Idea", plural: "ideas", order: 3 },
     thread: { label: "Thread", plural: "threads", order: 4 },
@@ -391,7 +393,7 @@ const maxShown = 12;
 
 const items = pages.map((page) => ({
     ...page,
-    kind: /^news-/.test(page.href) ? "news" : /#/.test(page.href) ? "section" : "page"
+    kind: /^news-/.test(page.href) ? "news" : /^doc-/.test(page.href) ? "doc" : /#/.test(page.href) ? "section" : "page"
 }));
 
 let extrasLoading = null;

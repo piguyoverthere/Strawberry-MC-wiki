@@ -3,12 +3,15 @@
     const pagePath = decodeURIComponent(location.pathname);
     const deploymentPath = pagePath.slice(0, pagePath.lastIndexOf("/") + 1);
     const currentPage = pagePath.split("/").pop() || "index.html";
-    const pageFilePattern = /^(?:page|news|tutorial)-[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
+    const pageFilePattern = /^(?:page|news|tutorial|doc)-[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
     const params = new URLSearchParams(location.search);
     const isNewPage = currentPage === "new-page.html";
     const newPageFile = isNewPage && pageFilePattern.test(params.get("file") || "") ? params.get("file") : null;
     const targetFile = newPageFile || currentPage;
     const isNewsArticle = Boolean(newPageFile && newPageFile.startsWith("news-"));
+    // A Docs document: written by admins, listed on docs.html, and laid out as a document rather than a wiki page
+    const isDocArticle = Boolean(newPageFile && newPageFile.startsWith("doc-"));
+    const isDocPage = isDocArticle || /^doc-/.test(currentPage);
     const storageKey = `strawberry-wiki-draft:${newPageFile ? deploymentPath + newPageFile : pagePath}`;
     const bookmarkStorageKey = `strawberry-wiki-bookmarks:${deploymentPath}`;
     const localPagesStorageKey = `strawberry-wiki-local-pages:${deploymentPath}`;
@@ -832,7 +835,7 @@
     }
 
     if (newPageFile) {
-        const title = params.get("title")?.trim() || newPageFile.replace(/^(?:page|news|tutorial)-|\.html$/g, "").replace(/-/g, " ");
+        const title = params.get("title")?.trim() || newPageFile.replace(/^(?:page|news|tutorial|doc)-|\.html$/g, "").replace(/-/g, " ");
         const heading = root.querySelector("h1");
         if (heading) {
             heading.textContent = title;
@@ -849,6 +852,12 @@
             backLink.innerHTML = '<a href="news.html">← Back to News</a>';
             root.append(backLink);
         }
+    }
+
+    // The document look: a measured column, a serif face and a title block. Set on the body so a document
+    // reads as one whether it is being written or has been committed.
+    if (isDocPage) {
+        document.body.classList.add("wiki-document");
     }
 
     const originalContent = serializeContent();
@@ -968,6 +977,15 @@
             aboutLink.dataset.wikiInjected = "";
             if (currentPage === "about.html") aboutLink.setAttribute("aria-current", "page");
             nav.insertBefore(aboutLink, pdfLink);
+            // Docs sits beside About rather than in a menu: it's a section of its own, not part of Community
+            const docsLink = document.createElement("a");
+            docsLink.className = "wiki-docs-link";
+            docsLink.href = "docs.html";
+            docsLink.textContent = "Docs";
+            docsLink.title = "Formal articles and documents";
+            docsLink.dataset.wikiInjected = "";
+            if (currentPage === "docs.html" || /^doc-/.test(targetFile)) docsLink.setAttribute("aria-current", "page");
+            nav.insertBefore(docsLink, pdfLink);
             for (const [label, links] of navMenus) {
                 nav.insertBefore(buildNavMenu(label, links), pdfLink);
             }
@@ -982,7 +1000,7 @@
             nav.insertBefore(tutorialLink, pdfLink);
             // On narrow screens these links fold into one menu, so the account buttons stay on the top row
             const allMenu = buildNavMenu('☰<span class="nav-menu-word"> Menu</span>', [
-                ["home-index.html", "Home"], ["about.html", "About"], ["tutorial-index.html", "ComScript Tutorial"],
+                ["home-index.html", "Home"], ["about.html", "About"], ["docs.html", "Docs"], ["tutorial-index.html", "ComScript Tutorial"],
                 [null, "Wiki"], ...navMenus[0][1], [null, "Community"], ...navMenus[1][1]
             ]);
             allMenu.classList.add("nav-menu-all");
@@ -3412,6 +3430,11 @@
         return authorSlug && titleSlug ? `news-${authorSlug}-${titleSlug}.html` : "";
     }
 
+    function docFileName(title) {
+        const slug = slugPart(title);
+        return slug ? `doc-${slug}.html` : "";
+    }
+
     const newPageDialog = createDialog(`
         <form method="dialog">
             <h2 class="wiki-new-page-heading">Create a new page</h2>
@@ -3504,22 +3527,29 @@
     templateSelect.addEventListener("change", showTemplateHint);
 
     function dialogFileName() {
-        return newPageKind === "news"
-            ? newsFileName(newPageAuthorInput.value, newPageTitleInput.value)
-            : slugify(newPageTitleInput.value);
+        if (newPageKind === "news") return newsFileName(newPageAuthorInput.value, newPageTitleInput.value);
+        if (newPageKind === "doc") return docFileName(newPageTitleInput.value);
+        return slugify(newPageTitleInput.value);
     }
 
     function openNewPageDialog(kind = "page") {
         newPageKind = kind;
         const isArticle = kind === "news";
-        newPageDialog.querySelector(".wiki-new-page-heading").textContent = isArticle ? "Write a news article" : "Create a new page";
-        newPageDialog.querySelector(".wiki-new-page-title-label").textContent = isArticle ? "Article title" : "Page title";
-        newPageDialog.querySelector('button[type="submit"]').textContent = isArticle ? "Start writing" : "Create page";
-        articleFields.hidden = !isArticle;
-        templateField.hidden = isArticle;
+        const isDoc = kind === "doc";
+        // Both articles and documents are written by a named person on a date, so both want the author fields
+        const byAuthor = isArticle || isDoc;
+        newPageDialog.querySelector(".wiki-new-page-heading").textContent =
+            isDoc ? "Write a document" : isArticle ? "Write a news article" : "Create a new page";
+        newPageDialog.querySelector(".wiki-new-page-title-label").textContent =
+            isDoc ? "Document title" : isArticle ? "Article title" : "Page title";
+        newPageDialog.querySelector('button[type="submit"]').textContent = byAuthor ? "Start writing" : "Create page";
+        newPageDialog.querySelector(".wiki-article-fields .wiki-dialog-hint").textContent =
+            isDoc ? "One or two sentences shown under the title on the Docs page." : "One or two sentences shown on the News page.";
+        articleFields.hidden = !byAuthor;
+        templateField.hidden = byAuthor;
         templateSelect.value = "blank";
         showTemplateHint();
-        newPageAuthorInput.required = isArticle;
+        newPageAuthorInput.required = byAuthor;
         try {
             newPageAuthorInput.value = localStorage.getItem(authorStorageKey) || "";
         } catch {
@@ -3580,8 +3610,8 @@
         }
         const keywords = normalizeKeywords(newPageKeywordsInput.value) || normalizeKeywords(title);
         const entry = { title, file, href: getDraftPageHref(file, title), keywords };
-        if (newPageKind === "news") {
-            Object.assign(entry, { kind: "news", author, date: todayString(), summary: newPageSummaryInput.value.trim() });
+        if (newPageKind === "news" || newPageKind === "doc") {
+            Object.assign(entry, { kind: newPageKind, author, date: todayString(), summary: newPageSummaryInput.value.trim() });
             try {
                 localStorage.setItem(authorStorageKey, author);
             } catch {
@@ -3589,6 +3619,27 @@
             }
         }
         saveLocalPage(entry);
+        // A document starts with its title block and the shape of a formal piece of writing, so it is a document
+        // from the first keystroke rather than something to be laid out afterwards.
+        if (newPageKind === "doc") {
+            const safe = (value) => value.replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
+            const summary = newPageSummaryInput.value.trim();
+            try {
+                localStorage.setItem(`strawberry-wiki-draft:${deploymentPath}${file}`, JSON.stringify({
+                    version: 2,
+                    html: `<h1>${safe(title)}</h1>`
+                        + `<p class="doc-byline">By ${safe(author)} · ${formatNewsDate(todayString())}</p>`
+                        + `<p class="doc-abstract">${safe(summary) || "[What this document covers, in a paragraph.]"}</p>`
+                        + "<h2>Introduction</h2><p>[Why this document exists and what it decides or explains.]</p>"
+                        + "<h2>Background</h2><p>[What a reader needs to know first.]</p>"
+                        + "<h2>Details</h2><p>[The body of the document. Use heading 3 for divisions.]</p>"
+                        + "<h2>Conclusion</h2><p>[What follows from the above.]</p>",
+                    saved: new Date().toISOString()
+                }));
+            } catch {
+                // Without storage the document starts blank.
+            }
+        }
         const template = newPageKind === "page" ? pageTemplates[templateSelect.value] : null;
         if (template && templateSelect.value !== "blank") {
             const safe = (text) => text.replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
@@ -3855,7 +3906,9 @@
             return;
         }
         commitDialog.querySelector(".wiki-commit-file").textContent = targetFile;
-        commitDialog.querySelector("#wiki-commit-message").value = isNewsArticle
+        commitDialog.querySelector("#wiki-commit-message").value = isDocArticle
+            ? `Publish document: ${getCurrentTitle()}`
+            : isNewsArticle
             ? `Publish news article: ${getCurrentTitle()}`
             : newPageFile && !isPublishedNewPage()
                 ? `Create ${getCurrentTitle()} page`
@@ -4149,6 +4202,28 @@
         return { path: "news.js", text: updated };
     }
 
+    // docs.js with this document added first, or null if it's already there
+    async function docsIndexChange(token, article) {
+        const docsFile = await getRepositoryFile(token, "docs.js");
+        if (!docsFile) {
+            throw new Error("docs.js was not found in the repository.");
+        }
+        if (docsFile.text.includes(`href: ${JSON.stringify(article.href)}`)) {
+            return null;
+        }
+        const marker = "const docArticles = [";
+        const listStart = docsFile.text.indexOf(marker);
+        if (listStart === -1) {
+            throw new Error("Could not find the document list in docs.js.");
+        }
+        // Newest documents go first.
+        const newline = docsFile.text.includes("\r\n") ? "\r\n" : "\n";
+        const insertAt = listStart + marker.length;
+        const fields = ["title", "author", "date", "href", "summary"].map((field) => `${field}: ${JSON.stringify(article[field])}`).join(", ");
+        const updated = `${docsFile.text.slice(0, insertAt)}${newline}    { ${fields} },${docsFile.text.slice(insertAt)}`;
+        return { path: "docs.js", text: updated };
+    }
+
     // A JSON file after change(data), in the same layout updateRepositoryJson saves; null if change returns false
     async function jsonChange(token, file, change) {
         const current = await getRepositoryFile(token, file);
@@ -4209,7 +4284,7 @@
             // The page, its review-queue entry, its search and News entries and clearing your "editing" note all go
             // in one commit: one site update instead of up to five
             let searchNote = "";
-            const article = isNewsArticle ? readLocalPages().find((page) => page.file === newPageFile) : null;
+            const article = isNewsArticle || isDocArticle ? readLocalPages().find((page) => page.file === newPageFile) : null;
             await commitTogether(token, message, async () => {
                 searchNote = "";
                 const files = [{ path: targetFile, text: pageHtml }];
@@ -4230,17 +4305,19 @@
                     } catch (error) {
                         searchNote = ` The page was committed, but adding it to search failed: ${error.message}`;
                     }
-                    if (isNewsArticle) {
+                    if (isNewsArticle || isDocArticle) {
+                        const listed = {
+                            title,
+                            author: article?.author || "",
+                            date: article?.date || todayString(),
+                            href: newPageFile,
+                            summary: article?.summary || ""
+                        };
+                        const where = isDocArticle ? "Docs" : "News";
                         try {
-                            files.push(await newsIndexChange(token, {
-                                title,
-                                author: article?.author || "",
-                                date: article?.date || todayString(),
-                                href: newPageFile,
-                                summary: article?.summary || ""
-                            }));
+                            files.push(await (isDocArticle ? docsIndexChange : newsIndexChange)(token, listed));
                         } catch (error) {
-                            searchNote += ` The article was committed, but adding it to the News page failed: ${error.message}`;
+                            searchNote += ` The ${isDocArticle ? "document" : "article"} was committed, but adding it to the ${where} page failed: ${error.message}`;
                         }
                     }
                 }
@@ -4271,7 +4348,7 @@
             if (newPageFile) {
                 const link = document.createElement("a");
                 link.href = newPageFile;
-                link.textContent = isNewsArticle ? "Open the article" : "Open the new page";
+                link.textContent = isDocArticle ? "Open the document" : isNewsArticle ? "Open the article" : "Open the new page";
                 status.append(link);
             }
         } catch (error) {
@@ -4655,7 +4732,9 @@
             document.title = `${title} | Strawberry MC`;
         }
         setEditing(true);
-        status.textContent = isNewsArticle
+        status.textContent = isDocArticle
+            ? `New document ${newPageFile}: write it, then save and commit it to GitHub to publish it on the Docs page.`
+            : isNewsArticle
             ? `New article ${newPageFile}: write it, then save and commit it to GitHub to publish it on the News page.`
             : `New page ${newPageFile}: write your content, then save and commit it to GitHub.`;
     }
@@ -4767,6 +4846,15 @@
     }, { passive: true });
 
     document.querySelector("#new-article-button")?.addEventListener("click", () => openNewPageDialog("news"));
+    // Writing a document is an admin job, so the button is only there for admins and operators
+    const newDocButton = document.querySelector("#new-doc-button");
+    if (newDocButton) {
+        newDocButton.hidden = !isAdminRole(readRole());
+        newDocButton.addEventListener("click", () => {
+            if (!requireAdmin()) return;
+            openNewPageDialog("doc");
+        });
+    }
 
     // Shared data store for interactive pages (Ideas, Threads & Debates, Bug Tracker). Writes need a wiki account.
     // The wiki password (admins and editors) or the review password (reviewers) unlocks the shared GitHub token, and
