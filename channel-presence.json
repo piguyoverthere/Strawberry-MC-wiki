@@ -147,12 +147,17 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-07T19:12:38.451Z",
-    "typing": "2026-12-08T18:18:23.011Z"
+    "read": "2026-12-07T19:12:38.451Z"
    },
    "aadi": {
     "name": "aadi",
     "read": "2026-12-07T22:39:48.178Z"
+   }
+  },
+  "channel-mxf23zbf-uwebi": {
+   "zafarphaseurliver": {
+    "name": "ZafarPhaseurliver",
+    "typing": "2026-12-08T18:52:53.422Z"
    }
   }
  }
