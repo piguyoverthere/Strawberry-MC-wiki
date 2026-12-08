@@ -837,6 +837,21 @@
      "to": "resolved"
     }
    ]
+  },
+  {
+   "id": "bug-23",
+   "number": 23,
+   "title": "Eric is being a bit too cursed",
+   "description": "eric is being a intrestingpersonel abusing his coding powers and also crashing out on people breaking the rules that HE HIMSELF ALSO BROKE. this is crispy behaivior. we need to unite and maybe poke/bash eric",
+   "steps": "break rule or try to add an idea that eric doesnt aproove of even if the idea isnt even that bad",
+   "area": "other",
+   "status": "unresolved",
+   "severity": "critical",
+   "reporter": "ZafarPhaseurliver",
+   "reported": "2026-12-08T19:43:44.427Z",
+   "updated": "2026-12-08T19:43:44.427Z",
+   "comments": [],
+   "history": []
   }
  ]
 }
