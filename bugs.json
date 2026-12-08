@@ -677,8 +677,14 @@
    "severity": "minor",
    "reporter": "Eric",
    "reported": "2026-11-13T19:38:47.122Z",
-   "updated": "2026-12-04T21:02:47.483Z",
-   "comments": [],
+   "updated": "2026-12-08T22:55:50.368Z",
+   "comments": [
+    {
+     "author": "Eric",
+     "date": "2026-12-08T22:55:50.368Z",
+     "text": "only report bugs relating to the mod or this website"
+    }
+   ],
    "history": [
     {
      "author": "Eric",
