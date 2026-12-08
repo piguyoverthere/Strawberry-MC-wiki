@@ -2,6 +2,7 @@
 // This list is the index shown on docs.html, newest first. Committing a new document adds a line here
 // (see docsIndexChange in wiki-editor.js), the same way News keeps its own list.
 const docArticles = [
+    { title: "Transcribed conversation: 12/3/2026", author: "Eric, the foots", date: "2026-12-08", href: "doc-transcribed-conversation-12-3-2026.html", summary: "" },
 ];
 
 (() => {

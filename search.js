@@ -347,6 +347,7 @@ const pages = [
     { title: "RIOT II", href: "news-sai-riot-ii.html", keywords: "riot ii" },
     { title: "RIOT ३", href: "news-eric-the-foots-riot.html", keywords: "riot ३" },
     { title: "Cut Down On Ideas", href: "news-rishaan-cut-down-on-ideas.html", keywords: "cut down on ideas" },
+    { title: "Transcribed conversation: 12/3/2026", href: "doc-transcribed-conversation-12-3-2026.html", keywords: "transcribed conversation: 12/3/2026" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
