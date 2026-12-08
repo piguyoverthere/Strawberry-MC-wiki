@@ -4156,14 +4156,9 @@
      "name": "Alex",
      "vote": "approve",
      "date": "2026-11-12T19:18:00.566Z"
-    },
-    "sai": {
-     "name": "Sai",
-     "vote": "disapprove",
-     "date": "2026-12-08T01:45:10.797Z"
     }
    },
-   "lastVoteDate": "2026-12-08T01:45:10.797Z"
+   "lastVoteDate": "2026-12-08T01:45:17.670Z"
   },
   {
    "id": "idea-doc-61",
