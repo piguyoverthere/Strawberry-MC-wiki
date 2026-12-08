@@ -855,8 +855,14 @@
    "severity": "critical",
    "reporter": "ZafarPhaseurliver",
    "reported": "2026-12-08T19:43:44.427Z",
-   "updated": "2026-12-08T22:55:21.094Z",
-   "comments": [],
+   "updated": "2026-12-08T22:56:19.268Z",
+   "comments": [
+    {
+     "author": "Eric",
+     "date": "2026-12-08T22:56:19.268Z",
+     "text": "only report bugs relating to the mod or this website"
+    }
+   ],
    "history": [
     {
      "author": "Eric",
