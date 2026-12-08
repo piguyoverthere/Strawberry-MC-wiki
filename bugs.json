@@ -852,10 +852,10 @@
    "steps": "break rule or try to add an idea that eric doesnt aproove of even if the idea isnt even that bad",
    "area": "other",
    "status": "resolved",
-   "severity": "critical",
+   "severity": "minor",
    "reporter": "ZafarPhaseurliver",
    "reported": "2026-12-08T19:43:44.427Z",
-   "updated": "2026-12-08T22:56:19.268Z",
+   "updated": "2026-12-08T22:56:22.966Z",
    "comments": [
     {
      "author": "Eric",
@@ -870,6 +870,13 @@
      "field": "status",
      "from": "unresolved",
      "to": "resolved"
+    },
+    {
+     "author": "Eric",
+     "date": "2026-12-08T22:56:22.966Z",
+     "field": "severity",
+     "from": "critical",
+     "to": "minor"
     }
    ]
   }
