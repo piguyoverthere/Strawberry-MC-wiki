@@ -10833,13 +10833,7 @@
    "status": "",
    "source": "site",
    "created": "2026-12-09T20:15:30.040Z",
-   "votes": {
-    "eric": {
-     "name": "Eric",
-     "vote": "convince",
-     "date": "2026-12-09T20:48:09.662Z"
-    }
-   },
+   "votes": {},
    "replies": [
     {
      "author": "ZafarPhaseurliver",
@@ -10852,7 +10846,7 @@
      "date": "2026-12-09T20:47:58.297Z"
     }
    ],
-   "lastVoteDate": "2026-12-09T20:48:09.662Z"
+   "lastVoteDate": "2026-12-09T20:48:15.964Z"
   }
  ]
 }
