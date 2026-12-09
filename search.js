@@ -349,6 +349,7 @@ const pages = [
     { title: "Cut Down On Ideas", href: "news-rishaan-cut-down-on-ideas.html", keywords: "cut down on ideas" },
     { title: "Transcribed conversation: 12/3/2026", href: "doc-transcribed-conversation-12-3-2026.html", keywords: "transcribed conversation: 12/3/2026" },
     { title: "Transcribed debate: About the spectral", href: "doc-transcribed-debate-about-the-spectral.html", keywords: "transcribed debate: about the spectral" },
+    { title: "Possible End Dimension Remake INFO [draft]", href: "doc-possible-end-dimension-remake-info.html", keywords: "possible end dimension remake info" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
