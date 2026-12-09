@@ -10820,7 +10820,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-09T20:05:10.995Z",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-09T20:50:22.152Z"
+    }
+   },
    "edited": "2026-12-09T20:05:47.818Z",
    "editedBy": "ZafarPhaseurliver",
    "replies": [
@@ -10834,7 +10840,8 @@
      "text": "will approve if you make it a limited amount of rerolls",
      "date": "2026-12-09T20:48:58.231Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-09T20:50:22.152Z"
   },
   {
    "id": "idea-mxgki96g-5bt8s",
