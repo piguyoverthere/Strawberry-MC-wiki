@@ -908,6 +908,21 @@
      "to": "critical"
     }
    ]
+  },
+  {
+   "id": "bug-24",
+   "number": 24,
+   "title": "Idk where all the implemented mods are",
+   "description": "idk where it is pls tell me where",
+   "steps": "just tell me pls",
+   "area": "wiki",
+   "status": "unresolved",
+   "severity": "minor",
+   "reporter": "ZafarPhaseurliver",
+   "reported": "2026-12-09T19:26:31.093Z",
+   "updated": "2026-12-09T19:26:31.093Z",
+   "comments": [],
+   "history": []
   }
  ]
 }
