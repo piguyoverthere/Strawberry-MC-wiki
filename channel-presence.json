@@ -157,7 +157,8 @@
   "channel-mxf23zbf-uwebi": {
    "eric": {
     "name": "Eric",
-    "read": "2026-12-09T02:25:54.609Z"
+    "read": "2026-12-09T02:25:54.609Z",
+    "typing": "2026-12-09T18:20:05.622Z"
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
@@ -165,8 +166,7 @@
    },
    "sai": {
     "name": "Sai",
-    "read": "2026-12-09T02:25:54.609Z",
-    "typing": "2026-12-09T18:19:20.628Z"
+    "read": "2026-12-09T02:25:54.609Z"
    },
    "alex": {
     "name": "Alex",
