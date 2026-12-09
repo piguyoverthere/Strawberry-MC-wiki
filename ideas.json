@@ -148,6 +148,11 @@
      "name": "Sai",
      "vote": "disapprove",
      "date": "2026-11-10T19:01:33.627Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-09T19:42:37.553Z"
     }
    },
    "replies": [
@@ -181,7 +186,8 @@
      "text": "U dissaproved of a whole end update BLIND MONARCH",
      "date": "2026-12-08T01:27:30.286Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-09T19:42:37.553Z"
   },
   {
    "id": "idea-doc-3",
