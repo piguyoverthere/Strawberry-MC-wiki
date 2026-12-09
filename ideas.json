@@ -10833,7 +10833,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-09T20:15:30.040Z",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-09T20:48:09.662Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
@@ -10845,7 +10851,8 @@
      "text": "REASONS: A. spell scythe with a c as in \"scythe\". B. Scythes are useless as they are basically glorified swords/hoes hybrid",
      "date": "2026-12-09T20:47:58.297Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-09T20:48:09.662Z"
   }
  ]
 }
