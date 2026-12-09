@@ -851,11 +851,11 @@
    "description": "eric is being a intrestingpersonel abusing his coding powers and also crashing out on people breaking the rules that HE HIMSELF ALSO BROKE. this is crispy behaivior. we need to unite and maybe poke/bash eric",
    "steps": "break rule or try to add an idea that eric doesnt aproove of even if the idea isnt even that bad",
    "area": "other",
-   "status": "resolved",
+   "status": "unresolved",
    "severity": "minor",
    "reporter": "ZafarPhaseurliver",
    "reported": "2026-12-08T19:43:44.427Z",
-   "updated": "2026-12-08T22:56:22.966Z",
+   "updated": "2026-12-09T19:17:28.260Z",
    "comments": [
     {
      "author": "Eric",
@@ -877,6 +877,13 @@
      "field": "severity",
      "from": "critical",
      "to": "minor"
+    },
+    {
+     "author": "ZafarPhaseurliver",
+     "date": "2026-12-09T19:17:28.260Z",
+     "field": "status",
+     "from": "resolved",
+     "to": "unresolved"
     }
    ]
   }
