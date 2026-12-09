@@ -8836,9 +8836,14 @@
      "name": "Alex",
      "vote": "approve",
      "date": "2026-12-02T02:10:10.558Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-09T23:24:42.838Z"
     }
    },
-   "lastVoteDate": "2026-12-02T02:10:10.558Z",
+   "lastVoteDate": "2026-12-09T23:24:42.838Z",
    "replies": [
     {
      "author": "Alex",
