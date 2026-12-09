@@ -10773,7 +10773,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-08T22:39:39.104Z",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-09T20:51:22.552Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
@@ -10796,7 +10802,8 @@
      "text": "WE WILL GET SUED",
      "date": "2026-12-09T20:51:08.550Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-09T20:51:22.552Z"
   },
   {
    "id": "idea-mxgk0lr8-vtpkl",
