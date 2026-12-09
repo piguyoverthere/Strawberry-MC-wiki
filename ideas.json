@@ -10990,6 +10990,17 @@
     }
    ],
    "lastVoteDate": "2026-12-09T20:48:28.461Z"
+  },
+  {
+   "id": "idea-mxgogij6-4zzpm",
+   "author": "ZafarPhaseurliver",
+   "title": "Scythes",
+   "description": "there will be 2 types of scythes:\n- Farming/gathering scythes\n- attacking/fighting scythes\nfarming scythes will be crafted like this\n1 1 0 | 0=nothing\n3 2 1 | 1=ore 2=stick\n2 0 0 | 3=wheat\nfarming scythes will have a 3x0x3 radius to break crops with better ores giving more durability\nfarming scythes will have the following enchants:\n- replanting: replants crop with seeds it dropped\n- yeilding I, II, III: gives more crop/seeds\n- mending, unbreaking\n-----------------------\nthere will also be soul scythes with this crafting recipie:\n1 1 0 | 0=nothing\n3 2 1 | 1=ore 2=stick\n2 0 0 | 3=soul block?\nsame thing as farming but it gets souls from soul sans and also gets extra souls +2 soul and +1 for each better ore from killing mobs and has +2 dmg +1 for each better ore\nalso replanting is removed and yeilding is replaced with soul syphon\nsoul syphon I, II, III: I=2x soul gain II= 3.5x soul gain III=5x soul gain\nim not done yet btw so dont do anything",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-09T22:06:07.314Z",
+   "votes": {}
   }
  ]
 }
