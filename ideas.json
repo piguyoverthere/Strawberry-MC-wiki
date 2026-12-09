@@ -8696,9 +8696,14 @@
      "name": "ZafarPhaseurliver",
      "vote": "approve",
      "date": "2026-12-07T22:33:06.658Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-09T23:26:37.849Z"
     }
    },
-   "lastVoteDate": "2026-12-07T22:33:06.658Z",
+   "lastVoteDate": "2026-12-09T23:26:37.849Z",
    "replies": [
     {
      "author": "Sai",
