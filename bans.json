@@ -87,6 +87,18 @@
     "by": "Eric",
     "id": "warning-mx9h6v2h",
     "date": "2026-12-04T21:08:16.457Z"
+   },
+   {
+    "type": "warn",
+    "name": "Sai",
+    "title": "Please log out and back in again",
+    "message": "New important patches regarding messages are only applied after you log in again in this account. If you forgot your password, you can reset it by binding your email to your account.",
+    "style": "plain",
+    "icon": "",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mxh41hzj",
+    "date": "2026-12-10T05:22:20.623Z"
    }
   ],
   "alex": [
@@ -298,6 +310,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T21:08:16.457Z"
+   },
+   {
+    "type": "warn",
+    "title": "Please log out and back in again",
+    "message": "New important patches regarding messages are only applied after you log in again in this account. If you forgot your password, you can reset it by binding your email to your account.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-10T05:22:20.623Z"
    }
   ],
   "aadi": [
