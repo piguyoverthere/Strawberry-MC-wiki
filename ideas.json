@@ -9202,8 +9202,8 @@
    "votes": {
     "eric": {
      "name": "Eric",
-     "vote": "approve",
-     "source": "document"
+     "vote": "convince",
+     "date": "2026-12-10T04:05:51.425Z"
     },
     "theodore": {
      "name": "Theodore",
@@ -9221,7 +9221,7 @@
      "date": "2026-12-09T23:24:05.881Z"
     }
    },
-   "lastVoteDate": "2026-12-09T23:24:05.881Z",
+   "lastVoteDate": "2026-12-10T04:05:51.426Z",
    "replies": [
     {
      "author": "ZafarPhaseurliver",
