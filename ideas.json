@@ -8709,6 +8709,11 @@
      "name": "Sai",
      "vote": "disapprove",
      "date": "2026-12-09T23:26:58.613Z"
+    },
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2026-12-10T03:58:07.702Z"
     }
    },
    "replies": [
@@ -8731,7 +8736,7 @@
      "date": "2026-12-07T22:32:57.685Z"
     }
    ],
-   "lastVoteDate": "2026-12-09T23:26:58.613Z"
+   "lastVoteDate": "2026-12-10T03:58:07.702Z"
   },
   {
    "id": "idea-doc-200",
