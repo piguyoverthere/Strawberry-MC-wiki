@@ -1144,7 +1144,15 @@
    "owner": "eric",
    "ownerName": "Eric",
    "created": "2026-12-10T23:38:32.555Z",
-   "entries": []
+   "entries": [
+    {
+     "id": "w-mxi782rq-mrq3",
+     "term": "Ash",
+     "definition": "The debris left behind by a random pattern. Commonly composed of still life and simple oscillators. \n\nBreeder: any pattern that exhibits unbounded quadratic growth. The first and most famous example is Gosper's Glider Gun.",
+     "by": "Eric",
+     "added": "2026-12-10T23:39:12.518Z"
+    }
+   ]
   }
  ]
 }
