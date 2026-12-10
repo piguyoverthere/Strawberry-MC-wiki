@@ -7211,8 +7211,8 @@
     },
     "eric": {
      "name": "Eric",
-     "vote": "convince",
-     "date": "2026-12-10T04:08:52.454Z"
+     "vote": "disapprove",
+     "date": "2026-12-10T04:08:55.153Z"
     }
    },
    "replies": [
@@ -7222,7 +7222,7 @@
      "date": "2026-12-07T22:23:44.604Z"
     }
    ],
-   "lastVoteDate": "2026-12-10T04:08:52.454Z"
+   "lastVoteDate": "2026-12-10T04:08:55.153Z"
   },
   {
    "id": "idea-doc-150",
