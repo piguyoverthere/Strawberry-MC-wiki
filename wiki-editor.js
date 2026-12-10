@@ -4053,6 +4053,24 @@
         return new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
     }
 
+    // Files that aren't part of the website — the Assets page's uploads and pictures pasted into
+    // channels — live on their own branch, so they never trigger a site build and never grow the
+    // pages' own history. It's made on first use, with nothing in it but a README.
+    const assetsBranch = "assets";
+    async function ensureAssetsBranch(token, who) {
+        const head = await githubRequest(token, `git/ref/heads/${assetsBranch}`, { allowMissing: true });
+        if (head) return;
+        const tree = await githubRequest(token, "git/trees", {
+            method: "POST",
+            body: { tree: [{ path: "README.md", mode: "100644", type: "blob", content: "Files uploaded through the Strawberry MC wiki's Assets page, and pictures pasted into channels.\n" }] }
+        });
+        const commit = await githubRequest(token, "git/commits", {
+            method: "POST",
+            body: { message: `${who} sets up the Assets branch`, tree: tree.sha, parents: [] }
+        });
+        await githubRequest(token, "git/refs", { method: "POST", body: { ref: `refs/heads/${assetsBranch}`, sha: commit.sha } });
+    }
+
     async function getRepositoryFile(token, file) {
         const data = await githubRequest(token, `contents/${encodeURIComponent(file)}?ref=${repository.branch}`, { allowMissing: true });
         return data && { sha: data.sha, text: decodeBase64(data.content) };
@@ -5870,14 +5888,16 @@
                 id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
                 author: me, text: trimmed, date: new Date().toISOString(),
                 ...(extra.quote ? { quote: { author: String(extra.quote.author || ""), text: String(extra.quote.text || "").slice(0, 300), from: String(extra.quote.from || "") } } : {}),
-                ...(extra.forwarded ? { forwarded: String(extra.forwarded).slice(0, 80) } : {})
+                ...(extra.forwarded ? { forwarded: String(extra.forwarded).slice(0, 80) } : {}),
+                ...(extra.image ? { image: extra.image } : {})
             };
             if (await askWriteServer("/op", { op: "message", channelId: id, threadId, message })) return;
             return window.wikiStore.updateChannel(id, (channel, me) => {
                 const message = {
                     id: `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, author: me, text: trimmed, date: new Date().toISOString(),
                     ...(extra.quote ? { quote: { author: String(extra.quote.author || ""), text: String(extra.quote.text || "").slice(0, 300), from: String(extra.quote.from || "") } } : {}),
-                    ...(extra.forwarded ? { forwarded: String(extra.forwarded).slice(0, 80) } : {})
+                    ...(extra.forwarded ? { forwarded: String(extra.forwarded).slice(0, 80) } : {}),
+                    ...(extra.image ? { image: extra.image } : {})
                 };
                 if (threadId) {
                     const thread = (channel.threads || []).find((item) => item.id === threadId);
@@ -6263,10 +6283,42 @@
         // Assets: files kept on the repository's separate "assets" branch. They're never part of the published site
         // (so an uploaded .html or .svg can't run on the wiki's own address and reach saved logins), and uploading
         // doesn't start a site update. Opening the page needs the wiki or review password every time.
+        // Pictures pasted into a channel. They go on the assets branch, like the Assets page's files:
+        // that branch isn't published, so a picture costs no site build, and channels.json stays small
+        // because the message holds a link rather than the picture itself.
+        async uploadChannelImage(channelId, file) {
+            const token = readToken();
+            const me = readAccount();
+            if (!token || !me) throw new Error("Log in first.");
+            if (!/^image\//.test(file.type)) throw new Error("That isn't a picture.");
+            if (file.size > 8 * 1024 * 1024) throw new Error("That picture is over 8 MB. Shrink it and try again.");
+            await ensureAssetsBranch(token, me);
+            const extension = ({ "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" })[file.type]
+                || (file.name || "").split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+            // A name nothing else can take, so a picture is never overwritten and can be cached for ever
+            const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+            const path = `channel-pictures/${String(channelId).replace(/[^A-Za-z0-9-]/g, "")}/${name}`;
+            const content = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+                reader.onerror = () => reject(new Error("That picture could not be read."));
+                reader.readAsDataURL(file);
+            });
+            const saved = await githubRequest(token, `contents/${path.split("/").map(encodeURIComponent).join("/")}`, {
+                method: "PUT",
+                body: { message: `${me} adds a picture to a channel`, content, branch: assetsBranch }
+            });
+            // Pinned to the commit, so the address never changes under a cache
+            return {
+                url: `https://cdn.jsdelivr.net/gh/${repository.owner}/${repository.name}@${saved.commit.sha}/${path.split("/").map(encodeURIComponent).join("/")}`,
+                name: String(file.name || "picture").slice(0, 80),
+                type: file.type
+            };
+        },
         // unlockAssets(password) gives an object for one visit; nothing is remembered.
         async unlockAssets(password) {
             const { token, kind } = await unlockEither(password);
-            const branch = "assets";
+            const branch = assetsBranch;
             const who = readToken() && readAccount() ? readAccount() : kind === "review" ? "Someone with the review password" : "Someone with the wiki password";
             const segment = /^[A-Za-z0-9][A-Za-z0-9 ._()+-]{0,99}$/;
             const cleanPath = (path) => {
@@ -6282,21 +6334,7 @@
                 reader.readAsDataURL(blob);
             });
 
-            // The branch is made on first use, with only a README, unrelated to the wiki's own files
-            async function ensureBranch() {
-                const head = await githubRequest(token, `git/ref/heads/${branch}`, { allowMissing: true });
-                if (head) return;
-                const tree = await githubRequest(token, "git/trees", {
-                    method: "POST",
-                    body: { tree: [{ path: "README.md", mode: "100644", type: "blob", content: "Files uploaded through the Strawberry MC wiki's Assets page.\n" }] }
-                });
-                const commit = await githubRequest(token, "git/commits", {
-                    method: "POST",
-                    body: { message: `${who} sets up the Assets branch`, tree: tree.sha, parents: [] }
-                });
-                await githubRequest(token, "git/refs", { method: "POST", body: { ref: `refs/heads/${branch}`, sha: commit.sha } });
-            }
-            await ensureBranch();
+            await ensureAssetsBranch(token, who);
 
             return {
                 kind,

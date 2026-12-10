@@ -4719,3 +4719,48 @@ html.wiki-no-page-tools .wiki-history-button{
 .comms-blocked .comms-role-row{
     justify-content:space-between
 }
+
+/* Pictures in channels -----------------------------------------------------------------
+   Pasted from the clipboard, uploaded to the assets branch, and shown in the message as a
+   link to the full size. Capped so one picture can't take over the conversation. */
+.channel-picture{
+    display:block;
+    margin:4px 0 2px;
+    line-height:0
+}
+.channel-picture img{
+    max-width:min(320px, 100%);
+    max-height:260px;
+    border:1px solid #c3d4da;
+    border-radius:8px;
+    object-fit:contain
+}
+.channel-attachment{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin:0 0 6px;
+    padding:6px 8px;
+    border:1px solid #c3d4da;
+    border-radius:8px;
+    background:#eef5f8;
+    font-size:.85em
+}
+.channel-attachment img{
+    width:40px;
+    height:40px;
+    border-radius:4px;
+    object-fit:cover
+}
+.channel-attachment-text{
+    flex:1 1 auto;
+    min-width:0
+}
+.channel-attachment.is-uploading{
+    opacity:.75
+}
+.channel-attachment.is-failed{
+    border-color:#e3c6c6;
+    background:#fdf1f1;
+    color:#5c2b2b
+}

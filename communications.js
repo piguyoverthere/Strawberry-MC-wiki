@@ -43,6 +43,9 @@
     const draftKey = () => `${openId}|${openThread}`;
     // The message you're replying to, shown above the box until you send or drop it
     let quoting = null;
+    // A pasted picture waiting to be sent: { state: "uploading" | "ready" | "failed", name, url, preview, error }
+    // It's uploaded the moment it's pasted, so sending is instant and anything wrong is said early.
+    let attaching = null;
     let accountNames = [];
     let openId = new URLSearchParams(location.hash.slice(1)).get("channel") || "";
     let openThread = new URLSearchParams(location.hash.slice(1)).get("thread") || "";
@@ -982,6 +985,11 @@
                     message.edited ? element("span", { className: "channel-edited", text: " (edited)", title: `Changed ${formatTime(message.edited)}` }) : null,
                     // The "…" menu belongs to whoever wrote it
                     mine && !message.pending ? ownMenu(channel, message, react) : null),
+                // Below the words, the way it was typed: a line about the picture, then the picture
+                message.image
+                    ? element("a", { className: "channel-picture", href: message.image.url, target: "_blank", rel: "noopener" },
+                        element("img", { src: message.image.url, alt: message.image.name || "Pasted picture", loading: "lazy" }))
+                    : null,
                 react.row,
                 message.pending ? null : messageActions(channel, message, react),
                 statusText ? element("div", { className: "channel-receipt", text: statusText }) : null);
@@ -997,7 +1005,7 @@
     }
 
     function sendBox(channel, threadId) {
-        const input = element("textarea", { rows: "2", maxlength: "4000", placeholder: threadId ? "Reply in this thread…" : `Message ${channel.name}… type @ to ping someone`, "aria-label": "Your message" });
+        const input = element("textarea", { rows: "2", maxlength: "4000", placeholder: threadId ? "Reply in this thread…" : `Message ${channel.name}… type @ to ping, or paste a picture`, "aria-label": "Your message" });
         input.value = drafts.get(`${channel.id}|${threadId}`) || "";
         // Names offered while typing "@na"; @all pings everyone in the channel
         const suggestions = element("div", { className: "wiki-mention-list", hidden: true });
@@ -1038,7 +1046,9 @@
                 event.preventDefault();
                 const text = input.value.trim();
                 // sendingNow outlives a redraw, so clicking again while the first is on its way does nothing
-                if ((!text && !quoting) || sendingNow.has(key)) return;
+                if ((!text && !quoting && attaching?.state !== "ready") || sendingNow.has(key)) return;
+                // A picture still on its way: wait for it rather than sending the words without it
+                if (attaching && attaching.state !== "ready") return;
                 // Enter sends too, so the count is checked here as well as on the button
                 if (tooManyPings()) {
                     checkPings();
@@ -1048,6 +1058,7 @@
                 sendingNow.add(key);
                 suggestions.hidden = true;
                 const quote = quoting;
+                const picture = attaching?.state === "ready" ? attaching.image : null;
                 // Yours shows straight away, in italics, before GitHub has heard about it
                 const mineNow = {
                     id: `sending-${Date.now().toString(36)}`,
@@ -1055,21 +1066,29 @@
                     text,
                     date: new Date().toISOString(),
                     pending: true,
-                    ...(quote ? { quote } : {})
+                    ...(quote ? { quote } : {}),
+                    ...(picture ? { image: picture } : {})
                 };
                 outgoing.set(key, [...(outgoing.get(key) || []), mineNow]);
                 input.value = "";
                 quoting = null;
+                if (attaching?.preview) URL.revokeObjectURL(attaching.preview);
+                attaching = null;
                 drafts.delete(key);
                 render();
                 try {
-                    await store.postChannelMessage(channel.id, text, threadId, quote ? { quote } : {});
+                    await store.postChannelMessage(channel.id, text, threadId, {
+                        ...(quote ? { quote } : {}),
+                        ...(picture ? { image: picture } : {})
+                    });
                     status.textContent = "";
                 } catch (error) {
                     status.textContent = `Couldn't send: ${error.message}`;
-                    // Put the words back so nothing is lost
+                    // Put the words back so nothing is lost. The picture is already uploaded, so it only
+                    // has to be hung back on the box rather than sent up again.
                     drafts.set(key, text);
                     quoting = quote;
+                    if (picture) attaching = { state: "ready", name: picture.name, url: picture.url, preview: picture.url, image: picture };
                 } finally {
                     outgoing.set(key, (outgoing.get(key) || []).filter((item) => item !== mineNow));
                     sendingNow.delete(key);
@@ -1083,6 +1102,28 @@
             if (input.value.trim()) store.markChannelPresence(channel.id, { typing: true });
             showSuggestions();
             checkPings();
+        });
+        // A picture on the clipboard is taken as an attachment; anything else pastes as usual
+        input.addEventListener("paste", (event) => {
+            const file = [...(event.clipboardData?.items || [])]
+                .filter((item) => item.kind === "file" && /^image\//.test(item.type))
+                .map((item) => item.getAsFile())
+                .find(Boolean);
+            if (!file) return;
+            event.preventDefault();
+            if (attaching?.preview) URL.revokeObjectURL(attaching.preview);
+            // Shown from the local copy at once; the upload catches up behind it
+            attaching = { state: "uploading", name: file.name || "Pasted picture", preview: URL.createObjectURL(file) };
+            render();
+            store.uploadChannelImage(channel.id, file).then((image) => {
+                if (!attaching || attaching.state !== "uploading") return;
+                attaching = { ...attaching, state: "ready", url: image.url, image };
+                render();
+            }).catch((error) => {
+                if (!attaching || attaching.state !== "uploading") return;
+                attaching = { ...attaching, state: "failed", error: error.message };
+                render();
+            });
         });
         // Enter sends, Shift+Enter starts a new line
         input.addEventListener("keydown", (event) => {
@@ -1098,6 +1139,26 @@
             }
         });
         checkPings();
+        // The picture waiting to go, with a way to drop it again
+        const attachmentChip = () => {
+            if (!attaching) return null;
+            const drop = element("button", {
+                type: "button", className: "channel-quote-drop", text: "×",
+                title: "Don't send this picture", "aria-label": "Don't send this picture",
+                onclick: () => {
+                    if (attaching?.preview) URL.revokeObjectURL(attaching.preview);
+                    attaching = null;
+                    render();
+                }
+            });
+            return element("div", { className: `channel-attachment is-${attaching.state}` },
+                attaching.preview ? element("img", { src: attaching.preview, alt: "" }) : null,
+                element("span", { className: "channel-attachment-text" },
+                    attaching.state === "uploading" ? "Adding the picture…"
+                        : attaching.state === "failed" ? `That picture wasn't added: ${attaching.error}`
+                        : "Picture ready — it goes with your next message."),
+                drop);
+        };
         return element("div", { className: "channel-send-area" },
             quoting
                 ? element("div", { className: "channel-quoting" },
@@ -1106,6 +1167,7 @@
                         element("span", { className: "channel-quote-text", text: quoting.text.slice(0, 200) })),
                     element("button", { type: "button", className: "channel-quote-drop", text: "×", title: "Don't quote this", "aria-label": "Don't quote this", onclick: () => { quoting = null; render(); } }))
                 : null,
+            attachmentChip(),
             suggestions, pingNote, form);
     }
 
