@@ -2114,7 +2114,9 @@
      "date": "2026-12-10T18:47:31.733Z"
     }
    ],
-   "threads": []
+   "threads": [],
+   "icon": "EEP",
+   "banner": "#7e1b1b"
   }
  ]
 }
