@@ -4682,3 +4682,40 @@ html.wiki-no-page-tools .wiki-history-button{
         font-size:1.7em
     }
 }
+
+/* Ping spam ---------------------------------------------------------------------------
+   Two warnings: one to the person about to spray @s, and one to the person on the
+   receiving end, offering to block them. Both are notes rather than alarms. */
+.channel-ping-note{
+    margin:0;
+    padding:6px 10px;
+    border-left:3px solid #c9a227;
+    background:#fff8e1;
+    color:#5b4708;
+    font-size:.88em
+}
+.channel-ping-warning{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 12px;
+    align-items:center;
+    justify-content:space-between;
+    margin:0 0 8px;
+    padding:8px 12px;
+    border:1px solid #e3c6c6;
+    border-radius:8px;
+    background:#fdf1f1;
+    color:#5c2b2b;
+    font-size:.9em
+}
+.channel-ping-warning-text{
+    flex:1 1 220px
+}
+.channel-ping-warning-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px
+}
+.comms-blocked .comms-role-row{
+    justify-content:space-between
+}

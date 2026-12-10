@@ -5389,7 +5389,11 @@
                 try {
                     // @all pings everyone in the channel; @name pings that person
                     const name = readAccount();
-                    const pinged = new RegExp(`(^|[^\\p{L}\\p{N}_])@(all|${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}\\p{N}_])`, "iu").test(message.text);
+                    const pingsMe = new RegExp(`(^|[^\\p{L}\\p{N}_])@(all|${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}\\p{N}_])`, "iu").test(message.text);
+                    // Someone you've blocked can't ping you: the ping is the thing being blocked, so it
+                    // raises nothing at all. Anything else they write still arrives as an ordinary message.
+                    if (pingsMe && (readLook().pingBlocks || []).includes(accountKey(message.author))) continue;
+                    const pinged = pingsMe;
                     const note = new Notification(`${pinged ? "@ " : ""}${message.author} in #${channel.name}${message.thread ? ` · ${message.thread}` : ""}`, {
                         body: message.text.slice(0, 160),
                         tag: `${channel.id}-${message.id}`
@@ -6687,6 +6691,16 @@
         profilesFile,
         accountKey,
         readLook,
+        // People whose @s no longer ping you. Blocking is personal and one-way: you still see everything
+        // they write in the channel, their pings just stop reaching you. Kept with your other settings,
+        // so a block made on one device holds on the rest.
+        pingBlocks: () => readLook().pingBlocks || [],
+        isPingBlocked: (name) => (readLook().pingBlocks || []).includes(accountKey(name)),
+        setPingBlocked(name, blocked) {
+            const who = accountKey(name);
+            const rest = (readLook().pingBlocks || []).filter((item) => item !== who);
+            return window.wikiStore.setLook({ pingBlocks: blocked ? [...rest, who] : rest });
+        },
         // Applies on this device now and saves to the profile, so other devices pick it up
         // reset clears every setting back to how the wiki starts out
         async setLook(change, { reset = false } = {}) {

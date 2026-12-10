@@ -556,7 +556,78 @@
         return made;
     }
 
-    const aimsAtMe = (channel, text) => Boolean(patterns(channel).me?.test(text));
+    // A blocked person's @ isn't a ping to you any more: it doesn't light the message up and it raises
+    // no pop-up. You still read everything they write; only the ping is blocked.
+    const aimsAtMe = (channel, text, author) =>
+        Boolean(patterns(channel).me?.test(text)) && !(author && store.isPingBlocked(author));
+
+    // More than this many @s in one message is spraying, not pinging, so the message isn't sent
+    const maxPings = 5;
+    function countPings(channel, text) {
+        const pattern = patterns(channel).all;
+        return pattern ? (text.match(pattern) || []).length : 0;
+    }
+
+    // Someone pinging you over and over: this many of their pings inside the window and the wiki offers
+    // to block them, rather than leaving you to put up with it or go asking an admin.
+    const spamPings = 5;
+    const spamWindow = 10 * 60 * 1000;
+    const spamDismissed = new Set();
+    function pingSpammer(channel) {
+        const since = Date.now() - spamWindow;
+        const mine = patterns(channel).me;
+        if (!mine) return null;
+        const counts = new Map();
+        for (const message of [...(channel.messages || []),
+            ...(channel.threads || []).flatMap((thread) => thread.posts || [])]) {
+            if (!message.date || Date.parse(message.date) < since) continue;
+            if (key(message.author) === key(me()) || store.isPingBlocked(message.author)) continue;
+            if (!mine.test(message.text || "")) continue;
+            counts.set(message.author, (counts.get(message.author) || 0) + 1);
+        }
+        for (const [author, count] of counts) {
+            if (count >= spamPings && !spamDismissed.has(`${channel.id}|${key(author)}`)) return { author, count };
+        }
+        return null;
+    }
+
+    // The offer itself, above the messages, with a way to say no so it doesn't nag
+    function pingSpamNotice(channel) {
+        const spam = pingSpammer(channel);
+        if (!spam) return null;
+        const minutes = Math.round(spamWindow / 60000);
+        return element("div", { className: "channel-ping-warning", role: "status" },
+            element("span", { className: "channel-ping-warning-text",
+                text: `${spam.author} has pinged you ${spam.count} times in the last ${minutes} minutes.` }),
+            element("span", { className: "channel-ping-warning-actions" },
+                element("button", {
+                    type: "button",
+                    className: "wiki-primary-button",
+                    text: `Block pings from ${spam.author}`,
+                    onclick: async (event) => {
+                        event.currentTarget.disabled = true;
+                        // The block holds on this device the moment it's made. Copying it to the profile can
+                        // fail on its own (offline, GitHub busy), and that mustn't leave the block looking
+                        // like it did nothing, so the view is redrawn first and any trouble only reported.
+                        const saving = store.setPingBlocked(spam.author, true);
+                        status.textContent = `${spam.author} can't ping you any more. Undo it in settings, under the gear.`;
+                        render();
+                        try {
+                            await saving;
+                        } catch (error) {
+                            status.textContent = `${spam.author} can't ping you on this device, but saving that to your profile failed: ${error.message}`;
+                        }
+                    }
+                }),
+                element("button", {
+                    type: "button",
+                    text: "Not now",
+                    onclick: () => {
+                        spamDismissed.add(`${channel.id}|${key(spam.author)}`);
+                        render();
+                    }
+                })));
+    }
 
     // Marks each @name in a message that's already been drawn
     function showMentions(node, channel) {
@@ -602,6 +673,41 @@
         };
         toggle("underlineLinks", "Underline links", false);
         toggle("reduceMotion", "Less movement", false);
+
+        // Blocked pings, so a block made in the heat of the moment can be undone
+        const blocked = store.pingBlocks();
+        if (blocked.length) {
+            const blockedBox = element("div", { className: "comms-blocked" });
+            const drawBlocked = () => {
+                const current = store.pingBlocks();
+                if (!current.length) {
+                    blockedBox.replaceChildren(element("p", { className: "idea-meta", text: "Nobody is blocked." }));
+                    return;
+                }
+                blockedBox.replaceChildren(...current.map((who) => {
+                    const name = accountNames.find((item) => key(item) === who) || who;
+                    return element("div", { className: "comms-role-row" },
+                        element("span", { className: "comms-role-name", text: name }),
+                        element("button", {
+                            type: "button",
+                            text: "Unblock",
+                            onclick: async (event) => {
+                                event.currentTarget.disabled = true;
+                                const saving = store.setPingBlocked(name, false);
+                                drawBlocked();
+                                render();
+                                // Same as blocking: undone here and now, whatever the profile save does
+                                saving.catch(() => {});
+                            }
+                        }));
+                }));
+            };
+            drawBlocked();
+            body.push(
+                element("h3", { className: "comms-setting-heading", text: "Blocked pings" }),
+                element("p", { className: "wiki-dialog-hint", text: "Their @s don't ping you. You still see everything they write." }),
+                blockedBox);
+        }
 
         // Roles, for admins. Only a full admin can appoint or remove admins and operators.
         const rolesBox = element("div", { className: "comms-roles" });
@@ -855,7 +961,7 @@
             const statusText = mine && message === lastMine
                 ? (message.pending ? "Sending…" : seen.length ? `Read by ${seen.join(", ")}` : "Delivered")
                 : "";
-            const aimedAtMe = !mine && aimsAtMe(channel, message.text);
+            const aimedAtMe = !mine && aimsAtMe(channel, message.text, message.author);
             const react = reactionRow(channel, message);
             return element("li", {
                 className: `channel-message${message.pending ? " is-pending" : ""}${aimedAtMe ? " is-mention" : ""}${sameRun ? " is-run" : ""}`,
@@ -915,6 +1021,17 @@
         const key = boxKey(channel.id, threadId);
         const busy = sendingNow.has(key);
         const button = element("button", { type: "submit", className: "wiki-primary-button", text: busy ? "Sending…" : "Send", disabled: busy });
+        // Counted as you type, so you're told before you press Send rather than after
+        const pingNote = element("p", { className: "channel-ping-note", role: "status", hidden: true });
+        const tooManyPings = () => countPings(channel, input.value) > maxPings;
+        const checkPings = () => {
+            const count = countPings(channel, input.value);
+            pingNote.hidden = count <= maxPings;
+            pingNote.textContent = pingNote.hidden
+                ? ""
+                : `That's ${count} pings in one message. Chill down — ${maxPings} or fewer, so nobody gets spammed.`;
+            button.disabled = sendingNow.has(key) || !pingNote.hidden;
+        };
         const form = element("form", {
             className: "channel-send",
             onsubmit: async (event) => {
@@ -922,6 +1039,12 @@
                 const text = input.value.trim();
                 // sendingNow outlives a redraw, so clicking again while the first is on its way does nothing
                 if ((!text && !quoting) || sendingNow.has(key)) return;
+                // Enter sends too, so the count is checked here as well as on the button
+                if (tooManyPings()) {
+                    checkPings();
+                    input.focus();
+                    return;
+                }
                 sendingNow.add(key);
                 suggestions.hidden = true;
                 const quote = quoting;
@@ -959,6 +1082,7 @@
             drafts.set(`${channel.id}|${threadId}`, input.value);
             if (input.value.trim()) store.markChannelPresence(channel.id, { typing: true });
             showSuggestions();
+            checkPings();
         });
         // Enter sends, Shift+Enter starts a new line
         input.addEventListener("keydown", (event) => {
@@ -973,6 +1097,7 @@
                 form.requestSubmit();
             }
         });
+        checkPings();
         return element("div", { className: "channel-send-area" },
             quoting
                 ? element("div", { className: "channel-quoting" },
@@ -981,7 +1106,7 @@
                         element("span", { className: "channel-quote-text", text: quoting.text.slice(0, 200) })),
                     element("button", { type: "button", className: "channel-quote-drop", text: "×", title: "Don't quote this", "aria-label": "Don't quote this", onclick: () => { quoting = null; render(); } }))
                 : null,
-            suggestions, form);
+            suggestions, pingNote, form);
     }
 
     function panel() {
@@ -1021,6 +1146,7 @@
                     element("span", { className: "channel-title", text: thread ? thread.title : channel.name }),
                     whoLine),
                 channelMenu(channel, canStyle)),
+            pingSpamNotice(channel),
             // A full list means older ones went to the archive
             (thread ? (thread.posts || []).length : (channel.messages || []).length) >= store.liveMessages
                 ? olderButton(channel, thread ? thread.id : "")
