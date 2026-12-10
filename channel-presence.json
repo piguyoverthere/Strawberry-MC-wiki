@@ -188,14 +188,17 @@
    },
    "sai": {
     "name": "Sai",
-    "read": "2026-12-10T20:25:31.490Z",
-    "typing": "2026-12-10T20:37:11.782Z"
+    "read": "2026-12-10T20:25:31.490Z"
    }
   },
   "channel-mxhxo8uz-2ivh2": {
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
     "read": "2026-12-10T19:27:06.230Z"
+   },
+   "sai": {
+    "name": "Sai",
+    "read": "2026-12-10T20:28:15.048Z"
    }
   }
  }
