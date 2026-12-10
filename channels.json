@@ -687,6 +687,12 @@
       "text": "@Eric Instead of a Class prompt I think we should do a trivia",
       "from": "Strawberry MC test"
      }
+    },
+    {
+     "id": "m-mxh0ubma-6w4e",
+     "author": "Eric",
+     "text": "@Sai im adding feature to block people if they keep on pinging you",
+     "date": "2026-12-10T03:52:46.930Z"
     }
    ],
    "threads": [
@@ -1110,6 +1116,12 @@
      "author": "Sai",
      "text": "@Ewic",
      "date": "2026-12-09T21:50:51.988Z"
+    },
+    {
+     "id": "m-mxh0v24s-prug",
+     "author": "Eric",
+     "text": "@Si",
+     "date": "2026-12-10T03:53:21.292Z"
     }
    ],
    "threads": []
