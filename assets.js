@@ -1,9 +1,10 @@
-// Assets page: folders and files kept on the repository's "assets" branch (see unlockAssets in wiki-editor.js).
-// The wiki or review password is asked for on every visit and only kept in memory while the page is open.
+// Assets page: folders and files kept on the repository's "assets" branch (see assetsSession in wiki-editor.js).
+// It opens straight away: you're already past the wiki's own password, and asking for it again only made
+// sharing a file slower. The password gate is still here for the rare visit that arrives without a way in.
 (() => {
     const app = document.querySelector("#assets-app");
     const store = window.wikiStore;
-    if (!app || !store?.unlockAssets) {
+    if (!app || !store?.assetsSession) {
         return;
     }
 
@@ -53,7 +54,7 @@
             }
         },
         element("h2", { text: "Enter the password" }),
-        element("p", { className: "wiki-dialog-hint", text: "Assets needs the wiki password or the review password each time you open it." }),
+        element("p", { className: "wiki-dialog-hint", text: "Assets normally opens on its own. This page didn't find a way in, so it needs the wiki password or the review password." }),
         element("label", { for: "assets-password", text: "Wiki or review password" }), input, error, button);
         app.replaceChildren(form);
         input.focus();
@@ -191,7 +192,7 @@
                     element("button", { type: "button", text: "+ New folder", onclick: newFolder }),
                     element("button", { type: "button", className: "wiki-primary-button", text: "Upload files", onclick: () => picker.click() }),
                     picker,
-                    element("button", { type: "button", text: "Lock", title: "Close Assets; the password is asked for again", onclick: () => { session = null; renderGate(); } }))),
+                    element("button", { type: "button", text: "Lock", title: "Close Assets on this page", onclick: () => { session = null; renderGate("Assets is closed. Open it again below."); } }))),
             status,
             drop,
             rows.length
@@ -202,5 +203,20 @@
             element("p", { className: "wiki-dialog-hint", text: `Signed in as ${session.who}. Any file type, up to 25 MB each. Files are kept in the repository's "assets" branch, apart from the website, so they don't slow down site updates. Like the rest of the wiki's repository, they can be downloaded by anyone who finds them; they aren't secret.${session.kind === "review" ? " Deleting needs the wiki password." : ""}` }));
     }
 
-    renderGate();
+    // The ordinary way in: no password, because getting this far already needed one
+    (async () => {
+        if (!store.isUnlocked?.()) {
+            renderGate();
+            return;
+        }
+        status.textContent = "Opening\u2026";
+        app.replaceChildren(status);
+        try {
+            session = await store.openAssets();
+            folder = new URLSearchParams(location.hash.slice(1)).get("folder") || "";
+            await open(folder);
+        } catch (failure) {
+            renderGate(failure.message);
+        }
+    })();
 })();

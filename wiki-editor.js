@@ -6286,7 +6286,7 @@
         },
         // Assets: files kept on the repository's separate "assets" branch. They're never part of the published site
         // (so an uploaded .html or .svg can't run on the wiki's own address and reach saved logins), and uploading
-        // doesn't start a site update. Opening the page needs the wiki or review password every time.
+        // doesn't start a site update.
         // Pictures pasted into a channel. They go on the assets branch, like the Assets page's files:
         // that branch isn't published, so a picture costs no site build, and channels.json stays small
         // because the message holds a link rather than the picture itself.
@@ -6319,11 +6319,22 @@
                 type: file.type
             };
         },
-        // unlockAssets(password) gives an object for one visit; nothing is remembered.
+        // openAssets() is the ordinary way in: you're already past the wiki's own password, so asking for
+        // it a second time only made sharing a file slower. unlockAssets(password) is still here for a
+        // visit that has no token of its own to use.
+        openAssets() {
+            const token = readToken();
+            if (!token) throw new Error("Open the wiki first.");
+            return window.wikiStore.assetsSession(token, readAccount() || "Someone with the wiki password");
+        },
         async unlockAssets(password) {
             const { token, kind } = await unlockEither(password);
+            return window.wikiStore.assetsSession(token,
+                readToken() && readAccount() ? readAccount() : kind === "review" ? "Someone with the review password" : "Someone with the wiki password",
+                kind);
+        },
+        async assetsSession(token, who, kind = "wiki") {
             const branch = assetsBranch;
-            const who = readToken() && readAccount() ? readAccount() : kind === "review" ? "Someone with the review password" : "Someone with the wiki password";
             const segment = /^[A-Za-z0-9][A-Za-z0-9 ._()+-]{0,99}$/;
             const cleanPath = (path) => {
                 const parts = String(path || "").split("/").filter(Boolean);
