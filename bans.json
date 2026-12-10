@@ -235,6 +235,18 @@
     "by": "Eric",
     "id": "warning-mx9h7pgb",
     "date": "2026-12-04T21:08:55.835Z"
+   },
+   {
+    "type": "warn",
+    "name": "ZafarPhaseurliver",
+    "title": "Warning",
+    "message": "New important patches regarding messages are only applied after you log in again in this account. If you forgot your password, you can reset it by binding your email to your account.",
+    "style": "plain",
+    "icon": "",
+    "showBy": false,
+    "by": "Eric",
+    "id": "warning-mxh42h9e",
+    "date": "2026-12-10T05:23:06.338Z"
    }
   ]
  },
@@ -432,6 +444,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T21:08:55.835Z"
+   },
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "New important patches regarding messages are only applied after you log in again in this account. If you forgot your password, you can reset it by binding your email to your account.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-10T05:23:06.338Z"
    }
   ]
  }
