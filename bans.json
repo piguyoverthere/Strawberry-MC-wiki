@@ -25,6 +25,18 @@
     "by": "Eric",
     "id": "warning-mx9h5oxc",
     "date": "2026-12-04T21:07:21.840Z"
+   },
+   {
+    "type": "warn",
+    "name": "aadi",
+    "title": "Warning",
+    "message": "New important patches regarding messages are only applied after you log in again in this account. If you forgot your password, you can reset it by binding your email to your account.",
+    "style": "plain",
+    "icon": "",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mxh432ba",
+    "date": "2026-12-10T05:23:33.622Z"
    }
   ],
   "sai": [
@@ -348,6 +360,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T21:07:21.840Z"
+   },
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "New important patches regarding messages are only applied after you log in again in this account. If you forgot your password, you can reset it by binding your email to your account.",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-10T05:23:33.622Z"
    }
   ],
   "alex": [
