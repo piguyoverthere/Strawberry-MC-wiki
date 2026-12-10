@@ -169,8 +169,7 @@
    },
    "alex": {
     "name": "Alex",
-    "read": "2026-12-10T18:39:54.099Z",
-    "typing": "2026-12-10T18:42:33.881Z"
+    "read": "2026-12-10T18:39:54.099Z"
    },
    "rishaan": {
     "name": "Rishaan",
@@ -179,6 +178,12 @@
    "test reviewer": {
     "name": "test reviewer",
     "read": "2026-12-10T05:03:28.832Z"
+   }
+  },
+  "channel-mxhwslgu-9e6rk": {
+   "zafarphaseurliver": {
+    "name": "ZafarPhaseurliver",
+    "read": "2026-12-10T18:47:31.733Z"
    }
   }
  }
