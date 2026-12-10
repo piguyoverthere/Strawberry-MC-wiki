@@ -6,6 +6,7 @@ const pages = [
     { title: "About", href: "about.html", keywords: "about strawberry mc wiki" },
     { title: "Docs", href: "docs.html", keywords: "docs documents formal articles blogs papers writing specifications design notes" },
     { title: "Dictionaries", href: "dictionaries.html", keywords: "dictionary dictionaries words definitions slang terms glossary vocabulary inside jokes meanings" },
+    { title: "Queue", href: "queue.html", keywords: "queue join joining waiting approval approve members new people reason requests" },
     { title: "Changelog", href: "changelog.html", keywords: "changelog patches patch notes site updates new features fixes history" },
     { title: "All Pages", href: "all-pages.html", keywords: "all pages index list alphabetical a-z directory contents" },
     { title: "Archives", href: "archives.html", keywords: "archive archives deleted ideas old debates threads restore" },

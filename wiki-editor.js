@@ -20,6 +20,10 @@
     const accountStorageKey = "strawberry-wiki-account";
     const roleStorageKey = "strawberry-wiki-role";
     const sharedTokenFile = "wiki-token.json";
+    const queueFile = "queue.json";
+    // Someone who has registered but hasn't been let in yet: they can read the wiki and see the queue,
+    // and nothing else, until an admin decides.
+    const queuedRole = "queued";
     const lookStorageKey = "strawberry-wiki-look";
 
     // Appearance settings (dark mode, text size) are kept on this device and in the profile, so they follow you.
@@ -919,7 +923,7 @@
     let originalNavMarkup = null;
     const navMenus = [
         ["Wiki", [["all-pages.html", "All Pages"], ["credits.html", "Credits"], ["page-bookmarked-pages.html", "Bookmarked Pages"], ["todo.html", "To Do"], ["bugs.html", "Bug Tracker"], ["changelog.html", "Changelog"], ["page-standardized-grammar-conventions-for-wiki-pages.html", "Grammar"]]],
-        ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["notifications.html", "Notifications"], ["archives.html", "Archives"], ["assets.html", "Assets"]]],
+        ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["notifications.html", "Notifications"], ["queue.html", "Queue"], ["archives.html", "Archives"], ["assets.html", "Assets"]]],
         // Casual is the side of the wiki that isn't about Strawberry MC: talking, and the words we make up
         // doing it. Notifications stays under Community, since it's about the wiki rather than the chatter.
         ["Casual", [["communications.html", "Chats"], ["dictionaries.html", "Dictionaries"]]]
@@ -5584,13 +5588,17 @@
             rememberSignIn(token, account.name, role, remember);
             return { name: account.name, role, mustChangePassword: Boolean(account.mustChangePassword) };
         },
-        async register(name, password, personalPassword, remember = false) {
+        async register(name, password, personalPassword, reason = "", remember = false) {
             name = name.trim().replace(/\s+/g, " ");
             if (!/^[\p{L}\p{N}][\p{L}\p{N} _.-]{1,23}$/u.test(name)) {
                 throw new Error("Usernames are 2 to 24 letters, numbers, spaces, dots, dashes or underscores.");
             }
             if (personalPassword.length < 6) {
                 throw new Error("Your personal password needs at least 6 characters.");
+            }
+            reason = String(reason || "").trim().slice(0, 300);
+            if (reason.length < 10) {
+                throw new Error("Say a little about why you want to join \u2014 at least a sentence.");
             }
             const { token, kind } = await unlockEither(password);
             const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -5601,14 +5609,56 @@
                 if (data.accounts[accountKey(name)]) {
                     throw new Error(`The username "${data.accounts[accountKey(name)].name}" is taken. Log in instead, or pick another.`);
                 }
-                // The review password makes reviewers; the wiki password makes editors, or admins for the names listed in "admins"
-                role = kind === "review" ? "reviewer" : (data.admins || []).includes(accountKey(name)) ? "admin" : "editor";
+                // Names already listed as admins skip the queue: somebody has to be able to let the rest in.
+                // Everyone else waits, and the role they'd have had is kept for whoever approves them.
+                const wouldBe = kind === "review" ? "reviewer" : "editor";
+                const isAdmin = (data.admins || []).includes(accountKey(name));
+                role = isAdmin ? "admin" : queuedRole;
                 data.accounts[accountKey(name)] = {
-                    name, role, salt: bytesToBase64(salt), iterations: accountIterations, hash, created: new Date().toISOString()
+                    name, role, salt: bytesToBase64(salt), iterations: accountIterations, hash, created: new Date().toISOString(),
+                    ...(isAdmin ? {} : { wouldBe, reason })
                 };
             }, `Register account: ${name}`);
+            if (role === queuedRole) {
+                // The queue is its own file because everyone can see it, and accounts.json is not for reading
+                await updateRepositoryJson(token, queueFile, (data) => {
+                    data.queue = (data.queue || []).filter((item) => accountKey(item.name) !== accountKey(name));
+                    data.queue.push({ name, reason, asked: new Date().toISOString(), wouldBe: kind === "review" ? "reviewer" : "editor" });
+                }, `${name} asks to join`);
+            }
             rememberSignIn(token, name, role, remember);
             return { name, role };
+        },
+        // Approving gives the role they'd have had when they registered. Declining leaves the account in
+        // place but queued, so the same person can't quietly slip in by registering again under the name.
+        async decideMember(name, approved) {
+            const token = readToken();
+            if (!token || !isAdminRole(await checkAccount(token))) {
+                throw new Error("Only admins can approve people.");
+            }
+            const who = readAccount();
+            let gave = "editor";
+            await window.wikiStore.updateJson(accountsFile, (data) => {
+                const account = (data.accounts || {})[accountKey(name)];
+                if (!account) throw new Error(`There's no account called "${name}".`);
+                gave = account.wouldBe || "editor";
+                if (approved) {
+                    account.role = (data.admins || []).includes(accountKey(name)) ? "admin" : gave;
+                    delete account.wouldBe;
+                } else {
+                    account.role = queuedRole;
+                }
+                account.decidedBy = who;
+                account.decided = new Date().toISOString();
+            }, `${who} ${approved ? "approves" : "declines"} ${name}`, { needsReview: false });
+            await window.wikiStore.updateJson(queueFile, (data) => {
+                const entry = (data.queue || []).find((item) => accountKey(item.name) === accountKey(name));
+                if (!entry) return;
+                entry.outcome = approved ? "approved" : "declined";
+                entry.by = who;
+                entry.decided = new Date().toISOString();
+            }, `${who} ${approved ? "approves" : "declines"} ${name}`, { needsReview: false });
+            return approved ? gave : queuedRole;
         },
         signOut() {
             forgetToken();
@@ -5672,6 +5722,9 @@
                         throw new Error("Log in to save changes.");
                     }
                     const role = await checkAccount(token);
+                    if (role === queuedRole) {
+                        throw new Error("Your account is still waiting to be approved, so it can't change anything yet.");
+                    }
                     return updateRepositoryJson(token, file, (data) => change(data, role), role === "reviewer" && needsReview ? `${message} (needs review)` : message);
                 })();
                 savesInFlight.set(key, saving.finally(() => savesInFlight.delete(key)));

@@ -4956,3 +4956,68 @@ html.wiki-no-page-tools .wiki-history-button{
     font-weight:bold;
     text-decoration:underline
 }
+
+/* Join queue ---------------------------------------------------------------------------- */
+.queue-status:empty{
+    display:none
+}
+.queue-status{
+    margin:0 0 10px;
+    padding:6px 10px;
+    border-left:3px solid #e0a93b;
+    background:#fdf6e6;
+    font-size:.9em
+}
+.queue-heading{
+    margin:18px 0 8px;
+    font-size:1.1em
+}
+.queue-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:10px
+}
+.queue-item{
+    padding:10px 12px;
+    border:1px solid #c3d4da;
+    border-radius:8px;
+    background:#f7fbfc
+}
+.queue-item.is-approved{
+    border-color:#bcd8c2;
+    background:#f3faf4
+}
+.queue-item.is-declined{
+    border-color:#e0cccc;
+    background:#fbf5f5
+}
+.queue-who{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:baseline;
+    margin:0 0 4px
+}
+.queue-name{
+    font-weight:bold
+}
+.queue-when,
+.queue-outcome{
+    font-size:.8em;
+    color:#4a6b75
+}
+.queue-reason{
+    margin:0
+}
+.queue-tools{
+    display:flex;
+    gap:8px;
+    margin:8px 0 0
+}
+.queue-empty{
+    margin:6px 0;
+    font-style:italic;
+    color:#4a6b75
+}

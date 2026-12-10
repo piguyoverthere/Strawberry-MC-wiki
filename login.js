@@ -50,6 +50,16 @@
             }, "Sign out")));
     }
 
+    // Registered, but waiting for an admin
+    function renderQueued(name) {
+        app.replaceChildren(element("div", { className: "login-card" },
+            element("h2", { text: `Thanks, ${name}` }),
+            element("p", { text: "You're in the queue. An admin has to let you in before you can change anything \u2014 until then you can read the wiki and watch the queue like everyone else." }),
+            element("p", {}, "Your request is on the ", element("a", { href: "queue.html", text: "Queue page" }), ", with the reason you gave."),
+            element("p", { className: "login-actions" },
+                element("a", { className: "wiki-primary-button", href: "home-index.html", text: "Go to the wiki" }))));
+    }
+
     function finish(name) {
         if (next) {
             location.href = next;
@@ -214,6 +224,13 @@
         const personal = element("input", { id: "login-personal-password", type: "password", required: true, minlength: register ? 6 : null, autocomplete: register ? "new-password" : "current-password" });
         const confirm = register ? element("input", { id: "login-confirm", type: "password", required: true, autocomplete: "new-password" }) : null;
         const email = register ? element("input", { id: "login-email", type: "email", maxlength: 254, autocomplete: "email" }) : null;
+        // Everyone joins through the queue now, so a new account says what it's here for
+        const reason = register
+            ? element("textarea", { id: "login-reason", rows: "3", maxlength: "300", required: true })
+            : null;
+        const reasonField = reason
+            ? field("Why do you want to join?", reason, "A sentence is enough. Admins read this before letting you in, and it's shown on the Queue page for everyone to see.")
+            : null;
         const emailField = email ? field("Email address (optional)", email, "Only used to send you a code if you forget your personal password. It's saved locked, never in the public files.") : null;
         if (emailField) {
             emailField.hidden = true;
@@ -234,6 +251,7 @@
             field(register ? "Personal password (choose one)" : "Personal password", personal,
                 register ? "At least 6 characters. Only you should know it. Don't reuse a password from another site." : null),
             confirm ? field("Confirm personal password", confirm) : null,
+            reasonField,
             emailField,
             element("label", { className: "wiki-checkbox" }, remember, " Remember me on this device"),
             element("p", { className: "wiki-dialog-hint" }, "Untick this on a shared computer, and you're signed out when you close the tab."),
@@ -255,8 +273,14 @@
             submit.textContent = register ? "Registering…" : "Checking…";
             try {
                 const signedIn = register
-                    ? await store.register(name.value, wikiPassword.value, personal.value, remember.checked)
+                    ? await store.register(name.value, wikiPassword.value, personal.value, reason?.value || "", remember.checked)
                     : await store.login(name.value, wikiPassword.value, personal.value, remember.checked);
+                // Joining puts you in the queue rather than straight in, so say so instead of
+                // dropping them onto a wiki that refuses every change they try to make
+                if (signedIn.role === "queued") {
+                    renderQueued(signedIn.name);
+                    return;
+                }
                 if (signedIn.mustChangePassword) {
                     renderNewPassword(signedIn.name, "You logged in with a temporary password from an admin. Choose your own personal password now.");
                     return;
