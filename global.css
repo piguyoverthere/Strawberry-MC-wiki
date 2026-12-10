@@ -3604,8 +3604,6 @@ body.wiki-editing .comms-sidebar{
 }
 @media (max-width:899px){
     .site-header nav > a[href="home-index.html"],
-    .site-header nav > .wiki-about-link,
-    .site-header nav > .wiki-docs-link,
     .site-header nav > .wiki-tutorial-link,
     .site-header nav > .nav-menu:not(.nav-menu-all){
         display:none

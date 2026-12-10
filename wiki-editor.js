@@ -922,7 +922,7 @@
     // The menus replace the header's plain links in the browser only; saved pages keep the links as written.
     let originalNavMarkup = null;
     const navMenus = [
-        ["Wiki", [["all-pages.html", "All Pages"], ["credits.html", "Credits"], ["page-bookmarked-pages.html", "Bookmarked Pages"], ["todo.html", "To Do"], ["bugs.html", "Bug Tracker"], ["changelog.html", "Changelog"], ["page-standardized-grammar-conventions-for-wiki-pages.html", "Grammar"]]],
+        ["Wiki", [["about.html", "About"], ["docs.html", "Docs"], ["all-pages.html", "All Pages"], ["credits.html", "Credits"], ["page-bookmarked-pages.html", "Bookmarked Pages"], ["todo.html", "To Do"], ["bugs.html", "Bug Tracker"], ["changelog.html", "Changelog"], ["page-standardized-grammar-conventions-for-wiki-pages.html", "Grammar"]]],
         ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["notifications.html", "Notifications"], ["queue.html", "Queue"], ["archives.html", "Archives"], ["assets.html", "Assets"]]],
         // Casual is the side of the wiki that isn't about Strawberry MC: talking, and the words we make up
         // doing it. Notifications stays under Community, since it's about the wiki rather than the chatter.
@@ -935,7 +935,7 @@
         menu.dataset.wikiInjected = "";
         menu.innerHTML = `<button type="button" class="nav-menu-button" aria-haspopup="true" aria-expanded="false">${label} ▾</button>
             <div class="nav-menu-items">${links.map(([href, text]) => href
-                ? `<a href="${href}"${href === currentPage ? ' aria-current="page"' : ""}>${text}</a>`
+                ? `<a href="${href}"${href === currentPage || (href === "docs.html" && /^doc-/.test(targetFile)) ? ' aria-current="page"' : ""}>${text}</a>`
                 : `<span class="nav-menu-heading">${text}</span>`).join("")}</div>`;
         const button = menu.querySelector("button");
         button.addEventListener("click", () => {
@@ -976,23 +976,6 @@
                     node.textContent = node.textContent.replace(/\|/g, "");
                 }
             }
-            // About sits on its own beside Home
-            const aboutLink = document.createElement("a");
-            aboutLink.className = "wiki-about-link";
-            aboutLink.href = "about.html";
-            aboutLink.textContent = "About";
-            aboutLink.dataset.wikiInjected = "";
-            if (currentPage === "about.html") aboutLink.setAttribute("aria-current", "page");
-            nav.insertBefore(aboutLink, pdfLink);
-            // Docs sits beside About rather than in a menu: it's a section of its own, not part of Community
-            const docsLink = document.createElement("a");
-            docsLink.className = "wiki-docs-link";
-            docsLink.href = "docs.html";
-            docsLink.textContent = "Docs";
-            docsLink.title = "Formal articles and documents";
-            docsLink.dataset.wikiInjected = "";
-            if (currentPage === "docs.html" || /^doc-/.test(targetFile)) docsLink.setAttribute("aria-current", "page");
-            nav.insertBefore(docsLink, pdfLink);
             for (const [label, links] of navMenus) {
                 nav.insertBefore(buildNavMenu(label, links), pdfLink);
             }
@@ -1007,7 +990,7 @@
             nav.insertBefore(tutorialLink, pdfLink);
             // On narrow screens these links fold into one menu, so the account buttons stay on the top row
             const allMenu = buildNavMenu('☰<span class="nav-menu-word"> Menu</span>', [
-                ["home-index.html", "Home"], ["about.html", "About"], ["docs.html", "Docs"], ["tutorial-index.html", "ComScript Tutorial"],
+                ["home-index.html", "Home"], ["tutorial-index.html", "ComScript Tutorial"],
                 [null, "Wiki"], ...navMenus[0][1], [null, "Community"], ...navMenus[1][1],
                 [null, "Casual"], ...navMenus[2][1]
             ]);
