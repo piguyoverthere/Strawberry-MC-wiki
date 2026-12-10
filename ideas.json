@@ -2066,8 +2066,8 @@
     },
     "aadi": {
      "name": "aadi",
-     "vote": "disapprove",
-     "date": "2026-11-09T20:39:57.253Z"
+     "vote": "convince",
+     "date": "2026-12-10T22:38:34.685Z"
     },
     "theodore": {
      "name": "Theodore",
@@ -2132,7 +2132,7 @@
      "date": "2026-12-06T22:55:10.274Z"
     }
    ],
-   "lastVoteDate": "2026-12-07T19:38:19.910Z"
+   "lastVoteDate": "2026-12-10T22:38:34.685Z"
   },
   {
    "id": "idea-doc-28",
