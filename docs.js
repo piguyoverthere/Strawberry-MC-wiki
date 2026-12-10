@@ -82,8 +82,46 @@ const docArticles = [
             badge.textContent = "Draft in this browser";
             byline.append(" ", badge);
         }
+        // Written by someone who isn't an admin, and not approved yet. Everyone can see it and read it;
+        // the mark says plainly that nobody has signed it off.
+        if (item.pending) {
+            const badge = document.createElement("span");
+            badge.className = "docs-waiting";
+            badge.textContent = "Waiting for an admin";
+            byline.append(" ", badge);
+            entry.classList.add("is-waiting");
+        }
 
         entry.append(heading, byline);
+        if (item.pending && window.wikiStore?.isAdmin?.()) {
+            const tools = document.createElement("p");
+            tools.className = "docs-tools";
+            const decide = (approved, label, className) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = className;
+                button.textContent = label;
+                button.addEventListener("click", async () => {
+                    tools.querySelectorAll("button").forEach((other) => { other.disabled = true; });
+                    const said = document.createElement("span");
+                    said.className = "docs-tools-said";
+                    said.textContent = approved ? "Approving\u2026" : "Turning it down\u2026";
+                    tools.append(said);
+                    try {
+                        await window.wikiStore.decideDocument(item.href, approved);
+                        said.textContent = approved
+                            ? "Approved. It'll lose the mark when the site next publishes."
+                            : "Turned down and taken off this list. The page itself is still there.";
+                    } catch (error) {
+                        said.textContent = `That didn't work: ${error.message}`;
+                        tools.querySelectorAll("button").forEach((other) => { other.disabled = false; });
+                    }
+                });
+                return button;
+            };
+            tools.append(decide(true, "Approve", "wiki-primary-button"), decide(false, "Turn it down", "wiki-link-button"));
+            entry.append(tools);
+        }
         if (item.summary) {
             const summary = document.createElement("p");
             summary.className = "docs-summary";

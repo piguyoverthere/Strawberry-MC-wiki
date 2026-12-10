@@ -5021,3 +5021,26 @@ html.wiki-no-page-tools .wiki-history-button{
     font-style:italic;
     color:#4a6b75
 }
+
+.docs-item.is-waiting{
+    padding-left:10px;
+    border-left:3px solid #e0a93b
+}
+.docs-waiting{
+    padding:1px 7px;
+    border-radius:9px;
+    background:#fdf0d5;
+    color:#8a6a2b;
+    font-size:.78em
+}
+.docs-tools{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    margin:6px 0 0
+}
+.docs-tools-said{
+    font-size:.85em;
+    color:#4a6b75
+}

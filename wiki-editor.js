@@ -4223,7 +4223,8 @@
         // Newest articles go first.
         const newline = newsFile.text.includes("\r\n") ? "\r\n" : "\n";
         const insertAt = listStart + marker.length;
-        const fields = ["title", "author", "date", "href", "summary"].map((field) => `${field}: ${JSON.stringify(article[field])}`).join(", ");
+        const names = ["title", "author", "date", "href", "summary", ...(article.pending ? ["pending"] : [])];
+        const fields = names.map((field) => `${field}: ${JSON.stringify(article[field])}`).join(", ");
         const updated = `${newsFile.text.slice(0, insertAt)}${newline}    { ${fields} },${newsFile.text.slice(insertAt)}`;
         return { path: "news.js", text: updated };
     }
@@ -4337,7 +4338,9 @@
                             author: article?.author || "",
                             date: article?.date || todayString(),
                             href: newPageFile,
-                            summary: article?.summary || ""
+                            summary: article?.summary || "",
+                            // A document by someone who isn't an admin waits to be approved before it counts
+                            ...(isDocArticle && !isAdminRole(readRole()) ? { pending: true } : {})
                         };
                         const where = isDocArticle ? "Docs" : "News";
                         try {
@@ -4872,12 +4875,19 @@
     }, { passive: true });
 
     document.querySelector("#new-article-button")?.addEventListener("click", () => openNewPageDialog("news"));
-    // Writing a document is an admin job, so the button is only there for admins and operators
+    // Anyone with an account can write a document. One written by someone who isn't an admin goes up
+    // marked as waiting, and stays that way on the Docs page until an admin approves it.
     const newDocButton = document.querySelector("#new-doc-button");
     if (newDocButton) {
-        newDocButton.hidden = !isAdminRole(readRole());
+        const mayWrite = () => Boolean(readToken()) && Boolean(readAccount()) && readRole() !== queuedRole;
+        newDocButton.hidden = !mayWrite();
         newDocButton.addEventListener("click", () => {
-            if (!requireAdmin()) return;
+            if (!mayWrite()) {
+                window.alert(readRole() === queuedRole
+                    ? "Your account is still waiting to be approved, so it can't write a document yet."
+                    : "Log in to write a document.");
+                return;
+            }
             openNewPageDialog("doc");
         });
     }
@@ -5628,6 +5638,29 @@
             }
             rememberSignIn(token, name, role, remember);
             return { name, role };
+        },
+        // A document written by someone who isn't an admin sits on the Docs page marked as waiting.
+        // Approving takes the mark off; turning it down takes the entry out of the list, leaving the
+        // page itself in the repository so nothing anyone wrote is destroyed by a click.
+        async decideDocument(href, approved) {
+            const token = readToken();
+            if (!token || !isAdminRole(await checkAccount(token))) {
+                throw new Error("Only admins can approve documents.");
+            }
+            const who = readAccount();
+            const file = await getRepositoryFile(token, "docs.js");
+            if (!file) throw new Error("docs.js was not found in the repository.");
+            const target = `href: ${JSON.stringify(href)}`;
+            const line = file.text.split(/\r?\n/).find((row) => row.includes(target));
+            if (!line) throw new Error("That document isn't in the list any more.");
+            const updated = approved
+                ? file.text.replace(line, line.replace(/,\s*pending:\s*true/, ""))
+                : file.text.split(/(\r?\n)/).filter((part, index, parts) =>
+                    !(part === line || (parts[index - 1] === line && /^\r?\n$/.test(part)))).join("");
+            if (updated === file.text) throw new Error("Nothing changed; it may already have been decided.");
+            await putRepositoryFile(token, "docs.js", updated,
+                `${who} ${approved ? "approves" : "turns down"} the document ${href}`, file.sha);
+            return approved;
         },
         // Approving gives the role they'd have had when they registered. Declining leaves the account in
         // place but queued, so the same person can't quietly slip in by registering again under the name.
