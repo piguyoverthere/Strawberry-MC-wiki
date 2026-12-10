@@ -1645,5 +1645,24 @@
  ],
  "threads": {},
  "deletedThreads": [],
- "deletedMessages": []
+ "deletedMessages": [
+  {
+   "id": "m-mxhwm973-xpfn",
+   "author": "Alex",
+   "text": "SAI=",
+   "date": "2026-12-10T18:42:18.255Z",
+   "thread": "",
+   "deleted": "2026-12-10T18:42:33.977Z",
+   "deletedBy": "Alex"
+  },
+  {
+   "id": "m-mxhwm973-xpfn",
+   "author": "Alex",
+   "text": "SAI=",
+   "date": "2026-12-10T18:42:18.255Z",
+   "thread": "",
+   "deleted": "2026-12-10T18:42:44.266Z",
+   "deletedBy": "Alex"
+  }
+ ]
 }
