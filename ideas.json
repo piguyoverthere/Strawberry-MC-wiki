@@ -11428,7 +11428,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-09T22:06:07.314Z",
-   "votes": {},
+   "votes": {
+    "alex": {
+     "name": "Alex",
+     "vote": "disapprove",
+     "date": "2026-12-10T18:36:27.360Z"
+    }
+   },
    "edited": "2026-12-10T18:05:07.961Z",
    "editedBy": "ZafarPhaseurliver",
    "replies": [
@@ -11502,7 +11508,8 @@
      "text": "ni shi yi ge hei ji ji",
      "date": "2026-12-10T18:36:12.206Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-10T18:36:27.360Z"
   }
  ]
 }
