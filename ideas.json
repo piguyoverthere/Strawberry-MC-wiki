@@ -2151,11 +2151,6 @@
      "vote": "disapprove",
      "date": "2026-11-07T04:18:50.412Z"
     },
-    "aadi": {
-     "name": "aadi",
-     "vote": "disapprove",
-     "date": "2026-11-09T20:45:08.998Z"
-    },
     "rishaan": {
      "name": "Rishaan",
      "vote": "disapprove",
@@ -2199,7 +2194,7 @@
      "date": "2026-12-09T23:28:00.180Z"
     }
    ],
-   "lastVoteDate": "2026-12-07T19:39:01.763Z"
+   "lastVoteDate": "2026-12-10T22:38:47.293Z"
   },
   {
    "id": "idea-doc-29",
