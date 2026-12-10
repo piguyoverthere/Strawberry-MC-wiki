@@ -24,6 +24,8 @@ const PRESENCE = "presence";        // who's typing and who has read what; never
 const CHANNELS_FILE = "channels.json";
 const TYPING_WINDOW = 45000;        // a typing mark counts for this long
 const PRESENCE_WINDOW = 7 * 864e5;  // read marks older than a week are dropped
+const HOLD_WINDOW = 20 * 60000;     // how long an action that doesn't fit yet is kept and retried
+const MAX_PENDING = 2000;           // a ceiling, so a stuck action can't let the list grow for ever
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
     status,
@@ -61,23 +63,37 @@ async function readChannels(env) {
     return { data: JSON.parse(text), sha: file.sha };
 }
 
-// Applies one waiting action to the channels. Anything that no longer fits (a deleted channel, say) is
-// quietly skipped, so one stale action can't hold up the rest.
+// Applies one waiting action to the channels, and says what happened:
+//
+//   "done"    it went in
+//   "already" there's nothing to do (it's in there, or it isn't an action we know)
+//   "missing" it can't go in YET, because the channel, thread or message isn't in GitHub's copy
+//
+// The difference matters. A channel or a thread is made by the browser writing to GitHub directly, and
+// that write can land a minute or two after the first messages sent to it reach here, so "missing"
+// usually means "too early", not "impossible". Those are held and tried again rather than thrown away:
+// before this, a message that arrived in that window was accepted, shown to everyone, and then quietly
+// dropped at the next flush, which looked like a message that simply never sent.
 function apply(data, action) {
     const channel = (data.channels || []).find((item) => item.id === action.channelId);
-    if (!channel) return false;
-    const list = action.threadId
-        ? (channel.threads || []).find((thread) => thread.id === action.threadId)?.posts
-        : (channel.messages = channel.messages || []);
-    if (!list) return false;
+    if (!channel) return "missing";
+    let list;
+    if (action.threadId) {
+        const thread = (channel.threads || []).find((item) => item.id === action.threadId);
+        if (!thread) return "missing";
+        list = thread.posts = thread.posts || [];
+    } else {
+        list = channel.messages = channel.messages || [];
+    }
     if (action.op === "message") {
-        if (list.some((item) => item.id === action.message.id)) return false;
+        if (list.some((item) => item.id === action.message.id)) return "already";
         list.push(action.message);
-        return true;
+        return "done";
     }
     if (action.op === "react") {
         const message = list.find((item) => item.id === action.messageId);
-        if (!message) return false;
+        // The message it reacts to may still be waiting its own turn
+        if (!message) return "missing";
         message.reactions = message.reactions || {};
         const people = message.reactions[action.reaction] || [];
         message.reactions[action.reaction] = action.on
@@ -85,9 +101,9 @@ function apply(data, action) {
             : people.filter((person) => person !== action.person);
         if (!message.reactions[action.reaction].length) delete message.reactions[action.reaction];
         if (!Object.keys(message.reactions).length) delete message.reactions;
-        return true;
+        return "done";
     }
-    return false;
+    return "already";
 }
 
 const freshPresence = (people) => Object.fromEntries(Object.entries(people || {}).map(([channelId, list]) => [
@@ -97,6 +113,10 @@ const freshPresence = (people) => Object.fromEntries(Object.entries(people || {}
         return item.typing || (item.read && Date.now() - Date.parse(item.read) < PRESENCE_WINDOW);
     }))
 ]).filter(([, list]) => Object.keys(list).length));
+
+// Exported so it can be tested on its own: this server can't be run locally (wrangler needs a newer
+// Node than the machine the wiki is written on), and apply() is where messages were being lost.
+export { apply };
 
 export default {
     async fetch(request, env, ctx) {
@@ -157,11 +177,18 @@ export default {
         if (!pending.length) return;
         const { data, sha } = await readChannels(env);
         let changed = 0;
+        // Anything that can't go in yet is held for the next run instead of being dropped. It's only
+        // given up on after HOLD_WINDOW, so one impossible action can't keep the list growing for ever.
+        const holding = [];
         for (const action of pending) {
-            if (apply(data, action)) changed++;
+            const what = apply(data, action);
+            if (what === "done") changed++;
+            else if (what === "missing" && Date.now() - Date.parse(action.queued || 0) < HOLD_WINDOW) holding.push(action);
         }
         if (changed) {
             const text = `${JSON.stringify(data, null, 1)}\n`;
+            // If this throws (GitHub busy, or the file moved on under us) nothing below runs, so the
+            // whole batch stays waiting and goes again next minute.
             await github(env, `contents/${CHANNELS_FILE}`, {
                 method: "PUT",
                 body: JSON.stringify({
@@ -172,8 +199,9 @@ export default {
                 })
             });
         }
-        // Only clear what was actually looked at, so anything added mid-flush waits for the next run
+        // Only clear what was actually looked at, so anything added mid-flush waits for the next run.
+        // What was held goes back on the front, ahead of anything newer, so order is kept.
         const left = (await env.WIKI.get(PENDING, "json")) || [];
-        await env.WIKI.put(PENDING, JSON.stringify(left.slice(pending.length)));
+        await env.WIKI.put(PENDING, JSON.stringify([...holding, ...left.slice(pending.length)].slice(-MAX_PENDING)));
     }
 };
