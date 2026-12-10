@@ -1,0 +1,1214 @@
+{
+ "dictionaries": [
+  {
+   "id": "dict-very-real",
+   "name": "Very real dictionary",
+   "description": "Slang, inside jokes and invented words, kept since the AMC days. Imported from the original document.",
+   "owner": "eric",
+   "ownerName": "Eric",
+   "created": "2026-12-10T23:05:36.450931Z",
+   "entries": [
+    {
+     "id": "w-000",
+     "term": "Jax",
+     "definition": "Confusion; not knowing what to do",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-001",
+     "term": "Ichthyostega",
+     "definition": "Expressing concern; a weird object",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-002",
+     "term": "Hup",
+     "definition": "The sound Link makes in Zelda when he jumps; used to express stress, especially when a teacher starts to crush you with homework",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-003",
+     "term": "Ally Hoopin Heet",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-004",
+     "term": "Wendell",
+     "definition": "An annoying robot in Grounded; that is used to describe an idiotic person or movement; idiosyncrasy",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-005",
+     "term": "Rauru fiber",
+     "definition": "try to explain this one... Vague definition: A character in Zelda from ancient times in which Link steals the arm of; and fibrous tissue is seen in one of the cut scenes",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-006",
+     "term": "Mineru fiber",
+     "definition": "want to waste it on some random definition on some random dictionary",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-007",
+     "term": "Foot",
+     "definition": "A thing on your leg used to express concern or doubt about something especially when you even know for some random project the teacher assigned that no one even cares about in the middle of the school year.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-008",
+     "term": "Hut/Heet",
+     "definition": "Not pizza hut, a different dialect of Hup only spoken in the olden days",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-009",
+     "term": "",
+     "definition": "A copyright symbol for Ansh;",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-010",
+     "term": "Meeple",
+     "definition": "A thing from Carcassonne that was used in the first micro bit radio ever created and something Aadarsh SAYS ATLEAST 50 TIMES A DAY",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-011",
+     "term": "Veryrealteacher",
+     "definition": "A veryrealproblem and is bugging scratch for ages since he keeps breaking scratch with weird-ahh clients",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-012",
+     "term": "Reading log",
+     "definition": "A very annoying assignment that has haunted me for ages; NOT THE PINK PAPER",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-013",
+     "term": "Omega",
+     "definition": "A modern system to keep track of how humane someone is.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-014",
+     "term": "Strike",
+     "definition": "An older version of the Omega that involved spanking random people with sticks",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-015",
+     "term": "TharvaLarva",
+     "definition": "A weird word used to annoy Atharva that he is a larva; and is considered a very weird inside joke",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-016",
+     "term": "Goof on the roof",
+     "definition": "A word used to annoy Jerries created by Ansh",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-017",
+     "term": "Jerry berry",
+     "definition": "A word used to annoy Jerries",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-018",
+     "term": "Crusty, Dusty, Musty, Rusty",
+     "definition": "Old; unused; bucolic",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-019",
+     "term": "Jerry Fairy",
+     "definition": "A word used to annoy Jerries",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-020",
+     "term": "Suchus",
+     "definition": "IDK WHAT IT MEANS Ask Sai plz",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-021",
+     "term": "bleep",
+     "definition": "A term used to express delight; during school events",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-022",
+     "term": "Ts' demos",
+     "definition": "A requashuzrie word for these people used to express that someone is brainrot",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-023",
+     "term": "",
+     "definition": "Requahshuzrie sec /Requahshuzrie sec del flouros",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-024",
+     "term": "",
+     "definition": "A 3.0 version of Sequilla sec, and this language contains many more dialects and variations",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-025",
+     "term": "Secules del flouros",
+     "definition": "Seqaunta sec !\"#Ogadaki or Zelpak; a coding tool inspired by Scratch in Vitta",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-026",
+     "term": "Ogadaki",
+     "definition": "-based programming language that has been improved from Scratch",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-027",
+     "term": "Zelpak",
+     "definition": "An alternate account to Ogadaki",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-028",
+     "term": "Murple",
+     "definition": "A modified version of Meeple",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-029",
+     "term": "Sequilla sec",
+     "definition": "The first language created for obscuring AMC documents, and encoding conversations. The first dictionary has been lost to time",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-030",
+     "term": "Sequanta sec",
+     "definition": "The revised version of Sequilla sec that is more focused on the ease of memorization.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-031",
+     "term": "AMC (Amythest Mineral club)",
+     "definition": "The person of the idea of this club is still unknown, but was founded by Aadarsh Agarwal and Eric Xia, and managed by Viaan Sharma",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-032",
+     "term": "Elephant saddle",
+     "definition": "A misspelled version of Elfin saddle, a black mushroom; first found in cedar trails; misspelled by Aadarsh; although the name carried on",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-033",
+     "term": "SRC",
+     "definition": "A new version of AMC, with new policies and branches",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-034",
+     "term": "SBdv",
+     "definition": "A plant disease or sickness that spread across clover plants in cedar trails; symptoms include the reddening of leaves and stipe",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-035",
+     "term": "Club tree",
+     "definition": "A tree diagram of a club, including all divisions of the club",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-036",
+     "term": "lspxkpwl",
+     "definition": "A scratch account owned by Aadarsh, when he raged on his computer and accidently typed it",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-037",
+     "term": "Gravypatch",
+     "definition": "A inside joke for Griffpatch",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-038",
+     "term": "Brevipes",
+     "definition": "A inside slang word for someone that is very short",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-039",
+     "term": "Blueberry pie",
+     "definition": "An imaginary computer that can do any operation and run Pinecone",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-040",
+     "term": "Pinecone",
+     "definition": "A coding language in development that never really came out",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-041",
+     "term": "Strawberry frog sticker",
+     "definition": "A sticker with a frog and a strawberry growing out of its head that was used to annoy Larry in 6th grade",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-042",
+     "term": "Anti-Edison juice",
+     "definition": "Any juice containing Kiwi (Edison is hyperallergic to it)",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-043",
+     "term": "",
+     "definition": "An American Chop Suey but with Milk, Mac and cheese, and other weird ingredients",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-044",
+     "term": "",
+     "definition": "Same as the above entry but with more stuff like pine needles, vinegar, sauce, syrup, and paper",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-045",
+     "term": "Gallium gas",
+     "definition": "A word used to describe the gas that comes out of shorted out electrical elements",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-046",
+     "term": "Atomic",
+     "definition": "A very loud fart",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-047",
+     "term": "Puffball ooof",
+     "definition": "What happens when you mistake a puffball for a soccer ball and accidently kick it",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-048",
+     "term": "Janealium",
+     "definition": "A network of mycelium in Area C that we suspect is Paxillus; located in the wetlands that maggots especially love to eat",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-049",
+     "term": "Jayshawn bomb",
+     "definition": "A ball of crumpled slugs, maggots, and dirt or dung pellets that has been molded into a throwable ball that can be thrown at enemies.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-050",
+     "term": "KCC (Kitty Cat club)",
+     "definition": "A club with an unknown founder that works on art during recess; that we believe has now moved to Beaver Lake",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-051",
+     "term": "Luppin",
+     "definition": "Slang for Lupinus perrenis growing in Cedar Trails",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-052",
+     "term": "Maggot bento",
+     "definition": "The act of feeding the maggot trapped in a cement cube in cedar trails",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-053",
+     "term": "Green Alien Cheeto dust",
+     "definition": "The act of combining Cheeto dust with boric acid and citric acid; specifically, the solution found within the cement cubes at Cedar Trails",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-054",
+     "term": "Well goop",
+     "definition": "Unhardened cement that can be mined in a well in Sammamish",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-055",
+     "term": "Halls of Janeal",
+     "definition": "A long gravel path in which we spit in every Monday where Janeal was chased and tackled",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-056",
+     "term": "Aadian Requashuzrie",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-057",
+     "term": "Cleaver farming",
+     "definition": "The act of extracting Cleaver plants from Area C and processing them using pressure, heat, and Weight washing to obtain a strong fiber for experimental purposes",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-058",
+     "term": "Galactic",
+     "definition": "The language of Minecraft Enchantment Tables",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-059",
+     "term": "Marshmallow",
+     "definition": "A talking game created by Vinay and Eric that lasted for a very long time (2nd longest)",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-060",
+     "term": "VS (Vinay and Sai)",
+     "definition": "The talking game that lasted the longest amount of time",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-061",
+     "term": "Sal",
+     "definition": "A game that Sai and Ansh collaborated on about beavers",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-062",
+     "term": "Blueberry juice",
+     "definition": "A term to describe unfair or biased talking games",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-063",
+     "term": "",
+     "definition": "A survival sandbox talking game that was very successful but terminated after a Blueberry juice incident",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-064",
+     "term": "",
+     "definition": "A coded version in an RPG style game inspired VESTG on Scratch that was never completed",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-065",
+     "term": "Liont",
+     "definition": "A word to describe someone with an adjacent dental treatment located on their teeth",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-066",
+     "term": "Cinnabar",
+     "definition": "If you eat = poison",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-067",
+     "term": "Marnacle",
+     "definition": "A vertical ice formation that forms over fungus",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-068",
+     "term": "Andy Burger",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-069",
+     "term": "Andy is a burger",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-070",
+     "term": "Scotte Janeal",
+     "definition": "An annoying person that exists",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-071",
+     "term": "Anemone stuck in limestone",
+     "definition": "An anemone stuck in limestone until 2021 when Ansh poked it with a stick and oofed",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-072",
+     "term": "Prune the tree",
+     "definition": "A game where you prune a tree and stuff happens",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-073",
+     "term": "",
+     "definition": "A weird piece of wood we found that Noah is obsessed with, and we found in Area C",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-074",
+     "term": "",
+     "definition": "A shop that sells stuff online",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-075",
+     "term": "Invention store",
+     "definition": "Bad competitor shop",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-076",
+     "term": "Outvension",
+     "definition": "Goodshop with good stuff that it sells",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-077",
+     "term": "Cauliflower",
+     "definition": "Annoying I-ready CSS sadness that hurts your eyes",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-078",
+     "term": "Hitmole",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-080",
+     "term": "Emerald",
+     "definition": "Coding language on Adacraft by Eric",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-081",
+     "term": "Strawberry Rhubarb",
+     "definition": "An imaginary subspecies of Trifolium that has a red stipe; even though it was just some SBdv",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-082",
+     "term": "Red40",
+     "definition": "Hawaii volcanoes national park, motion motion motion in the ocean",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-083",
+     "term": "Hawaii volcanoes national park",
+     "definition": "A term used to initiate a football game in PE",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-084",
+     "term": "Txing Math",
+     "definition": "An improved version of math symbols created by Adarsh after singing the Shing song to obscure his work",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-085",
+     "term": "Txing Sports (Sh-ing)",
+     "definition": "Elements that have been assigned specific values for sports",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-086",
+     "term": "Capacitor",
+     "definition": "An explosive electrical element that can explode upon charging with AC current.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-087",
+     "term": "Hee hu hu hee hu hu",
+     "definition": "Used to express sadness, a reference to Tears",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-088",
+     "term": "Tears",
+     "definition": "A RaNdOm MuSiC dIsC AbOb",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-089",
+     "term": "Ned the neutron",
+     "definition": "Ask Aadi",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-090",
+     "term": "Ped the proton",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-091",
+     "term": "Eek",
+     "definition": "Idk as Aadi",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-092",
+     "term": "Tha",
+     "definition": "When Aashna was spinning for 14 minutes and Aadi said Tha and she collapsed while screaming",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-093",
+     "term": "Meeple bus",
+     "definition": "Some random thing that Aadi made up with a red meeple going to Chile, and involves a red meeple getting mistaken as entity 303",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-094",
+     "term": "Meeple island",
+     "definition": "Ask Aadarsh",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-095",
+     "term": "Abbott",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-096",
+     "term": "neighbor from this random board game",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-097",
+     "term": "Variable 333333",
+     "definition": "Ask Aadi",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-098",
+     "term": "",
+     "definition": "A rock that Henrik made Viaan spit on",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-099",
+     "term": "Alkaline cookie",
+     "definition": "Code work for Jessie during the Jessie Wars",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-100",
+     "term": "Phosphorus Gallium",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-101",
+     "term": "Swear words used commonly in Shing sports",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-102",
+     "term": "Marnacle",
+     "definition": "The word for thick, tall, hair ice formations located on dirt, caused by fungus humid vapors",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-103",
+     "term": "Red Iris",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-104",
+     "term": "Eric",
+     "definition": "The winter wealth hoist",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-105",
+     "term": "",
+     "definition": "When Eric and Eli stole Winter wealth (errored) ! #",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-106",
+     "term": "Manganese ice",
+     "definition": "Pink ice bricks that were found in Area C Joint Pinwheel plains",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-107",
+     "term": "Pinwheel plains",
+     "definition": "An area next to Area C populated with saprobic mushrooms, main location for Manganese ice formations",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-108",
+     "term": "Area C",
+     "definition": "The old base for AMC where marnacle was first discovered, and turns into a delta during rainy season",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-109",
+     "term": "We are slowly going down into insanitary",
+     "definition": "Aadi & slang for us slowly getting increasingly psychoactive",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-110",
+     "term": "",
+     "definition": "A rare pencil found by Aiden that Eric wanted in trade for Hi-chews, but later declined the trade.",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-111",
+     "term": "",
+     "definition": "Where Aiden and some other random Algebra 1 kids created a challenge where you are not $! #",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-112",
+     "term": "Aiden",
+     "definition": "A random Algebra 1 kid that makes weird challenges",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-113",
+     "term": "Cacophony ridge",
+     "definition": "What happens when you play crazy games of infection in Symphony ridge",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-114",
+     "term": "Harmony ridge",
+     "definition": "What Viaan used to call Symphony ridge",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-115",
+     "term": "Marinated failed apples",
+     "definition": "Failed experiment regarding forcing down peppery apple with rose petals throats",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-116",
+     "term": "Adventureite incident",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-118",
+     "term": "Alienized Cheeto dust citric acid",
+     "definition": "When someone dumped Cheeto dust into the alien well",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-119",
+     "term": "Alien red 2.0",
+     "definition": "An oyster mushroom in the fence mistaken for aliens",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-120",
+     "term": "Syringe explosion",
+     "definition": "When Lia started to collect syringes from me and Viaan was jealous",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-121",
+     "term": "",
+     "definition": "The plastic gloves incident",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-122",
+     "term": "",
+     "definition": "When people during lunch started to blow up and pop plastic gloves for green team",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-123",
+     "term": "Bash Poke",
+     "definition": "A series of functions that are not used for anything that is used to alter the state of stuff.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-124",
+     "term": "Nela Ne~la",
+     "definition": "A blue notebook that has early AMC/SRC info inside",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-125",
+     "term": "Swela Nela (Flave Nela), (Mac OS)",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-127",
+     "term": "Omarchy, Hyperland, NeoVim",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-129",
+     "term": "Blackberry incident",
+     "definition": "When Ansh accidentally added salt to homemade blackberry juice, thinking it was sugar and everyone from Aspen meadows thought it was sweet and chugged it.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-130",
+     "term": "Wolf club 4 Square craze",
+     "definition": "When during June 2025 most wolf club members got obsessed with 4 Square",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-131",
+     "term": "Pumpkin patch",
+     "definition": "When people started chucking tomatoes in the pumpkin patch at Cascade ridge at everyone else",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-132",
+     "term": "Asphalt graffiti",
+     "definition": "When Celine from Cascade ridge poured dyes onto the asphalt whilst dying here T-shirt in a tie-dye competition",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-133",
+     "term": "",
+     "definition": "When jack made intricate flying machines in cascade ridge to be 3d printed, but Ms. Dragonjac thought it was too ambitious and canceled it",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-134",
+     "term": "Inocybe butter incident",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-136",
+     "term": "Death cap orange peel mulch",
+     "definition": "Eric had mixed up pine needles, orange peels, death caps, and owl pellets and dumped it onto the teacher that was totally unphased and continued like nothing ever happened",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-137",
+     "term": "Weird clown lang",
+     "definition": "Eric had accidently messed up the back of a trading card, and Aadi made it a clown",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-138",
+     "term": "Hitmole khattmal",
+     "definition": "When Aadi was obsessed with HTML and his dad exploded. When Aadi said Hitmole, he said khattmal which meant a bed bug.",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-139",
+     "term": "Chalk river",
+     "definition": "An incident when everyone smeared the asphalt with chalk and when it rained, it created a rainbow river",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-140",
+     "term": "Neek!",
+     "definition": "What happens when Aadarsh gets marbles launched on his face from the dishwasher, where his marble run is apparently set up",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-141",
+     "term": "",
+     "definition": "A crazy-ah world with lots of random stuff",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-142",
+     "term": "Netherwart fruit leather",
+     "definition": "When my cousin started crashing out over red fruit leather and called it nether",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-143",
+     "term": "Sherman the worm",
+     "definition": "Aadi was eating grapes in Social Studies on 11/21/2025",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-144",
+     "term": "Hwup",
+     "definition": "A sound Aadi makes when he is concerned about his reality",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-145",
+     "term": "Hwup (Aashna)",
+     "definition": "The sound Aashna makes when she loses in a game",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-146",
+     "term": "Agaricus yeeeeeeeeeet",
+     "definition": "When Eric throws mushrooms at Ansh",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-147",
+     "term": "$2.75",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-148",
+     "term": "Wikipedia",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-149",
+     "term": "Knife grass",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-150",
+     "term": "Owie Owie grass fiber",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-151",
+     "term": "",
+     "definition": "If you touch grass in Minecraft, you delete the world",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-152",
+     "term": "Dinnerbone Meeple Dioxide",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-154",
+     "term": "Knob Meeple",
+     "definition": "The micro:bit code word in SAGE",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-155",
+     "term": "Charcoal alter",
+     "definition": "A alter dedicated to charcoal in the park",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-156",
+     "term": "",
+     "definition": "Dandekar, Manohar decided to throw a piece of charcoal which landed in the middle of the altar, although was destroyed by Ansh who was brutally punished.",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-157",
+     "term": "Snow fort",
+     "definition": "The bloated meeple",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-158",
+     "term": "",
+     "definition": "Round spheroid meeple use to replace the lost blue meeple",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-159",
+     "term": "Holy Oak",
+     "definition": "Red oak from area c that produced the highest quality acorns, closely rivaled by the Slope oak",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-160",
+     "term": "Acorn clas",
+     "definition": "A period of unsettlement between the residual AMC and Jesse",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-161",
+     "term": "",
+     "definition": "The bash",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-162",
+     "term": "",
+     "definition": "An event that occured when Aadi decided to be page unresponsive[1] and not work on MCreator; so Sai and Eric decided to use the bash method; aka repeatedly spamming Aadi's inbox and bashing him.",
+     "by": "Eric",
+     "added": "",
+     "needsCheck": true
+    },
+    {
+     "id": "w-163",
+     "term": "Unresolved: file was too large to merge",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-164",
+     "term": "GIT BEING WEIRD",
+     "definition": "",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-165",
+     "term": "Page unresponsive",
+     "definition": "Adjective describing anyone not responding to outside input",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-166",
+     "term": "Cursedcursedcereal",
+     "definition": "Adjective used by Zafar for anything he disagrees with; or is interesting or worth memorable",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-167",
+     "term": "Frat",
+     "definition": "An animal that is ¼ frog and ¾ rat making Frat Noises",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-168",
+     "term": "Frat Noises",
+     "definition": "Any high pitched squeak typically made by Aadarsh during extreme stress or disappointment",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-169",
+     "term": "Crispy, Crispiness",
+     "definition": "Adjective for describing anyone with lack of neurons or brain cells acting atypically",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-170",
+     "term": "Crispy/Soggy points",
+     "definition": "A method of tracking someone's Crispiness amount with Crispiness located on the X axis and Sogginess (semi-antonym of crispy) located on the Y axis",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-171",
+     "term": "Pineapple amorphophallus",
+     "definition": "A species of Amorphophallus with fruiting bodies resembling a red pineapple",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-172",
+     "term": "ACTIVATE YOUR NEURONS",
+     "definition": "A phrase typically spoken by Sai to people not realizing obvious solutions",
+     "by": "Eric",
+     "added": ""
+    },
+    {
+     "id": "w-173",
+     "term": "Isosceles triangle",
+     "definition": "Describing the 3D shape of a person's cerebrum",
+     "by": "Eric",
+     "added": ""
+    }
+   ]
+  }
+ ]
+}

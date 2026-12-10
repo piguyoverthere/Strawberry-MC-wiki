@@ -919,7 +919,10 @@
     let originalNavMarkup = null;
     const navMenus = [
         ["Wiki", [["all-pages.html", "All Pages"], ["credits.html", "Credits"], ["page-bookmarked-pages.html", "Bookmarked Pages"], ["todo.html", "To Do"], ["bugs.html", "Bug Tracker"], ["changelog.html", "Changelog"], ["page-standardized-grammar-conventions-for-wiki-pages.html", "Grammar"]]],
-        ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["communications.html", "Communications"], ["notifications.html", "Notifications"], ["archives.html", "Archives"], ["assets.html", "Assets"]]]
+        ["Community", [["news.html", "News"], ["ideas.html", "Ideas"], ["discussions.html", "Threads &amp; Debates"], ["notifications.html", "Notifications"], ["archives.html", "Archives"], ["assets.html", "Assets"]]],
+        // Casual is the side of the wiki that isn't about Strawberry MC: talking, and the words we make up
+        // doing it. Notifications stays under Community, since it's about the wiki rather than the chatter.
+        ["Casual", [["communications.html", "Chats"], ["dictionaries.html", "Dictionaries"]]]
     ];
 
     function buildNavMenu(label, links) {
@@ -1001,7 +1004,8 @@
             // On narrow screens these links fold into one menu, so the account buttons stay on the top row
             const allMenu = buildNavMenu('☰<span class="nav-menu-word"> Menu</span>', [
                 ["home-index.html", "Home"], ["about.html", "About"], ["docs.html", "Docs"], ["tutorial-index.html", "ComScript Tutorial"],
-                [null, "Wiki"], ...navMenus[0][1], [null, "Community"], ...navMenus[1][1]
+                [null, "Wiki"], ...navMenus[0][1], [null, "Community"], ...navMenus[1][1],
+                [null, "Casual"], ...navMenus[2][1]
             ]);
             allMenu.classList.add("nav-menu-all");
             allMenu.querySelector("button").setAttribute("aria-label", "Menu");

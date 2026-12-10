@@ -4764,3 +4764,195 @@ html.wiki-no-page-tools .wiki-history-button{
     background:#fdf1f1;
     color:#5c2b2b
 }
+
+/* Dictionaries ---------------------------------------------------------------------------
+   Words people make up, kept by whoever started the list. Plain colours only: the dark theme
+   is worked out from these at runtime, so a hand-written dark rule would be inverted twice. */
+.dict-status:empty{
+    display:none
+}
+.dict-status{
+    margin:0 0 10px;
+    padding:6px 10px;
+    border-left:3px solid #e0a93b;
+    background:#fdf6e6;
+    font-size:.9em
+}
+.dict-actions{
+    margin:0 0 14px
+}
+.dict-cards{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:12px;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))
+}
+.dict-card{
+    padding:12px 14px;
+    border:1px solid #c3d4da;
+    border-radius:8px;
+    background:#f7fbfc
+}
+.dict-card h2{
+    margin:0 0 4px;
+    font-size:1.1em
+}
+.dict-card-about{
+    margin:0 0 6px;
+    font-size:.9em
+}
+.dict-card-foot{
+    margin:0;
+    font-size:.82em;
+    color:#4a6b75
+}
+.dict-empty{
+    margin:12px 0;
+    font-style:italic;
+    color:#4a6b75
+}
+.dict-back{
+    margin:0 0 6px;
+    font-size:.9em
+}
+.dict-title{
+    margin:0 0 4px
+}
+.dict-about{
+    margin:0 0 4px
+}
+.dict-controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    margin:14px 0;
+    padding:10px 0;
+    border-top:1px solid #d8e4e8;
+    border-bottom:1px solid #d8e4e8
+}
+.dict-controls input[type="search"]{
+    flex:1 1 180px;
+    min-width:0
+}
+.dict-owner-tools{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin-left:auto
+}
+.dict-words{
+    margin:0
+}
+.dict-words dt{
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    margin-top:14px;
+    font-weight:bold
+}
+.dict-words dt:first-child{
+    margin-top:0
+}
+.dict-word-missing .dict-word{
+    font-weight:normal;
+    font-style:italic;
+    color:#8a6a2b
+}
+.dict-word-tools{
+    display:flex;
+    gap:8px;
+    opacity:0;
+    transition:opacity .12s
+}
+.dict-words dt:hover .dict-word-tools,
+.dict-word-tools:focus-within{
+    opacity:1
+}
+.dict-words dd{
+    margin:2px 0 0 0;
+    padding-left:14px;
+    border-left:2px solid #dde8ec
+}
+.dict-word-foot{
+    display:block;
+    margin-top:2px;
+    font-size:.78em;
+    color:#6a8690
+}
+.dict-dialog{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    background:rgba(20, 32, 36, .45)
+}
+.dict-dialog-box{
+    width:min(460px, 100%);
+    max-height:90vh;
+    overflow:auto;
+    padding:16px 18px;
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 10px 40px rgba(0, 0, 0, .25)
+}
+.dict-dialog-box h2{
+    margin:0 0 12px
+}
+.dict-field{
+    display:block;
+    margin:0 0 12px;
+    font-size:.9em
+}
+.dict-field input,
+.dict-field textarea{
+    display:block;
+    width:100%;
+    margin-top:3px;
+    box-sizing:border-box
+}
+.dict-dialog-error:empty{
+    display:none
+}
+.dict-dialog-error{
+    margin:0 0 10px;
+    color:#8c2b2b;
+    font-size:.9em
+}
+.dict-dialog-actions{
+    display:flex;
+    gap:10px;
+    justify-content:flex-end;
+    margin:0
+}
+@media (max-width: 599px){
+    .dict-owner-tools{
+        margin-left:0;
+        width:100%
+    }
+    .dict-words dt{
+        flex-wrap:wrap
+    }
+    .dict-word-tools{
+        opacity:1
+    }
+}
+
+.dict-check{
+    padding:1px 6px;
+    border-radius:9px;
+    background:#fdf0d5;
+    color:#8a6a2b;
+    font-size:.72em;
+    font-weight:normal;
+    white-space:nowrap
+}
+.wiki-link-button.is-on{
+    font-weight:bold;
+    text-decoration:underline
+}
