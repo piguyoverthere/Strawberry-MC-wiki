@@ -1821,11 +1821,6 @@
      "name": "ZafarPhaseurliver",
      "vote": "disapprove",
      "date": "2026-12-07T19:37:23.587Z"
-    },
-    "aadi": {
-     "name": "aadi",
-     "vote": "convince",
-     "date": "2026-12-10T22:37:45.563Z"
     }
    },
    "replies": [
@@ -1852,7 +1847,7 @@
    ],
    "edited": "2026-11-17T19:18:29.328Z",
    "editedBy": "Alex",
-   "lastVoteDate": "2026-12-10T22:37:45.563Z"
+   "lastVoteDate": "2026-12-10T22:37:50.682Z"
   },
   {
    "id": "idea-doc-24",
