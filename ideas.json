@@ -4522,9 +4522,14 @@
      "name": "Sai",
      "vote": "disapprove",
      "date": "2026-12-08T01:47:34.574Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-10T04:00:45.872Z"
     }
    },
-   "lastVoteDate": "2026-12-08T01:47:34.574Z",
+   "lastVoteDate": "2026-12-10T04:00:45.872Z",
    "replies": [
     {
      "author": "aadi",
