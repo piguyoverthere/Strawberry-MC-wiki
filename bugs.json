@@ -946,13 +946,21 @@
    "description": "when there is a \"green\" idea that is \"ready to implement\" if you aproove it then it stops being \"ready to implement\" and that idealy should only happen if you disaproove or needs convincing.",
    "steps": "find a idea that says \"ready to implement\"\naproove it\nit will stop being \"ready to implement\" even tho you aprooved it",
    "area": "wiki",
-   "status": "unresolved",
+   "status": "confirmed",
    "severity": "minor",
    "reporter": "ZafarPhaseurliver",
    "reported": "2026-12-09T20:10:58.694Z",
-   "updated": "2026-12-09T20:10:58.694Z",
+   "updated": "2026-12-10T02:53:23.891Z",
    "comments": [],
-   "history": []
+   "history": [
+    {
+     "author": "ZafarPhaseurliver",
+     "date": "2026-12-10T02:53:23.891Z",
+     "field": "status",
+     "from": "unresolved",
+     "to": "confirmed"
+    }
+   ]
   }
  ]
 }
