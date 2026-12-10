@@ -35,7 +35,8 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-09T23:14:02.024Z"
+    "read": "2026-12-09T23:14:02.024Z",
+    "typing": "2026-12-10T02:46:44.118Z"
    }
   },
   "channel-mx88lr00-r64vx": {
@@ -161,8 +162,7 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-09T23:19:36.768Z",
-    "typing": "2026-12-10T02:44:13.205Z"
+    "read": "2026-12-09T23:19:36.768Z"
    },
    "sai": {
     "name": "Sai",
