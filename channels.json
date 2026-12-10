@@ -2123,6 +2123,28 @@
    "threads": [],
    "icon": "EEP",
    "banner": "#7e1b1b"
+  },
+  {
+   "id": "channel-mxhxo8uz-2ivh2",
+   "name": "Normal Chat",
+   "by": "ZafarPhaseurliver",
+   "created": "2026-12-10T19:11:51.353Z",
+   "members": [
+    "zafarphaseurliver",
+    "aadi",
+    "alex",
+    "ansh the chunkchu",
+    "chen_l",
+    "eric",
+    "rishaan",
+    "sai",
+    "test reviewer",
+    "theodore",
+    "thepeacemaker44",
+    "unknown_person.123"
+   ],
+   "messages": [],
+   "threads": []
   }
  ]
 }
