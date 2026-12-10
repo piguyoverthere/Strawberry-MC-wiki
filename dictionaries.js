@@ -15,6 +15,10 @@
     let query = "";
     // Words the import couldn't read properly, so the owner can find and fix them
     let onlyUnfinished = false;
+    // A word being written. It lives up here rather than in the card so that what's been typed
+    // survives a redraw \u2014 sorting, filtering, or somebody else's word arriving mid-sentence.
+    let draft = null;
+    let draftError = "";
 
     function element(tag, options = {}, ...children) {
         const node = document.createElement(tag);
@@ -122,25 +126,71 @@
         });
     }
 
-    function addWord(dictionary) {
-        const term = element("input", { type: "text", maxlength: "80", required: true });
-        const meaning = element("textarea", { rows: "4", maxlength: "1000", required: true });
-        dialog(`New word in ${dictionary.name}`, [
-            field("Word", term),
-            field("What it means", meaning)
-        ], "Add", async (close) => {
-            const word = term.value.trim();
-            const definition = meaning.value.trim();
-            if (!word || !definition) throw new Error("A word needs both a word and a meaning.");
-            close();
-            await save((fresh) => {
-                const target = (fresh.dictionaries || []).find((item) => item.id === dictionary.id);
-                if (!target) throw new Error("That dictionary is gone.");
-                (target.entries = target.entries || []).push({
-                    id: madeUpId("w"), term: word, definition, by: me(), added: now()
-                });
-            }, `${me()} adds "${word}" to ${dictionary.name}`);
+    // Writing a word happens in the list itself, where the finished word will be, rather than in a
+    // panel over the top of it: you can see what's already there while you write, and the card you're
+    // typing into looks like the entry it becomes.
+    function startWord() {
+        draft = { term: "", definition: "" };
+        draftError = "";
+        render();
+        document.querySelector(".dict-draft input")?.focus();
+    }
+
+    function stopWord() {
+        draft = null;
+        draftError = "";
+        render();
+    }
+
+    function draftCard(dictionary) {
+        if (!draft) return null;
+        const term = element("input", { type: "text", maxlength: "80", "aria-label": "The word", placeholder: "The word", value: draft.term,
+            oninput: (event) => { draft.term = event.target.value; } });
+        const meaning = element("textarea", { rows: "3", maxlength: "1000", "aria-label": "What it means", placeholder: "What it means\u2026",
+            oninput: (event) => { draft.definition = event.target.value; } });
+        meaning.value = draft.definition;
+        const add = element("button", { type: "submit", className: "wiki-primary-button", text: "Add it" });
+        // Enter in the word box moves on rather than submitting half an entry
+        term.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                meaning.focus();
+            }
         });
+        return element("form", { className: "dict-draft", onsubmit: async (event) => {
+            event.preventDefault();
+            const word = draft.term.trim();
+            const definition = draft.definition.trim();
+            if (!word || !definition) {
+                draftError = "A word needs both a word and a meaning.";
+                render();
+                return;
+            }
+            add.disabled = true;
+            add.textContent = "Adding\u2026";
+            try {
+                await save((fresh) => {
+                    const target = (fresh.dictionaries || []).find((item) => item.id === dictionary.id);
+                    if (!target) throw new Error("That dictionary is gone.");
+                    (target.entries = target.entries || []).push({
+                        id: madeUpId("w"), term: word, definition, by: me(), added: now()
+                    });
+                }, `${me()} adds "${word}" to ${dictionary.name}`);
+                // Cleared and left open, so a run of words can be typed one after another
+                draft = { term: "", definition: "" };
+                draftError = "";
+                render();
+                document.querySelector(".dict-draft input")?.focus();
+            } catch (failure) {
+                draftError = failure.message;
+                render();
+            }
+        } },
+            element("div", { className: "dict-draft-fields" }, term, meaning),
+            draftError ? element("p", { className: "dict-draft-error", role: "alert", text: draftError }) : null,
+            element("p", { className: "dict-draft-actions" },
+                add,
+                element("button", { type: "button", className: "wiki-link-button", text: "Done", onclick: stopWord })));
     }
 
     function editWord(dictionary, entry) {
@@ -309,10 +359,12 @@
                     : null,
                 canEdit
                     ? element("span", { className: "dict-owner-tools" },
-                        element("button", { type: "button", className: "wiki-primary-button", text: "+ Add a word", onclick: () => addWord(dictionary) }),
+                        element("button", { type: "button", className: "wiki-primary-button", text: "+ Add a word",
+                            onclick: () => (draft ? document.querySelector(".dict-draft input")?.focus() : startWord()) }),
                         element("button", { type: "button", className: "wiki-link-button", text: "Manage", onclick: () => manageDictionary(dictionary) }),
                         element("button", { type: "button", className: "wiki-link-button", text: "Delete", onclick: () => removeDictionary(dictionary) }))
                     : null),
+            draftCard(dictionary),
             ...wordRows(dictionary));
     }
 
@@ -330,6 +382,8 @@
         readHash();
         query = "";
         onlyUnfinished = false;
+        draft = null;
+        draftError = "";
         render();
     });
 

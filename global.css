@@ -5042,3 +5042,37 @@ html.wiki-no-page-tools .wiki-history-button{
     font-size:.85em;
     color:#4a6b75
 }
+
+/* A word being written, in the list where the finished word will be */
+.dict-draft{
+    margin:0 0 16px;
+    padding:12px 14px;
+    border:1px solid #9fc0cc;
+    border-left:3px solid #2f6f86;
+    border-radius:8px;
+    background:#f2f9fb
+}
+.dict-draft-fields{
+    display:grid;
+    gap:8px
+}
+.dict-draft input{
+    font-weight:bold;
+    font-size:1.05em
+}
+.dict-draft input,
+.dict-draft textarea{
+    width:100%;
+    box-sizing:border-box
+}
+.dict-draft-error{
+    margin:8px 0 0;
+    color:#8c2b2b;
+    font-size:.9em
+}
+.dict-draft-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin:10px 0 0
+}
