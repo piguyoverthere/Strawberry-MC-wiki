@@ -35,8 +35,7 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-10T19:26:21.704Z",
-    "typing": "2026-12-10T19:26:44.113Z"
+    "read": "2026-12-10T19:26:21.704Z"
    }
   },
   "channel-mx88lr00-r64vx": {
@@ -148,8 +147,7 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-10T16:57:35.697Z",
-    "typing": "2026-12-10T19:27:00.801Z"
+    "read": "2026-12-10T16:57:35.697Z"
    },
    "aadi": {
     "name": "aadi",
@@ -186,13 +184,16 @@
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
     "read": "2026-12-10T19:18:44.048Z"
+   },
+   "sai": {
+    "name": "Sai",
+    "read": "2026-12-10T20:25:31.490Z"
    }
   },
   "channel-mxhxo8uz-2ivh2": {
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-10T19:27:06.230Z",
-    "typing": "2026-12-10T19:27:17.522Z"
+    "read": "2026-12-10T19:27:06.230Z"
    }
   }
  }
