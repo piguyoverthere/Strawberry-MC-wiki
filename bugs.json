@@ -982,6 +982,21 @@
      "to": "unresolved"
     }
    ]
+  },
+  {
+   "id": "bug-26",
+   "number": 26,
+   "title": "trying to aproove/disaproove/needs convincing an idea is laggy",
+   "description": "when you click one of the buttons listed it has to load it in for 3-7 secs. this means that you have to be careful when you click it because sometimes you already clicked it and then it becomes really cursed. note that this is a VERY VERY minor bug",
+   "steps": "find mod idea\naproove/disaproove/needs convincing the idea",
+   "area": "wiki",
+   "status": "unresolved",
+   "severity": "minor",
+   "reporter": "ZafarPhaseurliver",
+   "reported": "2026-12-10T04:22:21.094Z",
+   "updated": "2026-12-10T04:22:21.094Z",
+   "comments": [],
+   "history": []
   }
  ]
 }
