@@ -5076,3 +5076,34 @@ html.wiki-no-page-tools .wiki-history-button{
     align-items:center;
     margin:10px 0 0
 }
+
+/* A word being changed, in the place it already occupies */
+.dict-words dt.dict-editing{
+    margin-top:16px;
+    padding:10px 12px 0;
+    border:1px solid #9fc0cc;
+    border-bottom:0;
+    border-left:3px solid #2f6f86;
+    border-radius:8px 8px 0 0;
+    background:#f2f9fb
+}
+.dict-words dd.dict-editing{
+    margin:0;
+    padding:0 12px 10px;
+    border:1px solid #9fc0cc;
+    border-top:0;
+    border-left:3px solid #2f6f86;
+    border-radius:0 0 8px 8px;
+    background:#f2f9fb
+}
+.dict-editing input{
+    width:100%;
+    box-sizing:border-box;
+    font-weight:bold;
+    font-size:1.05em
+}
+.dict-editing textarea{
+    width:100%;
+    box-sizing:border-box;
+    margin-top:8px
+}

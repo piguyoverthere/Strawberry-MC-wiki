@@ -19,6 +19,9 @@
     // survives a redraw \u2014 sorting, filtering, or somebody else's word arriving mid-sentence.
     let draft = null;
     let draftError = "";
+    // The word being changed, held the same way and for the same reason as a new one
+    let editing = null;
+    let editError = "";
 
     function element(tag, options = {}, ...children) {
         const node = document.createElement(tag);
@@ -193,30 +196,88 @@
                 element("button", { type: "button", className: "wiki-link-button", text: "Done", onclick: stopWord })));
     }
 
-    function editWord(dictionary, entry) {
-        const term = element("input", { type: "text", maxlength: "80", value: entry.term });
-        const meaning = element("textarea", { rows: "4", maxlength: "1000" });
-        meaning.value = entry.definition || "";
-        dialog("Change this word", [
-            field("Word", term),
-            field("What it means", meaning),
-            entry.term ? null : element("p", { className: "wiki-dialog-hint", text: "This word was written in one of the coded scripts, so it didn't survive being imported. Type it in here." })
-        ].filter(Boolean), "Save", async (close) => {
-            const word = term.value.trim();
-            const definition = meaning.value.trim();
-            if (!word && !definition) throw new Error("Write something first.");
-            close();
+    function startEdit(entry) {
+        editing = { id: entry.id, term: entry.term || "", definition: entry.definition || "" };
+        editError = "";
+        render();
+        document.querySelector(".dict-editing input")?.focus();
+    }
+
+    function stopEdit() {
+        editing = null;
+        editError = "";
+        render();
+    }
+
+    async function saveEdit(dictionary, entry, button) {
+        const word = editing.term.trim();
+        const definition = editing.definition.trim();
+        if (!word && !definition) {
+            editError = "Write something first.";
+            render();
+            return;
+        }
+        button.disabled = true;
+        button.textContent = "Saving\u2026";
+        try {
             await save((fresh) => {
                 const target = (fresh.dictionaries || []).find((item) => item.id === dictionary.id);
                 const row = (target?.entries || []).find((item) => item.id === entry.id);
                 if (!row) throw new Error("That word is gone.");
                 row.term = word;
                 row.definition = definition;
-                delete row.needsCheck;
+                // The mark the import left comes off once the entry is whole. Filling in only half of
+                // one leaves it marked, so the half still missing doesn't drop off the list to fix.
+                if (word && definition) {
+                    delete row.needsCheck;
+                } else {
+                    row.needsCheck = true;
+                }
                 row.edited = now();
                 row.editedBy = me();
             }, `${me()} changes "${word || entry.term}" in ${dictionary.name}`);
+            editing = null;
+            editError = "";
+            render();
+        } catch (failure) {
+            editError = failure.message;
+            render();
+        }
+    }
+
+    // The word being changed keeps its own place in the list: the same two rows, with boxes in them
+    function editRows(dictionary, entry) {
+        const term = element("input", { type: "text", maxlength: "80", "aria-label": "The word",
+            placeholder: entry.term ? "" : "The word, as it's written", value: editing.term,
+            oninput: (event) => { editing.term = event.target.value; } });
+        const meaning = element("textarea", { rows: "3", maxlength: "1000", "aria-label": "What it means",
+            oninput: (event) => { editing.definition = event.target.value; } });
+        meaning.value = editing.definition;
+        const keep = element("button", { type: "button", className: "wiki-primary-button", text: "Save" });
+        keep.addEventListener("click", () => saveEdit(dictionary, entry, keep));
+        term.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                meaning.focus();
+            }
         });
+        for (const box of [term, meaning]) {
+            box.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") stopEdit();
+            });
+        }
+        return [
+            element("dt", { className: "dict-editing" }, term),
+            element("dd", { className: "dict-editing" },
+                meaning,
+                entry.needsCheck && !entry.term
+                    ? element("p", { className: "dict-word-foot", text: "This word was written in one of the coded scripts, so the import couldn't read it. Typing it in clears the mark." })
+                    : null,
+                editError ? element("p", { className: "dict-draft-error", role: "alert", text: editError }) : null,
+                element("p", { className: "dict-draft-actions" },
+                    keep,
+                    element("button", { type: "button", className: "wiki-link-button", text: "Cancel", onclick: stopEdit })))
+        ];
     }
 
     function removeWord(dictionary, entry) {
@@ -312,7 +373,9 @@
                     : wanted ? `Nothing here matches "${query.trim()}".` : "No words in here yet." })];
         }
         const canEdit = mine(dictionary);
-        return [element("dl", { className: "dict-words" }, ...shown.flatMap((entry) => [
+        return [element("dl", { className: "dict-words" }, ...shown.flatMap((entry) => editing?.id === entry.id
+            ? editRows(dictionary, entry)
+            : [
             element("dt", { className: entry.term ? "" : "dict-word-missing" },
                 element("span", { className: "dict-word", text: entry.term || "(word missing)" }),
                 entry.needsCheck
@@ -320,7 +383,7 @@
                     : null,
                 canEdit
                     ? element("span", { className: "dict-word-tools" },
-                        element("button", { type: "button", className: "wiki-link-button", text: "Edit", onclick: () => editWord(dictionary, entry) }),
+                        element("button", { type: "button", className: "wiki-link-button", text: "Edit", onclick: () => startEdit(entry) }),
                         element("button", { type: "button", className: "wiki-link-button", text: "Delete", onclick: () => removeWord(dictionary, entry) }))
                     : null),
             element("dd", {},
@@ -384,6 +447,8 @@
         onlyUnfinished = false;
         draft = null;
         draftError = "";
+        editing = null;
+        editError = "";
         render();
     });
 
