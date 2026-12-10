@@ -147,7 +147,8 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-10T22:28:30.991Z"
+    "read": "2026-12-10T22:28:30.991Z",
+    "typing": "2026-12-10T22:28:43.890Z"
    },
    "aadi": {
     "name": "aadi",
@@ -198,12 +199,6 @@
    "sai": {
     "name": "Sai",
     "read": "2026-12-10T20:28:15.048Z"
-   }
-  },
-  "channel-mxi4mfx2-o9wly": {
-   "zafarphaseurliver": {
-    "name": "ZafarPhaseurliver",
-    "typing": "2026-12-10T22:27:55.862Z"
    }
   }
  }
