@@ -1009,8 +1009,14 @@
    "severity": "critical",
    "reporter": "aadi",
    "reported": "2026-12-11T19:03:55.158Z",
-   "updated": "2026-12-11T19:03:55.158Z",
-   "comments": [],
+   "updated": "2026-12-11T22:30:54.794Z",
+   "comments": [
+    {
+     "author": "ZafarPhaseurliver",
+     "date": "2026-12-11T22:30:54.794Z",
+     "text": "how is this critical"
+    }
+   ],
    "history": []
   }
  ]
