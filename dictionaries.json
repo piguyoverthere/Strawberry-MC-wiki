@@ -1202,6 +1202,13 @@
      "definition": "A force that happens whenever an object interacts with air and generates drag.",
      "by": "Alex",
      "added": "2026-12-11T00:53:38.843Z"
+    },
+    {
+     "id": "w-mxi9x02h-fyen",
+     "term": "Friction",
+     "definition": "A force that occurs when an object or fluid is rubbing another object or fluid's molecules and generates drag.",
+     "by": "Alex",
+     "added": "2026-12-11T00:54:34.649Z"
     }
    ]
   }
