@@ -1237,6 +1237,13 @@
      "definition": "A spaceship that leaves behind breeders.",
      "by": "Eric",
      "added": "2026-12-11T01:07:19.067Z"
+    },
+    {
+     "id": "w-mxiadxgf-65nj",
+     "term": "Spaceship",
+     "definition": "A pattern that appears to travel across the board, by performing oscillations that recreate the same pattern, displaced in some direction. They have a period, and a speed.",
+     "by": "Eric",
+     "added": "2026-12-11T01:07:44.415Z"
     }
    ]
   },
