@@ -1160,6 +1160,13 @@
      "definition": "Any pattern that exhibits unbounded quadratic growth.",
      "by": "Eric",
      "added": "2026-12-11T01:02:12.120Z"
+    },
+    {
+     "id": "w-mxia8i7i-qvuw",
+     "term": "C/Speed of Light",
+     "definition": "One cell expansion per generation. This is the fastest possible speed that any pattern's effects can propagate. Movement in Cellular Automata is measured relative to C. (e.g. C/7 means 1 cell for every 7 generations).",
+     "by": "Eric",
+     "added": "2026-12-11T01:03:31.374Z"
     }
    ]
   },
