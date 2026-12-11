@@ -1174,6 +1174,13 @@
      "definition": "Still life that can interact with other patterns without suffering any permanent damage.",
      "by": "Eric",
      "added": "2026-12-11T01:03:50.493Z"
+    },
+    {
+     "id": "w-mxia98ez-17or",
+     "term": "Generation",
+     "definition": "Each iteration of the rules in a cellular automata is called a generation.",
+     "by": "Eric",
+     "added": "2026-12-11T01:04:05.339Z"
     }
    ]
   },
