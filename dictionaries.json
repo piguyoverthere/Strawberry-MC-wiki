@@ -1258,6 +1258,13 @@
      "definition": "An array of gliders that when in contact, will create a new functional pattern",
      "by": "Eric",
      "added": "2026-12-11T01:08:25.422Z"
+    },
+    {
+     "id": "w-mxiaf6g7-m3fr",
+     "term": "Knightship",
+     "definition": "Any spaceship pattern that can travel the grid in a L shaped pattern.",
+     "by": "Eric",
+     "added": "2026-12-11T01:08:42.727Z"
     }
    ]
   },
