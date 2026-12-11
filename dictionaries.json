@@ -1251,6 +1251,13 @@
      "definition": "Any pattern that does not change from one generation to the next.",
      "by": "Eric",
      "added": "2026-12-11T01:08:07.086Z"
+    },
+    {
+     "id": "w-mxiaet3i-0jr6",
+     "term": "Synthesis",
+     "definition": "An array of gliders that when in contact, will create a new functional pattern",
+     "by": "Eric",
+     "added": "2026-12-11T01:08:25.422Z"
     }
    ]
   },
