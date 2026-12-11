@@ -39,8 +39,8 @@
     },
     "theodore": {
      "name": "Theodore",
-     "vote": "approve",
-     "date": "2026-11-12T22:30:27.264Z"
+     "vote": "convince",
+     "date": "2026-12-11T19:02:30.665Z"
     },
     "rishaan": {
      "name": "Rishaan",
@@ -100,7 +100,7 @@
      "date": "2026-12-09T21:52:38.174Z"
     }
    ],
-   "lastVoteDate": "2026-12-04T19:42:17.723Z"
+   "lastVoteDate": "2026-12-11T19:02:30.665Z"
   },
   {
    "id": "idea-doc-2",
