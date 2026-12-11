@@ -1188,6 +1188,13 @@
      "definition": "The simplest spaceship, consisting of 5 cells",
      "by": "Eric",
      "added": "2026-12-11T01:04:56.416Z"
+    },
+    {
+     "id": "w-mxiaaxio-eszb",
+     "term": "Glider Construction",
+     "definition": "The construction of an object by means of glider collisions. There is something special about seeing any empty field, with gliders coming in, colliding and resolving into a specific shape. Reminiscent of a Rube Goldberg device.",
+     "by": "Eric",
+     "added": "2026-12-11T01:05:24.528Z"
     }
    ]
   },
