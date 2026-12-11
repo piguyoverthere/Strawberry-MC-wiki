@@ -1363,7 +1363,15 @@
    "owner": "aadi",
    "ownerName": "aadi",
    "created": "2026-12-11T22:35:01.973Z",
-   "entries": []
+   "entries": [
+    {
+     "id": "w-mxjkf54z-q3ob",
+     "term": "Blinker",
+     "definition": "A 2-frame oscillator consisting of 3 consecutive pixels\n\nx=3,y=1,rule=B3/S23\n3o!",
+     "by": "aadi",
+     "added": "2026-12-11T22:36:23.363Z"
+    }
+   ]
   }
  ]
 }
