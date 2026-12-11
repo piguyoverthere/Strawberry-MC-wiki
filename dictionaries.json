@@ -1279,6 +1279,13 @@
      "definition": "A pattern that was constructed by Dean Hickerson on November 1, 1991 that produces a stream of lightweight spaceships representing the prime numbers.",
      "by": "Eric",
      "added": "2026-12-11T01:10:35.642Z"
+    },
+    {
+     "id": "w-mxiaj9i8-soi4",
+     "term": "Oblique Spaceship",
+     "definition": "An asymmetrical spaceship which moves neither orthogonally nor diagonally.",
+     "by": "Eric",
+     "added": "2026-12-11T01:11:53.312Z"
     }
    ]
   },
