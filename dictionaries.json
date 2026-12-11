@@ -1209,6 +1209,13 @@
      "definition": "A pattern that grows much larger than its starting pattern and lasts many generations.",
      "by": "Eric",
      "added": "2026-12-11T01:06:11.763Z"
+    },
+    {
+     "id": "w-mxiacber-jh5a",
+     "term": "Oscillator",
+     "definition": "A pattern that repeats itself after a fixed number of generations (known as its period)",
+     "by": "Eric",
+     "added": "2026-12-11T01:06:29.187Z"
     }
    ]
   },
