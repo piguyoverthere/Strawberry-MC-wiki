@@ -1167,6 +1167,13 @@
      "definition": "One cell expansion per generation. This is the fastest possible speed that any pattern's effects can propagate. Movement in Cellular Automata is measured relative to C. (e.g. C/7 means 1 cell for every 7 generations).",
      "by": "Eric",
      "added": "2026-12-11T01:03:31.374Z"
+    },
+    {
+     "id": "w-mxia8wyl-1vpn",
+     "term": "Eater",
+     "definition": "Still life that can interact with other patterns without suffering any permanent damage.",
+     "by": "Eric",
+     "added": "2026-12-11T01:03:50.493Z"
     }
    ]
   },
