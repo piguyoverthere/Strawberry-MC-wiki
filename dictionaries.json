@@ -1244,6 +1244,13 @@
      "definition": "A pattern that appears to travel across the board, by performing oscillations that recreate the same pattern, displaced in some direction. They have a period, and a speed.",
      "by": "Eric",
      "added": "2026-12-11T01:07:44.415Z"
+    },
+    {
+     "id": "w-mxiaeey6-rnfb",
+     "term": "Still Life",
+     "definition": "Any pattern that does not change from one generation to the next.",
+     "by": "Eric",
+     "added": "2026-12-11T01:08:07.086Z"
     }
    ]
   },
