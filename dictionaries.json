@@ -1216,6 +1216,13 @@
      "definition": "A pattern that repeats itself after a fixed number of generations (known as its period)",
      "by": "Eric",
      "added": "2026-12-11T01:06:29.187Z"
+    },
+    {
+     "id": "w-mxiacucw-uogo",
+     "term": "Pattern",
+     "definition": "Any arrangement or subset of arrangement of live tiles, irrespective of location and orientation.",
+     "by": "Eric",
+     "added": "2026-12-11T01:06:53.744Z"
     }
    ]
   },
