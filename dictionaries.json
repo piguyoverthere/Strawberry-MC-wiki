@@ -1183,9 +1183,11 @@
     {
      "id": "w-mxi9srh0-z58e",
      "term": "Thrust",
-     "definition": "A force produced by the engines and counteracts drag",
+     "definition": "A forward force produced by the engines and counteracts drag",
      "by": "Alex",
-     "added": "2026-12-11T00:51:16.884Z"
+     "added": "2026-12-11T00:51:16.884Z",
+     "edited": "2026-12-11T00:52:49.727Z",
+     "editedBy": "Alex"
     },
     {
      "id": "w-mxi9uiai-9em1",
