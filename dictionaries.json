@@ -1153,6 +1153,13 @@
      "added": "2026-12-10T23:39:12.518Z",
      "edited": "2026-12-11T01:01:42.299Z",
      "editedBy": "Eric"
+    },
+    {
+     "id": "w-mxia6t20-9m5d",
+     "term": "Breeder",
+     "definition": "Any pattern that exhibits unbounded quadratic growth.",
+     "by": "Eric",
+     "added": "2026-12-11T01:02:12.120Z"
     }
    ]
   },
