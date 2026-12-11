@@ -1265,6 +1265,13 @@
      "definition": "Any spaceship pattern that can travel the grid in a L shaped pattern.",
      "by": "Eric",
      "added": "2026-12-11T01:08:42.727Z"
+    },
+    {
+     "id": "w-mxiaghud-098x",
+     "term": "Pulsar",
+     "definition": "A specific 3-stage Oscillator pattern naturally decaying in Ash.",
+     "by": "Eric",
+     "added": "2026-12-11T01:09:44.149Z"
     }
    ]
   },
