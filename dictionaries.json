@@ -1161,7 +1161,15 @@
    "owner": "alex",
    "ownerName": "Alex",
    "created": "2026-12-11T00:49:09.202Z",
-   "entries": []
+   "entries": [
+    {
+     "id": "w-mxi9qsls-1dqs",
+     "term": "Lift",
+     "definition": "An upward force acting against gravity.",
+     "by": "Alex",
+     "added": "2026-12-11T00:49:45.040Z"
+    }
+   ]
   }
  ]
 }
