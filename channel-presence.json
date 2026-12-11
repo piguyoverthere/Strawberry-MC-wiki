@@ -131,8 +131,7 @@
    },
    "sai": {
     "name": "Sai",
-    "read": "2026-12-11T22:30:06.754Z",
-    "typing": "2026-12-11T22:32:42.160Z"
+    "read": "2026-12-11T22:30:06.754Z"
    },
    "alex": {
     "name": "Alex",
@@ -148,7 +147,8 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-11T22:32:49.278Z"
+    "read": "2026-12-11T22:32:49.278Z",
+    "typing": "2026-12-11T22:33:32.674Z"
    },
    "aadi": {
     "name": "aadi",
