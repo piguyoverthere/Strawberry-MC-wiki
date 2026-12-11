@@ -1355,6 +1355,15 @@
      "added": "2026-12-11T00:54:34.649Z"
     }
    ]
+  },
+  {
+   "id": "dict-mxjkddx5-wzov",
+   "name": "Conways game of life -  Still lifes, oscillators, spaceships",
+   "description": "Patterns that repeat over ime in CGoL (including RLE)",
+   "owner": "aadi",
+   "ownerName": "aadi",
+   "created": "2026-12-11T22:35:01.973Z",
+   "entries": []
   }
  ]
 }
