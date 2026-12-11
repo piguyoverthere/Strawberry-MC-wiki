@@ -1153,6 +1153,15 @@
      "added": "2026-12-10T23:39:12.518Z"
     }
    ]
+  },
+  {
+   "id": "dict-mxi9q0nd-55ob",
+   "name": "Airplane Dictionary",
+   "description": "A dictionary for specific aircraft and aerodynamics terminology that everyone will probably poka-bash me about.",
+   "owner": "alex",
+   "ownerName": "Alex",
+   "created": "2026-12-11T00:49:09.202Z",
+   "entries": []
   }
  ]
 }
