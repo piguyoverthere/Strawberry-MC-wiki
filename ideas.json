@@ -492,8 +492,8 @@
     },
     "sai": {
      "name": "Sai",
-     "vote": "convince",
-     "date": "2026-11-11T01:02:56.162Z"
+     "vote": "disapprove",
+     "date": "2026-12-11T20:46:16.382Z"
     },
     "theodore": {
      "name": "Theodore",
@@ -578,7 +578,7 @@
      "date": "2026-12-11T20:46:11.436Z"
     }
    ],
-   "lastVoteDate": "2026-12-04T19:46:26.163Z"
+   "lastVoteDate": "2026-12-11T20:46:16.382Z"
   },
   {
    "id": "idea-doc-7",
