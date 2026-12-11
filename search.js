@@ -353,6 +353,7 @@ const pages = [
     { title: "Transcribed debate: About the spectral", href: "doc-transcribed-debate-about-the-spectral.html", keywords: "transcribed debate: about the spectral" },
     { title: "Possible End Dimension Remake INFO [draft]", href: "doc-possible-end-dimension-remake-info.html", keywords: "possible end dimension remake info" },
     { title: "You have been redirected to a wiki page that does not exist yet.", href: "page-none.html", keywords: "//none" },
+    { title: "Massacre of 12/11/2026", href: "doc-massacre-of-12-11-2026.html", keywords: "massacre of 12/11/2026" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
