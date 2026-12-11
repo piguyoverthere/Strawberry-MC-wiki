@@ -1199,9 +1199,11 @@
     {
      "id": "w-mxi9vt0b-s0n9",
      "term": "Air resistance",
-     "definition": "A force that happens whenever an object interacts with air and generates drag.",
+     "definition": "A force that happens whenever an object or fluid pushes against the air and generates drag.",
      "by": "Alex",
-     "added": "2026-12-11T00:53:38.843Z"
+     "added": "2026-12-11T00:53:38.843Z",
+     "edited": "2026-12-11T00:55:03.610Z",
+     "editedBy": "Alex"
     },
     {
      "id": "w-mxi9x02h-fyen",
