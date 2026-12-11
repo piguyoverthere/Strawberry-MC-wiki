@@ -1181,6 +1181,13 @@
      "definition": "Each iteration of the rules in a cellular automata is called a generation.",
      "by": "Eric",
      "added": "2026-12-11T01:04:05.339Z"
+    },
+    {
+     "id": "w-mxiaabts-57t2",
+     "term": "Glider",
+     "definition": "The simplest spaceship, consisting of 5 cells",
+     "by": "Eric",
+     "added": "2026-12-11T01:04:56.416Z"
     }
    ]
   },
