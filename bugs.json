@@ -997,6 +997,21 @@
    "updated": "2026-12-10T04:22:21.094Z",
    "comments": [],
    "history": []
+  },
+  {
+   "id": "bug-27",
+   "number": 27,
+   "title": "Comscript tutorial at top of page",
+   "description": "WHY IS THIS AT THE TOP OF THE PAGE\na minimal amount of people use comscript\nERIC IS USING HIS DICTATOR POWERS\nso petition for delete it and replace with coding",
+   "steps": "open a place on the wiki",
+   "area": "wiki",
+   "status": "unresolved",
+   "severity": "critical",
+   "reporter": "aadi",
+   "reported": "2026-12-11T19:03:55.158Z",
+   "updated": "2026-12-11T19:03:55.158Z",
+   "comments": [],
+   "history": []
   }
  ]
 }
