@@ -131,7 +131,8 @@
    },
    "sai": {
     "name": "Sai",
-    "read": "2026-12-11T22:30:06.754Z"
+    "read": "2026-12-11T22:30:06.754Z",
+    "typing": "2026-12-11T22:34:21.392Z"
    },
    "alex": {
     "name": "Alex",
@@ -147,8 +148,7 @@
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-11T22:32:49.278Z",
-    "typing": "2026-12-11T22:33:32.674Z"
+    "read": "2026-12-11T22:32:49.278Z"
    },
    "aadi": {
     "name": "aadi",
@@ -218,8 +218,7 @@
   "channel-mxhxo8uz-2ivh2": {
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-11T22:26:31.015Z",
-    "typing": "2026-12-11T22:33:15.429Z"
+    "read": "2026-12-11T22:26:31.015Z"
    },
    "sai": {
     "name": "Sai",
