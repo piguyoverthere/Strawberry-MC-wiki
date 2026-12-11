@@ -11743,7 +11743,14 @@
    "status": "",
    "source": "site",
    "created": "2026-12-11T18:52:30.557Z",
-   "votes": {}
+   "votes": {
+    "theodore": {
+     "name": "Theodore",
+     "vote": "convince",
+     "date": "2026-12-11T19:02:07.029Z"
+    }
+   },
+   "lastVoteDate": "2026-12-11T19:02:07.029Z"
   }
  ]
 }
