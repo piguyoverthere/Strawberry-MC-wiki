@@ -1293,6 +1293,1903 @@
      "definition": "A spaceship travelling at the speed of light",
      "by": "aadi",
      "added": "2026-12-11T22:31:45.452Z"
+    },
+    {
+     "id": "w-1a26331b96d-hvzo",
+     "term": "Against the grain",
+     "definition": "Of a negative spaceship, travelling across the stripes of a zebra stripes agar instead of along them. Also said of a grey ship whose lines of live cells lie across its direction of travel.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b96f-xw3k",
+     "term": "Against-the-grain grey ship",
+     "definition": "A grey ship whose half-density region is made of lines of live cells running at right angles to the direction of travel. The opposite arrangement is a with-the-grain grey ship.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b972-d5xd",
+     "term": "Agar",
+     "definition": "A pattern that covers the whole plane and repeats in both space and time. The stable background left behind by a spacefiller is the simplest non-empty example.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b974-glqq",
+     "term": "Ambidextrous",
+     "definition": "Of a Herschel transceiver, having a receiver that works in either of two mirror-image orientations.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b977-4p2l",
+     "term": "Anteater",
+     "definition": "A pattern that eats an ants wick, consuming it as it travels.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b979-phsl",
+     "term": "Antstretcher",
+     "definition": "A wickstretcher or wavestretcher that works on ants, so the ants wick grows longer as the pattern moves away.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b97c-q9qj",
+     "term": "Ark",
+     "definition": "A pair of switch engines that stabilise each other, so the pair keeps running. Some arks take hundreds of thousands of generations to settle and so count as methuselahs.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b97e-raqm",
+     "term": "Arm",
+     "definition": "A long projection, sometimes called a wing, hanging off the side of a spaceship or puffer at right angles to its direction of travel.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b981-j04b",
+     "term": "Armless",
+     "definition": "A way of aiming slow salvos without a construction arm and movable elbow. Two fixed streams of gliders collide, and delaying one stream moves the output gliders over by whole diagonals.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26331b983-yzia",
+     "term": "Asynchronous",
+     "definition": "Of the signals entering a circuit, or the gliders in a glider synthesis: their relative timing need not be exact, and in some cases they may arrive in any order at all.",
+     "by": "Eric",
+     "added": "2026-12-11T03:42:12.845Z"
+    },
+    {
+     "id": "w-1a26335b036-az81",
+     "term": "Babbling brook",
+     "definition": "An oscillator whose rotor is a single chain of cells, each next to exactly two others in the chain, with the two end cells next to only one. Compare muttering moat.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b038-c1v5",
+     "term": "Backrake",
+     "definition": "A rake that travels backwards: it moves one way while the gliders it emits head the other.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b03a-7t1l",
+     "term": "Backward glider",
+     "definition": "A glider that travels at least partly against the direction of the puffer or spaceship being discussed.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b03c-kr9a",
+     "term": "Bait",
+     "definition": "A small object, usually a still life, placed in a converter so that an incoming signal destroys it and leaves a usable output signal. The converter can be used again once a factory rebuilds the bait.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b03e-de7k",
+     "term": "Barberpole",
+     "definition": "Any of the p2 oscillators in the endless sequence bipole, tripole, quadpole and so on. The word is also used for any extensible stretch of an oscillator or spaceship, usually p2, whose generations differ only by a shift or a turn.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b040-9zx8",
+     "term": "Belly spark",
+     "definition": "The spark produced by a middleweight or heavyweight spaceship other than its tail spark.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b042-ctts",
+     "term": "Bi-block fuse",
+     "definition": "A clean fuse made from a row of bi-blocks with two-cell gaps between them, usually laid down by a bi-block puffer. The burning runs 8 cells every 12 generations, a speed of 2c/3.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b044-brz4",
+     "term": "Bi-block puffer",
+     "definition": "Any puffer whose output is bi-blocks, especially a p8 c/2 one, which leaves a bi-block fuse behind it.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b046-aryc",
+     "term": "Billiard table configuration",
+     "definition": "An oscillator whose rotor is wholly enclosed by its stator. Often shortened to billiard table, or abbreviated BTC.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b048-uz36",
+     "term": "Bit",
+     "definition": "A single live cell, when counting the population of a still life: a beehive is a 6-bit still life. The word also means one binary digit of stored information, held in a memory cell.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b04a-qgue",
+     "term": "Blinker fuse",
+     "definition": "A clean fuse made from a row of blinkers one cell apart, usually laid down by a blinker puffer. It can be lit in several ways, each burning at 2c/3.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b04c-2hca",
+     "term": "Blinker puffer",
+     "definition": "Any puffer whose output is blinkers, especially a p8 c/2 one.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b04e-ax6d",
+     "term": "Blinker ship",
+     "definition": "A growing spaceship whose wick is a line of blinkers, with the front of the pattern outrunning the back so that the line grows longer.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b050-s4nk",
+     "term": "Block factory",
+     "definition": "Any factory circuit that builds a block when a signal arrives.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b052-t34z",
+     "term": "Blockic",
+     "definition": "Of a constellation, made up entirely of blocks. Blocks alone can be arranged so that a single glider sets off the construction of any glider-constructible pattern.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b054-sz1z",
+     "term": "Block pusher",
+     "definition": "A pattern that sends out streams of gliders which push a block further and further away. Useful as part of a sliding block memory.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b056-b04j",
+     "term": "Blonk",
+     "definition": "A block or a blinker. Mostly used when talking about sparse Life.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b058-ctb5",
+     "term": "Boat-bit",
+     "definition": "A binary digit held as the presence or absence of a boat beside a snake or similar object. A glider on one path flips the bit, and a glider on a crossing path survives or dies according to which way it flipped, so three gliders are enough for a non-destructive read.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b05a-jrna",
+     "term": "Bouncer",
+     "definition": "Any of the small periodic colour-changing glider reflectors.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b05c-hhus",
+     "term": "Bounding box",
+     "definition": "The smallest rectangle of cells holding the whole of a pattern. For oscillators and guns it usually covers every phase, though a gun's outgoing streams are left out. It is one of the two standard measures of an object's size, the other being population.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b05e-1cz3",
+     "term": "Branching spaceship",
+     "definition": "An extensible spaceship whose components can be joined in more than one way, so that it can carry any number of arms arranged like a binary tree.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b062-txg2",
+     "term": "Bridge",
+     "definition": "A word used in the names of still lifes, and of the stator of some oscillators, saying that the object is two smaller ones joined edge to edge.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b064-msn1",
+     "term": "Bumper",
+     "definition": "Any of the periodic colour-preserving glider reflectors.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b066-4bqw",
+     "term": "Burn",
+     "definition": "A reaction that runs on and on as a wave through the parts of a wick or an agar. A wick that is burning is called a fuse.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26335b068-lq4p",
+     "term": "Bushing",
+     "definition": "The part of an oscillator's stator that lies next to the rotor. Compare casing.",
+     "by": "Eric",
+     "added": "2026-12-11T03:46:32.630Z"
+    },
+    {
+     "id": "w-1a26348713a-2e4k",
+     "term": "c/10 spaceship",
+     "definition": "A spaceship travelling at one tenth of the speed of light. The first known example was the orthogonal copperhead.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348713c-fabm",
+     "term": "c/12 spaceship",
+     "definition": "A spaceship travelling at one twelfth of the speed of light. The only known diagonal examples are the ships built from switch engines.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348713e-el7y",
+     "term": "c/2 spaceship",
+     "definition": "A spaceship travelling at half the speed of light. Such a ship must move orthogonally, and this is the fastest an orthogonal spaceship can go.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487140-v451",
+     "term": "c/3 spaceship",
+     "definition": "A spaceship travelling at one third of the speed of light. Every known example travels orthogonally.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487142-ava1",
+     "term": "c/4 spaceship",
+     "definition": "A spaceship travelling at one quarter of the speed of light. The glider is the oldest example, and c/4 is the fastest possible speed for a spaceship travelling diagonally.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487144-7p68",
+     "term": "c/5 spaceship",
+     "definition": "A spaceship travelling at one fifth of the speed of light. Both orthogonal and diagonal examples are known.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487146-mmae",
+     "term": "c/6 spaceship",
+     "definition": "A spaceship travelling at one sixth of the speed of light. Both orthogonal and diagonal examples are known.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487148-448e",
+     "term": "c/7 spaceship",
+     "definition": "A spaceship travelling at one seventh of the speed of light. Both orthogonal and diagonal examples are known.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348714a-gxww",
+     "term": "Caber tosser",
+     "definition": "Any pattern whose population grows like the logarithm of the elapsed time. The usual arrangement has a glider bouncing between a receding spaceship and a fixed reflector, the reflector emitting one extra spaceship each time it is hit.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348714c-40kc",
+     "term": "Casing",
+     "definition": "The part of an oscillator's stator that does not lie next to the rotor. Compare bushing.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348714e-8vt9",
+     "term": "Catalyst",
+     "definition": "An object that takes part in a reaction and comes out of it unharmed. Every eater is a catalyst, and so are the still lifes and oscillators that make up a conduit. Small still lifes such as the block, the ship and the tub serve as catalysts in many reactions.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487150-1ytn",
+     "term": "Catch and throw",
+     "definition": "A way of delaying a glider by using one interaction to turn it into a stationary object and a later one to turn that object back into a glider. The interactions are caused by passing objects that are themselves unaffected, and the glider usually resumes its original direction.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487152-cnml",
+     "term": "Cell",
+     "definition": "The fundamental unit of space in the Life universe. The word is often used to mean a live cell, the sense being clear enough from the context.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487154-n8sg",
+     "term": "Cellular automaton",
+     "definition": "A class of mathematical systems of which Life is one example. Such a system has a lattice of cells of some dimension, a finite set of states a cell may take, a neighbourhood of surrounding cells, and a transition rule that gives each cell's next state from the present state of its neighbourhood. Time passes in discrete steps, every cell updating at once. Life uses the 3x3 Moore neighbourhood.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487156-1ilm",
+     "term": "Census",
+     "definition": "A count of how many of each kind of object a larger pattern contains, most often the ash left by a random soup. It tallies the common blocks, blinkers and gliders along with any rarer still lifes, oscillators and spaceships.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487158-nhpv",
+     "term": "Channel",
+     "definition": "A lane or signal path used in construction circuitry. Before single-channel construction arms, the signals in one channel had to be synchronised with signals on other paths, so a constructor needed several channels at once.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348715a-5zks",
+     "term": "Chaotic growth",
+     "definition": "Growth that appears to go on forever in an unpredictable way, the pattern's fate being unknown. No pattern in Life has yet been found to do this, though small ones do in many Life-like rules. It is in any case undecidable whether an apparently random growth really is chaotic, since such a pattern might clean itself up at any time.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348715c-lome",
+     "term": "Chirality",
+     "definition": "A term borrowed from chemistry for an asymmetrical pattern that has two distinct mirror-image orientations. It comes up with Herschel transmitters, where the spacing of the two gliders in a tandem glider output can limit the receiver to a single chirality.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348715e-hzlm",
+     "term": "Circuit",
+     "definition": "Any combination of conduits and converters that moves or processes an active signal. Components with more than one state, such as period multipliers and switches, count as well, and from these are built guns, logic gates and universal constructors.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487160-pjmu",
+     "term": "Clean",
+     "definition": "The opposite of dirty. A reaction is clean if it leaves only a few kinds of product, all of them either wanted or easy to delete; a puffer that drops one object per period is clean. Clean reactions are what larger constructions are built from. A fuse that burns cleanly usually leaves no debris at all.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487162-1xus",
+     "term": "Clearance",
+     "definition": "In signal circuitry, the distance from an edge shooter's output lane to the last unobstructed lane beside the circuitry. An oscillator or eater variant is also said to have better clearance when it lets gliders pass closer to it than the standard form does.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487164-htd7",
+     "term": "Clock insertion",
+     "definition": "A way of adding a glider to the front of a salvo by first building a clock and then turning it into a glider with a one-bit spark. It works where no glider could simply be fired in, such as a deep pocket between other gliders.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487166-iso1",
+     "term": "Cluster",
+     "definition": "Any pattern in which every live cell is joined to every other by a path that never crosses two dead cells in a row.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487168-b5qe",
+     "term": "Colour of a glider",
+     "definition": "A property of a glider that stays the same as long as it travels in a straight line but may change when it bounces off a reflector. Colour it the shade of the glider's leading cell on a checkerboard colouring of the plane, taken in a standard phase. A reflector that changes it is colour-changing; one that does not is colour-preserving. Keeping track of it matters whenever reflectors are used in a construction.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348716a-t1mh",
+     "term": "Colourised Life",
+     "definition": "Any cellular automaton that follows the Life rule but gives live cells one of several colours, all of them behaving alike as far as birth and survival go, with extra rules deciding the colour of each new cell.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348716c-cnv2",
+     "term": "Component",
+     "definition": "A partial glider synthesis that can be used in the same way in many different recipes. A component changes one part of the object being built in a well-defined way and leaves the rest alone.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348716e-t3ix",
+     "term": "Composite conduit",
+     "definition": "A signal-processing conduit that can be cut into two or more elementary conduits. Often shortened to composite.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487170-booa",
+     "term": "Conduit",
+     "definition": "Any arrangement of still lifes and oscillators that carries an active object to another place, perhaps turning it into a different active object on the way, without leaving permanent debris and without damaging any of the still lifes or oscillators. Gliders and other spaceships released along the way do not count as debris.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487172-mygd",
+     "term": "Constellation",
+     "definition": "A group of two or more separate objects, usually small still lifes and low-period oscillators. Compare pseudo still life.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487174-snuc",
+     "term": "Construction arm",
+     "definition": "An adjustable mechanism in a universal constructor that can build a new object anywhere within its reach. It consists of a shoulder holding fixed guns or edge shooters, a movable construction elbow that slides along the construction lanes, and, in single-arm constructors, a hand at the construction site that a slow salvo works on.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487176-zj5s",
+     "term": "Construction elbow",
+     "definition": "The movable part of a construction arm, usually a single Spartan still life or a small constellation. Salvos from the shoulder operate on it: they push or pull it along the construction lane, make it emit a glider on a chosen lane, give it a hand to aim at, duplicate it, or destroy it. A mechanism that can do the first three of these is generally enough for universal construction.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487178-5tmx",
+     "term": "Construction envelope",
+     "definition": "The region of the plane that an active reaction touches, such as the glider synthesis of an object.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348717a-rz0t",
+     "term": "Construction lane",
+     "definition": "The part of a construction arm between the shoulder and the elbow, and in particular one of the fixed lanes that the operating signals travel along. Most universal constructors have used two or more of them.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348717c-samj",
+     "term": "Construction recipe",
+     "definition": "One or more streams of gliders or other signals fed into a universal constructor to build a target object. Compare glider recipe.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a26348717e-a52z",
+     "term": "Converter",
+     "definition": "A conduit whose output object is of a different type from its input object. The word is preferred when either end of the conduit is a spaceship.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487180-l5fj",
+     "term": "Convoy",
+     "definition": "A collection of spaceships all travelling in the same direction at the same speed. A convoy usually survives the reactions it causes. Compare salvo.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a263487182-cr94",
+     "term": "Crystal",
+     "definition": "A regular growth sometimes formed when a stream of gliders, or of other spaceships, is fired into a piece of junk.",
+     "by": "Eric",
+     "added": "2026-12-11T04:07:01.689Z"
+    },
+    {
+     "id": "w-1a2637b2a72-n670",
+     "term": "De Bruijn graph",
+     "definition": "A graph showing which small pieces of pattern can be joined to which others to make a valid part of a larger pattern of some given kind. Searching the graph for paths then enumerates the patterns themselves, which is how several search programs for still lifes and spaceships work. Also called a de Bruijn diagram.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a74-oizj",
+     "term": "Density",
+     "definition": "The proportion of cells in the plane that are alive, taken as the limit of the proportion inside an ever larger square around any chosen cell. A finite pattern therefore has density zero. The greatest density a stable pattern can reach is one half, proved in 1994; the matching question for oscillators is still open, with the best known bound rather higher.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a76-59pv",
+     "term": "Dependent conduit",
+     "definition": "A Herschel conduit whose catalysts start acting on the Herschel in its first few ticks, before it has even finished forming. Doing so suppresses the first natural glider, which matters when the conduit upstream could not survive that glider. The name is misleading, since it is the previous conduit that depends on this one. Compare independent conduit.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a78-bm28",
+     "term": "Destructive read",
+     "definition": "The usual way of testing a memory cell: a signal is sent in, a different output signal comes back for each state the cell could have been in, and the cell is left reset to a rest state. The state is therefore lost unless the output is fed back to restore it, which turns the whole circuit into a non-destructive read instead. Also written D read.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a7a-yopr",
+     "term": "Destructor arm",
+     "definition": "Circuitry in a self-constructing pattern given over entirely to cleanup, removing earlier circuitry once it has served its purpose. The term comes from a dedicated construction arm used this way.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a7c-4uk9",
+     "term": "Diehard",
+     "definition": "Any pattern that dies out completely, but only after a long time. With seven cells or fewer the longest known lifespan is 130 generations; with more cells there is no limit, since a glider can be sent off towards an arbitrarily distant blinker.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a7e-w7lf",
+     "term": "Dirty",
+     "definition": "The opposite of clean. A reaction is dirty if it throws off a mass of complicated junk that is hard to control, as many puffer engines do until they are tamed by accompanying spaceships. A dirty conduit is one that does not recover perfectly after a signal passes, leaving ash behind or damaging a catalyst, so that further signals are needed to tidy it up.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a80-gcj0",
+     "term": "Dormant",
+     "definition": "Of an object, stable or oscillating without producing any output until some signal triggers it into the action it was built for. Freeze-dried objects are dormant until the right glider arrives.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a82-zwxs",
+     "term": "Double-barrelled",
+     "definition": "Of a gun, emitting two streams of spaceships or rakes in every period. Usually the two streams come out half a period apart, though simultaneous ones are possible.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a84-vrm9",
+     "term": "Drifter",
+     "definition": "A perturbation that moves about within a stable pattern. Drifters are of interest because they can be very small, so they could be packed more tightly than Herschels and give oscillators of periods not otherwise reachable; turning one, however, has proved hard, and no complete drifter track is known. The search program written to hunt for them has instead produced eaters with useful new properties.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a86-iio8",
+     "term": "Duoplet",
+     "definition": "A diagonal two-cell spark, thrown off by many oscillators and by eater reactions. Among other things it can turn a glider through 90 degrees, and an eater producing duoplets as it swallows gliders can serve as a simple AND gate.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a2637b2a88-le9s",
+     "term": "Dying spark",
+     "definition": "A spark, named so as to stress that a spark by definition dies out completely after a certain number of ticks.",
+     "by": "Eric",
+     "added": "2026-12-11T05:02:25.906Z"
+    },
+    {
+     "id": "w-1a263918a81-i2qi",
+     "term": "Early universe",
+     "definition": "Conway's name for sparse Life, a universe thinly scattered with objects. He himself allowed that the name is a confusing one, and it is little used.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a85-h3v1",
+     "term": "Edge-repair spaceship",
+     "definition": "A spaceship with an edge that carries no spark of its own and yet can still perturb the objects it passes, because it repairs certain kinds of damage done to that edge. The property was noticed years after the first such ships were found.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a87-tfv4",
+     "term": "Edge shooter",
+     "definition": "A gun or signal circuit that fires its gliders, or whatever else it emits, right at the edge of the pattern, so that the output can run closely parallel to other streams. This is useful in building complex guns, and Herschel circuitry made stable edge shooters possible.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a89-r723",
+     "term": "Edge spark",
+     "definition": "A spark at the side of a spaceship, which can be used to perturb objects as the ship goes past.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a8b-2k1c",
+     "term": "Edge sparker",
+     "definition": "A spaceship that produces one or more edge sparks.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a8d-ccin",
+     "term": "Edgy",
+     "definition": "In slow salvo work, said of a glider construction recipe that leaves its finished product at or very near the edge of its construction envelope. A factory is called edgy in the same way when it puts its output object somewhere accessible near the edge of its reaction envelope.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a8f-fxv4",
+     "term": "Elbow",
+     "definition": "Either a signal elbow or a construction elbow, according to the context.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a91-494p",
+     "term": "Elbow operation",
+     "definition": "A recipe, usually a salvo of gliders travelling on one or more construction lanes, that strikes an elbow constellation and performs one of the standard transformations on it. For a simple construction arm these are push, pull and fire; more elaborate systems add operations that construct an object, duplicate the elbow or delete it.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a93-d3kc",
+     "term": "Elementary",
+     "definition": "Not reducible to a combination of smaller parts. An elementary spaceship is usually one found by a search program, and cannot be divided into smaller spaceships, tagalongs and supporting reactions the way an engineered macro-spaceship can.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a95-fjr1",
+     "term": "Elementary conduit",
+     "definition": "A conduit with no recognisable active signal stage between its input and its output. The naming convention gives the input and output objects as the first and last letters of the name. An elementary conduit may in theory turn out to be composite, should another conduit be found that shares one of its ends, but most of the likely branch points have already been identified, so this rarely happens.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a97-knp6",
+     "term": "Emu",
+     "definition": "A Herschel loop that emits no gliders, and so is flightless. Every known Herschel loop of period 52, 57, 58, 59 or 61 is one.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a99-ogj8",
+     "term": "Emulator",
+     "definition": "Any of three p4 oscillators whose sparks resemble those thrown off by the lightweight, middleweight and heavyweight spaceships. Larger emulators are possible but need extra objects to suppress their non-sparks, which leaves them of little use.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a9b-qt4k",
+     "term": "Engine",
+     "definition": "The active part of an object, usually a puffer or a gun, that actually produces the output, and which generally permits no variation in how it works. The rest of the pattern is there only to support the engine.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a9d-1jyg",
+     "term": "Engineless",
+     "definition": "Of a rake or puffer, having no engine of its own. It works instead by the perturbation of gliders or other objects by passing spaceships, so its period is often adjustable, and in some cases its speed as well.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918a9f-4tyx",
+     "term": "Evolution",
+     "definition": "The process, or the result, of running an object for one or more generations. A row of ten cells, for instance, evolves into a pentadecathlon.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918aa1-7bf4",
+     "term": "Evolutionary factor",
+     "definition": "For an unstable pattern, the time it takes to stabilise divided by its starting population. The term is no longer in use.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918aa3-bhd3",
+     "term": "Exhaust",
+     "definition": "The debris or smoke a puffer leaves behind, especially when that debris is dirty and takes many generations to settle. The word is not usually applied to the objects a clean puffer drops.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a263918aa5-j5iw",
+     "term": "Extensible",
+     "definition": "Of a pattern, able to be made arbitrarily large, while staying the same kind of pattern, by repeating parts of the original in a regular way.",
+     "by": "Eric",
+     "added": "2026-12-11T05:26:52.289Z"
+    },
+    {
+     "id": "w-1a2639f0000-6i07",
+     "term": "Factory",
+     "definition": "Another word for gun, except that it is not used of glider guns. It is also used more widely for any pattern that repeatedly manufactures objects which are not spaceships or rakes; since such objects do not travel away from the mechanism, each one has to be consumed or converted before the next is produced.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0002-s5xu",
+     "term": "Familiar fours",
+     "definition": "A common formation of four identical objects. The best known examples are the traffic light, the honey farm, the blockade, the fleet and the bakery, the last two of which are really pairs of larger objects rather than true fours.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0004-9fwv",
+     "term": "Fanout",
+     "definition": "A mechanism that emits two or more objects of a given type for each one it is fed. The objects are usually gliders or Herschels; a glider duplicator is a particular case.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0006-uumo",
+     "term": "Fate",
+     "definition": "The eventual outcome of evolving a pattern until its long-term behaviour is settled, answering whether it stays finite, how fast it grows, what period it falls into and what its final census is. Small patterns almost always end as a mixture of oscillators, simple spaceships and the occasional small puffer.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0008-x4pv",
+     "term": "Fencepost",
+     "definition": "Any pattern that holds one end of a wick stable, so that the wick does not burn or decay from that end.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f000a-l0cx",
+     "term": "Filter",
+     "definition": "An oscillator placed beside a stream of spaceships so as to delete some of them but not all. A blocker, for instance, can be set to remove every other glider from a stream whose period is 8n+4, and will do the same to a stream of lightweight spaceships; several other oscillators serve the same purpose for other kinds of spaceship.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f000c-nuvs",
+     "term": "Filter stream",
+     "definition": "A stream of spaceships with periodic gaps in it, used to delete the spaceships of another stream that crosses it except where the gaps fall. The filter stream itself survives the deletions, so one such stream can thin out several others.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f000e-xywt",
+     "term": "Finger",
+     "definition": "A protruding cell in an oscillator or dying spark which can alter a nearby active reaction. Like a thumb, it appears at the edge of a reaction envelope and is the only live cell in its row or column, but a finger cell lives for two ticks before dying where a thumb cell lives for only one.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0010-9kqz",
+     "term": "Fire",
+     "definition": "An encoded signal used alongside the push and pull elbow operations of a simple construction arm. A FIRE signal makes the elbow emit a glider, usually at right angles to the arm. The word is generally used where there is just one recipe for that output, or one for each colour of glider, as in FIRE WHITE and FIRE BLACK.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0012-f0y1",
+     "term": "First natural glider",
+     "definition": "The glider that appears at generation 21 while a Herschel evolves, abbreviated FNG. It is the signal most often taken as the output of a Herschel conduit.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0014-jmju",
+     "term": "Fish",
+     "definition": "A generic term for the lightweight, middleweight and heavyweight spaceships, and sometimes for any spaceship at all. The notation *WSS is now far more common for the small orthogonal c/2 spaceships.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0016-t75x",
+     "term": "Flip-flop",
+     "definition": "Any oscillator of period 2. The word also carries two narrower and not equivalent senses: an oscillator of period 2 whose two phases are mirror images of each other, and one in which every rotor cell dies of underpopulation, the latter standing in contrast to an on-off.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0018-745a",
+     "term": "Flipper",
+     "definition": "Any oscillator or spaceship which becomes its own mirror image halfway through its period.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f001a-0d0p",
+     "term": "Flotilla",
+     "definition": "A spaceship made of several smaller spaceships travelling together and interacting. Often one or more of the components is not a spaceship in its own right and could not survive without the support of the rest.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f001c-gfku",
+     "term": "Fly-by deletion",
+     "definition": "A reaction in which a passing convoy of spaceships destroys a stationary object without being damaged itself. It is a common way of clearing unwanted debris in the construction of puffers and spaceships.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f001e-i4s1",
+     "term": "Forward glider",
+     "definition": "A glider travelling at least partly in the same direction as the puffer or spaceship under discussion, as opposed to a backward glider.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0020-u4od",
+     "term": "Freeze-dried",
+     "definition": "Said of a glider-constructible seed, also called frozen, which can later be activated to yield a much more complicated object. A freeze-dried salvo, for example, is a constellation of constructible objects that produces a one-directional glider salvo and nothing else when a single glider triggers it. Such seeds are useful in slow salvo work, where gradual building by a construction arm would be too slow, or where the circuit doing the building is itself the thing that must be changed.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0022-dti2",
+     "term": "Frothing puffer",
+     "definition": "A puffer whose back end looks unstable and about to break up, yet which survives all the same; the exhaust gathers and clings behind it before finally detaching. A spaceship behaving this way is called a frothing spaceship. The first examples travelled at c/2 and were obtained by altering the back ends of period 2 spaceships, and some have periods that are not multiples of 4; c/3 examples are also known.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0024-ue3b",
+     "term": "Full diagonal",
+     "definition": "A measurement of distance along a diagonal, abbreviated fd. It is the natural unit where a construction arm elbow, or any similar mechanism adjustable along a diagonal, is involved.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639f0026-qvu8",
+     "term": "Fuse",
+     "definition": "A wick that is burning at one end only. Useful fuses are usually clean, although reburnable fuses are an exception.",
+     "by": "Eric",
+     "added": "2026-12-11T04:38:22.117Z"
+    },
+    {
+     "id": "w-1a2639a80f9-vyco",
+     "term": "Garden of Eden",
+     "definition": "A configuration of live and dead cells that can only occur in generation 0, abbreviated GoE: no pattern at all evolves into it. The term was used for cellular automata by John W. Tukey well before Life, and a theorem of Edward Moore guarantees that such configurations exist in a broad class of automata, so they were known to exist in Life from the start. Explicit examples have been constructed since 1971, each one smaller than the last.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a80ff-kfdw",
+     "term": "Glider duplicator",
+     "definition": "Any reaction in which one input glider is converted into two output gliders. Oscillators, spaceships, Herschel conduits and other signal circuitry can all do this; the most useful duplicators are those of low period.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8101-5vsz",
+     "term": "Glider gun",
+     "definition": "A gun that fires gliders. Guns of this kind are the usual source of a steady glider stream, and so the usual power supply for larger circuitry.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8103-x5gi",
+     "term": "Glider injection gate",
+     "definition": "A device, abbreviated GIG, that inserts an extra glider into an existing glider stream. The new glider is synthesized from one or more incoming spaceships with the help of the gate, which usually consists of a few oscillators; gliders already in the stream pass straight through without disturbing it. Some other glider injection reactions need no gate at all.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8105-qbqq",
+     "term": "Gliderless",
+     "definition": "Said of a gun that works without using gliders. The strictest reading insists that no glider appear anywhere in the pattern, even incidentally. For a long time the only known lightweight, middleweight and heavyweight spaceship guns relied on gliders; Dieter Leithner built the first gliderless one in April 1996.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8107-xz93",
+     "term": "Glider pair",
+     "definition": "Two gliders travelling in the same direction with a particular spacetime offset, abbreviated gp; in a transceiver the preferred name is tandem glider. Pairs on lanes separated by nine or ten half diagonals were for several years the standard building block of construction arm recipes. In the more recent single-channel toolkits every glider shares one lane, but glider pairs and single gliders remain the units a recipe is written in.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8109-7vfq",
+     "term": "Glider synthesis",
+     "definition": "The construction of an object by means of glider collisions, also called glider construction or a glider recipe; an object that can be built this way is said to be glider constructible. The gliders are normally required to be arranged so that they could have arrived from infinity, meaning none of them has had to pass through another to reach its starting position.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a810b-7s2y",
+     "term": "Glider turner",
+     "definition": "Any reaction in which a glider is sent off onto a new path by a spaceship, an oscillator, or a constellation of still lifes. In the last two cases the turner is usually called a reflector when the reaction repeats, and a one-time turner when it can only happen once.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a810d-jh2z",
+     "term": "Glide symmetric",
+     "definition": "Undergoing reflection and translation at the same time, so that the pattern reappears mirrored and displaced. A glide symmetric spaceship is sometimes called a flipper.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a810f-egn4",
+     "term": "Gn",
+     "definition": "A naming convention for converters that produce more than one glider. A \"G\" followed by an integer means that the converter emits a tandem glider, the two parallel outputs lying on lanes that many half diagonals apart.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8111-coj1",
+     "term": "Grammar",
+     "definition": "A set of rules for joining components together to make a larger object such as a spaceship, oscillator or still life. Dean Hickerson found one in August 1989 that builds endlessly many short, wide c/3 period 3 spaceships out of thirty-three components, with a table of the ways they may be connected.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8113-wk63",
+     "term": "Grandfatherless",
+     "definition": "The traditional name for a pattern that has one or more parents but no grandparent. It was a purely hypothetical label until an example was finally found in May 2016.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8115-jy1v",
+     "term": "Grandparent",
+     "definition": "A pattern is a grandparent, or grandfather, of the pattern it becomes two generations later. Whether any pattern could have a parent but no grandparent was a well-known open question for over thirty years, carrying a $50 prize offered by John Conway in 1972, until an example was posted in May 2016.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8117-xs1c",
+     "term": "Grey ship",
+     "definition": "A spaceship, also spelled gray ship, containing a region whose average density of live cells is one half, and which is extensible so that this half-density region can be made to cover any given square. The lines of cells in that region may run along the direction of travel or across it, giving with-the-grain and against-the-grain grey ships.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8119-z8nf",
+     "term": "Grow-by-one object",
+     "definition": "A pattern whose population rises by exactly one cell every generation. The smallest known example has forty-four cells.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a811b-8lcj",
+     "term": "Growing/shrinking line ship",
+     "definition": "A line ship in which the line repeatedly lengthens and shortens again rather than settling at one length. Because the whole cycle of growth and shrinkage must complete before the ship repeats, the resulting spaceship has a very high period.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a811d-bh3d",
+     "term": "Growing spaceship",
+     "definition": "An object that travels like a spaceship except that its front moves faster than its back, so that a wick is stretched out between the two and the pattern grows without limit. Equivalently it is a puffer whose output burns away cleanly, but more slowly than the puffer lays it down. Blinker ships and pi ships are examples.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a811f-zk5w",
+     "term": "G-to-H",
+     "definition": "A converter that takes a glider as its input signal and produces a Herschel, which other conduits can then carry onward. Converters of this kind are a standard way into stable logic circuitry, since gliders are the convenient long-distance signal and Herschels the convenient one for close work.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639a8123-m18c",
+     "term": "Gutter",
+     "definition": "A single straight line of cells lying along the axis of symmetry of a mirror-symmetric pattern. Most often the line is orthogonal, and the pattern is then called odd-symmetric, as against even-symmetric, where the axis of symmetry runs along the boundary between two rows or columns instead.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2636acead4-waqj",
+     "term": "Half diagonal",
+     "definition": "A unit of distance between parallel glider lanes, or between elbow locations in a construction arm's library of elbow operations. Two gliders in the same phase, lined up exactly vertically or horizontally and N cells apart, are said to be N half diagonals, abbreviated hd, apart. Gliders separated by a whole number of full diagonals must be of the same colour, whereas a whole number of half diagonals allows either colour.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263647bf20-wutv",
+     "term": "Hammer",
+     "definition": "To hammer a lightweight, middleweight or heavyweight spaceship is to crash something into its rear end in order to turn it into a different spaceship. The object doing the crashing is itself called a hammer. One lightweight spaceship hammered by two others, for instance, becomes a middleweight spaceship.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263177e1ce-fhv9",
+     "term": "Hammerhead",
+     "definition": "A kind of front end used on c/2 spaceships, in which the central part of the pattern is held together between two middleweight spaceships.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263e26813f-uvjo",
+     "term": "Hand",
+     "definition": "Any object used as the target of a slow salvo by a construction arm.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a26383cd514-ywvv",
+     "term": "Hashlife",
+     "definition": "An algorithm for running Life that exploits how much of a large pattern's behaviour repeats. Subpatterns are stored in a hash table, so that the result of evolving one need not be computed again when the same subpattern turns up elsewhere or later. Repetitive patterns can therefore be run millions or even trillions of generations further than an ordinary algorithm could manage, at the cost of a great deal of memory for complicated ones.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2632734562-j06v",
+     "term": "Hassler",
+     "definition": "An oscillator that works by hassling some object, that is, by repeatedly moving or altering it and then restoring it. The verb is hassle.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263afb822b-cvwr",
+     "term": "Heat",
+     "definition": "For an oscillator or a spaceship, the average number of cells that change state each generation. The heat of a glider is 4, since two cells are born and two die every generation. For an oscillator of period n with a rotor of r cells, the heat is at least 2r/n and at most r(1-(n mod 2)/n).",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263c6fb0b7-3msp",
+     "term": "Heavyweight spaceship",
+     "definition": "The largest of the three small orthogonal c/2 spaceships, usually abbreviated HWSS, found by Conway in 1970 by lengthening a lightweight spaceship. It is the fourth most common spaceship after the glider and its two smaller relations, the lightweight and middleweight spaceships. It carries both a tail spark and a domino belly spark, which makes it useful for perturbing objects it passes.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263ec71e35-fws6",
+     "term": "Heisenburp device",
+     "definition": "Any pattern that can detect a glider passing without altering the glider's path or its timing. The term plays on Heisenberg's uncertainty principle, which has no force in the Life universe. The detection itself is sometimes called the Heisenburp effect.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a26372c2bda-co2t",
+     "term": "Heptaplet",
+     "definition": "Any seven-cell polyplet.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2631204dc4-xk9h",
+     "term": "Heptomino",
+     "definition": "Any seven-cell polyomino. There are 108 of them.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263abcb906-s50i",
+     "term": "Herschel circuit",
+     "definition": "A series of Herschel conduits, or other components, placed so that the Herschel coming out of one becomes the Herschel going into the next. An equivalent term is Herschel track. The first component is usually a converter that accepts some other kind of signal, most often a glider. Where two conduits cannot be joined directly, because an unwanted glider destroys a catalyst or a wanted one cannot escape, a short spacer conduit can be inserted between them.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a26331cb6a4-irod",
+     "term": "Herschel climber",
+     "definition": "Any reburnable fuse reaction that works by means of Herschels, so that the Herschel climbs along the fuse as it rebuilds. Reactions of this kind are known at a range of velocities, and are what make the slower large spaceships possible. The variant driven by pairs of Herschels is a Herschel-pair climber.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2630c7b977-w3yj",
+     "term": "Herschel conduit",
+     "definition": "A conduit that carries a Herschel from one place to another, also called a Herschel component. Well over a hundred simple stable ones are known. A conduit counts as simple if its active reaction does not pass back through a Herschel stage anywhere except at its output.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a26344e6d10-1yre",
+     "term": "Herschel loop",
+     "definition": "A Herschel track closed into a cycle, so that it needs neither a converter to start the signal nor an eater to absorb it. Loops shorter than 120 generations have not been built, but shorter periods can be had by running several Herschels around one longer track at once. In this way oscillators, and in most cases guns, can be made of every period from 54 upwards. A loop with a spare glider output is a gun; one with no output at all is an emu.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2636c7192d-5ysl",
+     "term": "Herschel receiver",
+     "definition": "Any circuit that turns a tandem glider back into a Herschel signal. It is the far end of a Herschel transceiver.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a26347322c5-xcfj",
+     "term": "Herschel stopper",
+     "definition": "A mechanism that cleanly suppresses a Herschel signal using an asynchronous boat-bit, so that the signal passes when the boat-bit is absent and is destroyed when it is present. Several boat-bit positions are known that suppress a Herschel cleanly.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2639dc94e6-b68r",
+     "term": "Herschel-to-glider",
+     "definition": "The largest family of elementary conduit, converting a Herschel into a glider. Gliders are common and need no support to travel, so converters of this kind, abbreviated H-to-G, are much easier to find than those with any other output signal. A large collection of them is known, offering many different output lanes and timings, which is what makes it possible to synchronise several signals and so build guns and complicated logic.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263ad59e7c-w47i",
+     "term": "Herschel transceiver",
+     "definition": "An adjustable Herschel conduit made of a Herschel transmitter and a Herschel receiver. Because the signal travels between them as a tandem glider, the two halves can be set any distance apart.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a2635818573-f4de",
+     "term": "Herschel transmitter",
+     "definition": "Any converter that turns a Herschel into a tandem glider suitable as input to a Herschel receiver. If the two gliders are far enough apart and one of them serves only for cleanup, the transmitter is ambidextrous: a small change to the receiver lets a mirror image of it work as well.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a26388d95f8-05h8",
+     "term": "Hexaplet",
+     "definition": "Any six-cell polyplet.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263ba60eb9-nttz",
+     "term": "Hexomino",
+     "definition": "Any six-cell polyomino. There are 35 of them.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263bea4a8a-ojsc",
+     "term": "Highway robber",
+     "definition": "Any mechanism that takes a signal off a spaceship lane while letting spaceships on the neighbouring lanes go by untouched. In practice the spaceship is nearly always a glider. The signal is removed, an output is produced somewhere else, and the robber returns to its original state. A competent one leaves even the adjacent lane alone except while it is recovering; a perfect one leaves later gliders in its own lane alone as well.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-1a263fbb8c87-5ypv",
+     "term": "Hybrid grey ship",
+     "definition": "A grey ship containing more than one kind of half-density region, usually a with-the-grain region together with an against-the-grain one.",
+     "by": "Eric",
+     "added": "2026-12-11T05:36:39.673Z"
+    },
+    {
+     "id": "w-688794b21d46-0kgk",
+     "term": "Independent conduit",
+     "definition": "A Herschel conduit in which the input Herschel is left undisturbed long enough to emit its first natural glider. Compare dependent conduit.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-27a2f472ba0d-t6bi",
+     "term": "Induction coil",
+     "definition": "Any object used to hold an edge, or several edges, of another pattern stable without touching it. Tubs, blocks, snakes and small heptominoes are often pressed into this role.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-7f061e8aee02-26zc",
+     "term": "Inductor",
+     "definition": "Any oscillator divided by a row of dead cells down the middle into two halves that are mirror images of one another, with both halves needed for the oscillator to work. The pulsar and the tumbler are the classic examples. Counting still lifes as period-1 oscillators brings in many simple patterns with a central gutter of this kind, and some spaceships work on the same principle.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-3f4fc7f74edc-sg0j",
+     "term": "Infinite growth",
+     "definition": "Growth of a finite pattern whose population rises without limit, or at least is unbounded. The first known example was the Gosper glider gun, built in answer to a fifty-dollar challenge of Conway's; the original point of looking at the Life rule was to show that so simple a rule could support a universal computer or constructor, which would be impossible if every finite pattern stayed bounded. No pattern of fewer than ten cells can grow for ever, and several ten-cell patterns that do are known, all of them stabilised switch engines. The simplest examples grow linearly, quadratic growth is the fastest possible, and oddities in between, such as sawtooths and caber tossers, have also been found.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-155add9aa32d-b81u",
+     "term": "Inject",
+     "definition": "To fill a hole in a regular stream of spaceships by adding a new spaceship of the same kind, leaving the spaceships already in the stream untouched. Which mechanism serves depends on the period of the stream: simple bounce reactions suffice for long periods, while very short ones are usually better served by a glider injection gate, which needs fewer synchronised signals. For adding a spaceship to a multi-lane convoy, see inserter.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-b5444d130230-10j3",
+     "term": "Inline inverter",
+     "definition": "An inverter whose output stream carries on in the same direction as the input stream, instead of leaving at right angles to it as the simplest inverters do. The known mechanisms work on a period-30 glider stream.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-e232f3ee5a11-1kbi",
+     "term": "Inserter",
+     "definition": "Any mechanism that adds a further spaceship to an existing stream or convoy without disturbing the spaceships already there.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-e315cdff6e05-m8jb",
+     "term": "Intermediate target",
+     "definition": "A temporary object built up part way through a slow salvo, an elbow operation or a glider synthesis. It is a useful stepping stone towards the intended result but does not survive into the finished construction.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-87b30f161ce6-ywhk",
+     "term": "Intermittent stream",
+     "definition": "A stream of spaceships based on a periodic one but allowed to have holes where some of the spaceships are missing. There is a base period such that a spaceship arriving at a given point always does so at a generation that is a multiple of it; the output of a period-30 gun with every third glider deleted is an example, and a pseudo-random glider generator can produce one with no obvious pattern at all. Such a stream can carry a signal, with the holes themselves conveying information, and can be processed by an inverter of the same period.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-2e5b3fcd3d2b-ocjy",
+     "term": "Intermitting glider gun",
+     "definition": "Despite the name, an intermitting glider gun, abbreviated IMG, is more often an oscillator than a gun. A type 1 consists of two guns firing at each other, each briefly disabled whenever a glider from the other arrives; a type 2 is a single gun firing at a 180-degree reflector, so that the returning gliders disable it. Firing a further gun across the two-way intermittent stream, so that gliders escape only occasionally, yields guns of any period that is a multiple of the base period.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-d7b1d4ee2f3f-l585",
+     "term": "Inverter",
+     "definition": "A device that reverses the presence and absence of spaceships in an intermittent stream, giving a NOT operation on a signal; it is also called an inverting reflector. It must itself be a gun whose period matches the base period of the stream, since with no input at all it has to produce spaceships of its own. Usually the spaceships are gliders and the inverter is a glider gun. The simplest arrangement deletes the output of a gun with the input stream, so the output leaves at right angles to the input; see inline inverter for one that does not turn.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-9eaf6e117933-mfvs",
+     "term": "Island",
+     "definition": "Any one of the separate polyplets making up a stable pattern. A boat has one island, an aircraft carrier two, a honey farm four and the usual form of the eater3 five.",
+     "by": "Eric",
+     "added": "2026-12-11T05:44:42.070Z"
+    },
+    {
+     "id": "w-803812650e21-o143",
+     "term": "Keeper",
+     "definition": "A type of factory circuit that leaves an object in the output location whether or not one was already there. The easy way to build one is to connect several circuits so that a glider shoots down whatever is in the way and a later construction puts a fresh object in its place; the smallest keepers manage it more directly, using a convenient spark from the active reaction itself to clear the site just before the new object appears.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-32d9f20137e2-37e6",
+     "term": "Kickback reaction",
+     "definition": "A collision of two gliders whose only product is a single glider travelling back the way one of them came; it is often called simply the kickback. Being the cheapest way to turn a signal through 180 degrees with nothing but gliders, it is used in a great many constructions, and it figures in the proof that Life supports a universal constructor.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-96468b7d3de6-u2pe",
+     "term": "Klein bottle",
+     "definition": "A finite Life universe whose edges are joined in the manner of a Klein bottle rather than a torus. The simplest way to arrange it is to take a rectangle, join the top edge to the bottom as one would for a torus, and give the left edge a twist before joining it to the right.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-9b3bc80d0f44-5uys",
+     "term": "Lake",
+     "definition": "Any still life whose live cells form a simple closed curve of diagonally connected dominoes. The smallest example is the pond, and the term is sometimes reserved for the next size up.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-d2303d97ad3d-cpf5",
+     "term": "Lane",
+     "definition": "The path along which a glider, or less often some other spaceship such as a loafer, travels; it is centred on the spaceship's line of symmetry where there is one. A lane is clear if a spaceship can run the whole length of it without colliding with or disturbing anything. Diagonal lanes are numbered consecutively in half-diagonals, and occasionally in quarter-diagonals, partly because a diagonally symmetric spaceship has its line of symmetry a quarter-diagonal away from any line a glider can use, and partly because advancing a glider by a given number of quarter-diagonals has the same effect as running it for that many ticks.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-2a4d6bd17f03-x5qm",
+     "term": "Large prime oscillator",
+     "definition": "Any oscillator with a comparatively small bounding box whose period is a very large prime. Without the restriction on size the problem is trivial, since eight gliders circulating in a loop of four Snarks give any period one cares to choose. The record holders are engineered patterns whose periods are Mersenne primes thousands of digits long.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-54dd18515860-o39v",
+     "term": "Latch",
+     "definition": "A type of single-use switch that accepts a SET signal and remembers that it has arrived. A RESET signal is sent in later along a different path, and it is this second input that distinguishes a latch from a toggle circuit: an output is produced if a SET has been seen since the last RESET, and often a different output if none has. The name is borrowed from electronics, where a latch nominally has two inputs and one output, although in practice there are often two output paths, each the inverse of the other. In stable glider circuitry a demultiplexer can serve as a latch, with a Herschel for SET and a glider for RESET.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-53486566093a-phz5",
+     "term": "Life",
+     "definition": "The two-dimensional, two-state cellular automaton John Conway arrived at in 1970, also called the Game of Life, or GoL for short. A cell is either ON or OFF, live or dead, and the rule is this: a live cell stays live if exactly two or three of its eight neighbours are live, and a dead cell turns live if exactly three are. More briefly, if two of your eight nearest neighbours are on, do not change; if three are on, turn on; otherwise turn off.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-f643fd8737b6-dwg7",
+     "term": "Lifenthusiast",
+     "definition": "A Life enthusiast. The word is Robert Wainwright's.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-13998647c9ba-uh9p",
+     "term": "Lightspeed bubble",
+     "definition": "A type of negative spaceship that travels through the zebra stripes agar, the inside of the bubble being simply empty space. It can usually be made as long and as wide as one likes. Because it moves at the speed of light it eventually reaches the edge of any finite patch of agar, destroying itself and its support along with it.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-de96edcfb875-zdmd",
+     "term": "Lightspeed wire",
+     "definition": "Any wick that can burn at the speed of light without being destroyed, and so a type of reburnable fuse. One such reaction runs along an orthogonal chain of beehives and a telegraph has been built on it, but the mechanisms needed to drive and stabilise a lightspeed wire are still very large and unwieldy.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-72d3cdcdb7bd-fcf1",
+     "term": "Linear growth",
+     "definition": "A growth rate proportional to the number of ticks a pattern has been run. Compare superlinear growth and quadratic growth.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-5f85c91a57fa-0sdx",
+     "term": "Linear propagator",
+     "definition": "A self-replicating pattern in which each copy builds a single child identical to itself, the child then blocking its parent from replicating any further. The growth is therefore confined to one dimension, and on some definitions a linear propagator is not a true replicator at all. Compare quadratic replicator.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-43832944da53-9ukz",
+     "term": "Line crosser",
+     "definition": "A pattern that can send a signal across an infinite diagonal line of live cells without destroying the line. The first used a great many synchronised one-shot guns on both sides of it; a later and much smaller stable version, built from a line-cutting reaction and a line-mending reaction, accepts gliders of any timing provided they are far enough apart.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-ed6792ee93af-3ga4",
+     "term": "Line-cutting reaction",
+     "definition": "A reaction that cuts an infinite diagonal line of cells, leaving a gap with both ends sealed. See line-mending reaction for a way of closing the gap again.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-b813de3efe76-hvaq",
+     "term": "Line-mending reaction",
+     "definition": "A reaction that fully mends a sealed gap in an infinite diagonal line of cells, such as the gap a line-cutting reaction leaves. The known mechanisms work in two stages, the second of which can be subdivided at the cost of a couple of extra gliders.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-b9823038f741-1222",
+     "term": "Line puffer",
+     "definition": "A puffer whose output is laid down by an orthogonal line of cells running at right angles to its direction of travel. Extensible c/2 line puffers exist, though for a time wide ones proved unstable, lasting only millions of generations before the fault was found and fixed. They have made possible c/2 spaceships and puffers of awkward periods, including periods not divisible by four, which cannot be reached by the usual constructions built on standard spaceships.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-3bb8dd3db160-sapp",
+     "term": "Line ship",
+     "definition": "A spaceship whose front end is a linestretcher, the line it lays down being eaten again by the back end.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-be98b085ee4d-grhx",
+     "term": "Linestretcher",
+     "definition": "A wickstretcher that stretches a single diagonal line of cells.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-1fc5233ff6ee-17sm",
+     "term": "Logarithmic growth",
+     "definition": "Growth of a pattern's population or bounding box no faster than the logarithm of the elapsed time. The caber tosser was the first pattern built with a logarithmic population, although its bounding box still grew linearly; patterns in which both the population and the bounding box grow logarithmically came later.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-bc5f86b92e02-lmsb",
+     "term": "Lone dot agar",
+     "definition": "An agar in which every live cell is isolated in every generation, so that every such agar is a phoenix. There are a great many of them, and finite patches of several have been stabilised to give period-2 oscillators.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-7be1bf44ae18-h0z1",
+     "term": "Long",
+     "definition": "Applied to an object of the same basic form as some standard object but longer, as in long boat, long snake or long bookend. The degrees carry on past it: long long, which some prefer to call very long, then long^3 or extra long, then long^4 or extra extra long.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-e6f6b1504adb-io4i",
+     "term": "Lossless elbow",
+     "definition": "A stationary elbow in a construction arm's toolkit at which a recipe can turn a corner without the cost of construction rising exponentially. Compare slow elbow. The Snark is the one most used in practice, since it can be built directly on a single-channel construction lane and can also be demolished in a controlled way, leaving a hand target behind, once the elbow is no longer wanted.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-fbf7894a861e-470n",
+     "term": "Lightweight spaceship",
+     "definition": "The smallest of the three small orthogonal c/2 spaceships, usually abbreviated LWSS, and the most common spaceship after the glider; Conway found the first when one formed in a random soup in 1970. Lengthening it gives the middleweight and heavyweight spaceships.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-b2689be189aa-frd2",
+     "term": "LWTDS",
+     "definition": "Life Worker Time Deficiency Syndrome: the problem of having to divide scarce time between Life and the rest of life. The term is Dieter Leithner's.",
+     "by": "Eric",
+     "added": "2026-12-11T05:49:55.710Z"
+    },
+    {
+     "id": "w-9ff74d993b45-28d6",
+     "term": "Macrocell",
+     "definition": "A pattern file format that stores a cell layout as a tree of square tiles with power-of-two sides, re-using a tile's definition wherever that tile appears again at the same offset. Repetitive patterns compress enormously: a filled square 2^167 cells on a side fits in a few kilobytes, though its population exceeds a googol. Chaotic patterns such as ash from random soups need so many distinct tiles at each level that rle format stores them more compactly. The name is often shortened to mc, and the format matches the way the hashlife algorithm already holds a pattern in memory.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-27e3acf0ccad-r0uz",
+     "term": "Macro-spaceship",
+     "definition": "Any self-constructing or self-supporting spaceship, as opposed to an elementary one. Engineered spaceships of this kind tend to be far larger and more complicated than elementary spaceships, since they carry the circuitry that builds or maintains them along with them.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-1bc763f8b384-2bz4",
+     "term": "Memory cell",
+     "definition": "A circuit that stores information, most often a single bit, used in patterns that perform complex logical operations. The circuit may be a toggle circuit or a permanent switch, or signals may be sent to set it to a \"1\" state, in which case a separate input signal tests the current state, usually by a destructive read. A memory cell need not be a fixed piece of circuitry: a bit can be held by the mere presence or absence of a small still life, with the reading mechanism arriving from outside each time.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-dde65044f83f-hud4",
+     "term": "Metacell",
+     "definition": "Circuitry that emulates the behaviour of a single cell of a cellular automaton, so that a whole universe of such units runs a cellular automaton inside Life. The circuitry is wired for one particular rule, but changing the rule is usually a matter of simple adjustments. Also called a metapixel.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-6079f6b0c9ca-tbw8",
+     "term": "M.I.P. value",
+     "definition": "The maximum population of an unstable pattern divided by its initial population, an early measure of how violently a small pattern grows before settling. The term is no longer in use.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-9535f131cc2b-56sy",
+     "term": "Mod",
+     "definition": "The smallest number of generations after which an oscillator or spaceship reappears in its original form, allowing for a rotation or reflection. The mod may equal the period, but it is half the period for an oscillator that turns 180 degrees every half period and for a flipper, and a quarter of the period for one that turns 90 degrees every quarter period.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-9a82633ac28e-byz9",
+     "term": "Monochromatic salvo",
+     "definition": "A slow salvo whose gliders are all of one colour. Salvos generated by a single type of reaction that can occur anywhere along a diagonal line are necessarily monochromatic, since the smallest step available is one full diagonal, which is two half diagonals, so only half of the glider lanes can be reached.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-d2f4933458ee-eabs",
+     "term": "Monoparity salvo",
+     "definition": "A slow salvo whose gliders are all of one parity. Compare monochromatic salvo.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-fd3024221482-u6xt",
+     "term": "Moore neighbourhood",
+     "definition": "The set of all cells orthogonally or diagonally adjacent to a given cell, equivalently the cells at Chebyshev distance 1 from it; the neighbourhood on which Life and all the other Life-like rules are based. A Moore neighbourhood of range n is defined by taking the Moore neighbourhood of a range n-1 one, so range 2 adds every cell adjacent to the ordinary neighbourhood. Compare von Neumann neighbourhood.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-f888ef58f1a2-jqhu",
+     "term": "Moving sawtooth",
+     "definition": "A sawtooth in which no cell stays ON for more than a finite number of generations, so the whole pattern travels instead of returning to a fixed site. The first was built from a c/2 front end that puffed blinkers and a c/3 back end that ignited the resulting blinker fuse; later ones work the same way with other puffers and fuses.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-7e95e0b04b01-gcsq",
+     "term": "Multiplicity",
+     "definition": "In a reflectorless rotating oscillator, the largest number of independent patterns that can orbit a single point in such a way that the period of the combined oscillator is reduced by that factor.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-3f9cc2d2c325-ctni",
+     "term": "Muttering moat",
+     "definition": "Any oscillator whose rotor is a closed chain of cells, each adjacent to exactly two other rotor cells. Compare babbling brook, where the rotor cells form an open chain.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-ee0270f59a86-g9m3",
+     "term": "Middleweight spaceship",
+     "definition": "The middle of the three small orthogonal c/2 spaceships, usually abbreviated MWSS and also called a medium fish; Conway found it in 1970 by modifying a lightweight spaceship, and it is the third most common spaceship. It carries both a tail spark and a belly spark, either of which can perturb objects it passes, and it can be synthesized from as few as three gliders. See also heavyweight spaceship.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-91d699036e41-vhv5",
+     "term": "Natural",
+     "definition": "Occurring often in random patterns. There is no precise measure of naturalness, since what counts as random is open to debate, but the difference is plain enough: blocks, blinkers, beehives and gliders are very natural, while large eaters, guns and the like are not.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-d8a4e6d74206-lmed",
+     "term": "Negative spaceship",
+     "definition": "A signal travelling through a periodic agar such as zebra stripes, whose leading edge removes the agar and whose trailing edge rebuilds it some time later. The distance between the two edges is sometimes adjustable. The middle of the \"spaceship\" may be nothing but dying sparks or empty space. Since such a signal often travels at the speed of light, it eventually reaches the edge of any finite patch of agar and destroys itself along with its support.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-1f536aca78e5-4ocx",
+     "term": "Neighbour",
+     "definition": "Any of the eight cells adjacent to a given cell. A cell is therefore not its own neighbour, even though the neighbourhood Life's rule actually reads includes the cell itself.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-035401dd9e04-d76h",
+     "term": "N-omino",
+     "definition": "Any polyomino with exactly n cells, as in heptomino for seven and hexomino for six.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-8b7b1b47ad77-qkdt",
+     "term": "Non-destructive read",
+     "definition": "A test reaction in memory cell circuitry that leaves the stored information unchanged, so the cell can be read again and give the same answer; also written ND read. One simple form is a signal sent to a permanent switch. Memory cells read destructively are generally simpler and more often used.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-8dd483a2d4eb-vrlh",
+     "term": "Non-monotonic",
+     "definition": "Said of a spaceship whose leading edge falls back in some generations instead of advancing steadily. The smallest period at which this is possible is 3.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-5daaafabe661-heut",
+     "term": "Non-spark",
+     "definition": "Something that looks like a spark but does not behave as one. An overweight spaceship produces one of these in place of a belly spark, and is destroyed by it.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-0ed645ba57e0-e2ki",
+     "term": "Non-standard spaceship",
+     "definition": "Any spaceship other than the glider, the lightweight spaceship, the middleweight spaceship and the heavyweight spaceship.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-d12beb10898d-qh0c",
+     "term": "Non-trivial",
+     "definition": "A non-trivial oscillator of period N contains at least one cell that oscillates at the full period, so it is not merely a collection of separate oscillators of smaller periods standing side by side. Usually it includes a spark or other reaction that would not happen if the lower-period subpatterns were pulled apart. See also omniperiodic.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-849d9a6e5624-8bjm",
+     "term": "Novelty generator",
+     "definition": "A pattern that appears to have an unknown fate because of complex feedback loops, for instance waves of gliders shuttling between rakes set at right angles. Such patterns fall short of chaotic growth, since the rakes stay predictable and most of the ash they leave is stable. No pattern has been proved to be an infinite novelty generator: periodicity may always arise spontaneously if the simulation runs far enough, and in practice it often does, but neither has it been proved that it must.",
+     "by": "Eric",
+     "added": "2026-12-10T22:14:03.000Z"
+    },
+    {
+     "id": "w-c0dddf394c89-bix3",
+     "term": "Oblique",
+     "definition": "Of a direction of travel, neither orthogonal nor diagonal. A spaceship that moves obliquely, such as a knightship, covers a different number of cells along each of the two axes in one period.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-a7f6671b8abb-2mvw",
+     "term": "Octomino",
+     "definition": "Any eight-cell polyomino. There are 369 of them. The word is also applied in particular to one eight-cell shape that turns up fairly often in random patterns but has never been given a name of its own.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-a6acd7ea6824-12fz",
+     "term": "Omniperiodic",
+     "definition": "Said of a cellular automaton that has oscillators of every period. Whether Life is omniperiodic is not known, though it is widely expected to be. Dave Buckingham's work on Herschel conduits in 1996 left only a short list of unresolved periods, all 58 or below, and the list has shrunk steadily since, with periods 43 and 53 settled in 2013 by the Snark. As of June 2018 periods 19, 23, 38 and 41 were still missing, and 34 belongs on that list as well if the oscillator is required to be non-trivial. The question is only interesting for finite patterns, since any period of 14 or more can be had from an infinite stream of gliders.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-28d1ebb44f46-5aqr",
+     "term": "One-sided spaceship synthesis",
+     "definition": "A glider synthesis of a spaceship in which every glider arrives from the same side of the finished spaceship's path. Such syntheses are needed wherever the other side is already occupied, as it is along the length of a Caterpillar.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-2526fbd5914f-lt9b",
+     "term": "One-time",
+     "definition": "Said of a turner or a splitter whose reaction cannot be repeated, in contrast to a reflector or a fanout device. The constellation that does the work is used up, usually in a clean reaction; dirty one-time turners and splitters are far more common and are still useful in many situations.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-11aa430c9a87-livx",
+     "term": "On-off",
+     "definition": "Any oscillator of period 2 in which every rotor cell dies of overpopulation. The beacon is the simplest example. Compare flip-flop, whose narrower sense covers the opposite case of death by underpopulation.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-c6cd396b0d9b-zjpi",
+     "term": "Orbit",
+     "definition": "A natural stabilisation of a puffer: a way its engine can settle into repeating itself while leaving debris behind. The switch engine has two known orbits, one laying blocks and one producing gliders. The term was proposed by Jason Summers.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-6381f684d2f1-n6kn",
+     "term": "Orphan",
+     "definition": "A finite configuration of live and dead cells that no pattern can evolve into, and Conway's preferred name for a Garden of Eden. On the stricter reading an orphan is just the minimum set of cells needed to rule out any parent, while the Garden of Eden is the whole infinite plane that contains one.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-2b447b30369f-1tw3",
+     "term": "Out of the blue",
+     "definition": "Said of a reaction in which an object appears in a region that was empty, with no visible disturbance to whatever caused it. The effect belongs to Heisenburp devices, where a passing glider is left entirely untouched but a second glider is produced behind it, and the term is also used of similar mechanisms that make spaceships appear inside a display area.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-a2826bb775bb-lwcb",
+     "term": "Overclocking",
+     "definition": "Feeding a circuit signals at a period it will accept even though it would fail at some higher period. A syringe is a simple case. Some staged recovery circuits can also be run faster than their nominal recovery time, usually by removing a catalyst after the first signal has entered, but the circuit then depends on the stream continuing at a rate held within tight bounds.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-9a83eeceb522-w0v0",
+     "term": "Overpopulation",
+     "definition": "The death of a live cell that has more than three neighbours, also called overcrowding. It is one of the two ways a cell can die, the other being underpopulation.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-1676da4d2324-mauh",
+     "term": "Over-unity reaction",
+     "definition": "A reaction that yields strictly more output signals than the number of input signals needed to keep it going. The surplus is what makes a gun or a macro-spaceship of a new period or speed possible: a stationary reaction can feed its spare signal into the gun's output stream, and a moving one can use it to build the track the pattern travels along. The name refers to the ratio of outputs to inputs. A reaction that merely breaks even, consuming every signal it produces, may still yield a high-period oscillator.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-5020bab7dc58-n3v6",
+     "term": "Overweight spaceship",
+     "definition": "A pattern of the same family as the lightweight, middleweight and heavyweight spaceships but longer still, abbreviated OWSS. On its own it is unstable, so it has to be escorted by true spaceships to form a flotilla.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-dc7b4e12c6e2-m5em",
+     "term": "P1",
+     "definition": "Period 1, that is, stable. Of logic circuitry the term tends to mean a mechanism built from Herschel conduits whose catalysts are all still lifes. Of a slow salvo it means one placing no constraint on the parity of its gliders, because every intermediate target is a stable constellation; the usual alternative is a P2 slow salvo, where the gap between adjacent gliders can be lengthened, but only in multiples of two generations.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-3125cdda1e61-ibp5",
+     "term": "Parasite",
+     "definition": "A self-sustaining reaction that attaches itself to the output of a rake or puffer and damages or alters what that output would otherwise have been. Parasites were found on the glider streams of backward rakes in 2009. Some can even reproduce, though only for a while, since the copies eventually use up the host stream they feed on.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-600c92eb11a6-992k",
+     "term": "Parent",
+     "definition": "A pattern is a parent, or father, of the pattern it gives rise to one generation later. Some patterns have infinitely many parents and others none at all, the latter being the Gardens of Eden. A parent is usually counted as trivial if it contains cells that could be removed without changing the result, such as isolated cells far away from everything else.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-92573fab1951-98kp",
+     "term": "Parent cells",
+     "definition": "The three live cells whose presence causes a new cell to be born.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-98a4115206f0-wczi",
+     "term": "Parity",
+     "definition": "Whether a number is even or odd, said above all of the phase of an oscillator or spaceship. It matters in slow salvo construction, where intermediate targets are very often period 2 because they contain blinkers or traffic lights, so an arriving glider generally gives a different result depending on which of the two phases it strikes. Period 4 targets are rare enough in practice that only the even-odd distinction need be tracked.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-bfefba4bad55-y5az",
+     "term": "Partial result",
+     "definition": "An incomplete object turned up by a search program that may be a substantial part of a spaceship or oscillator. Run on its own it survives only a few generations, because corruption spreads inward from the unfinished edge at the speed of light, but that is enough to show whether the finished object would supply a wanted spark or perturbation. Finding no partial results at all suggests no such object exists under the constraints of the search, while a very large one suggests that it may; the usual next step is to rerun the search from it with some constraint relaxed, the area widened, or the object split across several arms.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-e06d213502e0-qdwd",
+     "term": "Pentaplet",
+     "definition": "Any five-cell polyplet.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-e075cb507b3d-m7qv",
+     "term": "Pentomino",
+     "definition": "Any five-cell polyomino. There are twelve of them, and Conway labelled them all with letters in the range O to Z, loosely after their shapes. Only in the case of the R-pentomino has his label stayed in common use.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-0000c1a0af38-f569",
+     "term": "Period",
+     "definition": "The smallest number of generations after which an oscillator or spaceship reappears in its original form, written with a leading p, as in p2 or p46. The word is also used of a puffer, wick, fuse, superstring, stream of spaceships, factory or gun, and in the last case a true period is distinguished from a pseudo period. Wicktrailers carry a somewhat different notion of period.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-47fa93dc3ea3-f7to",
+     "term": "Periodic",
+     "definition": "Of circuit mechanisms, the opposite of p1 or stable. A periodic circuit necessarily contains oscillators, so it can generally accept only input signals synchronised to their combined period. Of a signal stream, the term means that signals can appear only at one generation in every n, where n is the period of the stream; a periodic intermittent stream may have gaps, but any signal that does appear stands an exact multiple of n generations away from the others.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-374c3a15a534-pp6g",
+     "term": "Period multiplier",
+     "definition": "A pulse divider, so called because dividing the number of signals in a regular stream by n necessarily multiplies the period by n. The name is a little misleading, since most such circuits will accept input that is not strictly periodic. One that works on a factor of two or three is a period doubler or tripler; reactions of this kind applied to rakes buy an exponential rise in period for a linear rise in size. As of June 2018 no stable elementary conduit was known that multiplied a period by five or more, although composite ones are easy to build.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-98968fa26184-e770",
+     "term": "Permanent switch",
+     "definition": "A signal-carrying circuit that can be altered so that it cleanly absorbs every signal reaching it afterwards instead of passing them on. A separate mechanism may be provided to restore the original behaviour. In the usual example a glider performs a block pull that switches a Herschel conduit off, and a glider from the opposite side puts the block back.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-6a8a521dbda1-t61d",
+     "term": "Perturb",
+     "definition": "To change the fate of an object by reacting it with other objects, the reaction itself being a perturbation. The perturbing objects are typically sparks from spaceships or oscillators, eaters, or spaceships run into the target. The aim is usually to turn a dirty reaction into a clean one or to change what the reaction produces, and the most useful perturbers are those that survive the reaction or are easily replaced.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-d749099117c4-6913",
+     "term": "Phase",
+     "definition": "A representative generation of a periodic object such as an oscillator or spaceship. The number of phases equals the period of the object, and they normally repeat in the same cyclic order forever, though a perturbation can cause a phase change.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-68ce718d7696-f0vb",
+     "term": "Phase change",
+     "definition": "A perturbation that makes a periodic object skip forward or backward by one or more phases, also called a phase shift. Repeated indefinitely it effectively alters the object's period, since the object no longer returns to its starting phase after one period. Reactions of this kind have yielded spaceships of periods that were otherwise unobtainable, and period-doubling and period-tripling convoys that make very high period rakes easy to build.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-ae5993efb1c0-g18n",
+     "term": "Phoenix",
+     "definition": "Any pattern all of whose cells die every generation and which nevertheless never dies out as a whole, so that each generation is born entirely afresh. No spaceship can be a phoenix, and every finite one eventually evolves into an oscillator. The smallest known example has twelve cells and was found in 1971; it is the first of a family built by joining components into a loop. Every known phoenix oscillator has period 2, period 3 was ruled out in 2000, and the higher periods remain open.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-f6089ac49a89-2n5z",
+     "term": "Pipsquirter",
+     "definition": "An oscillator that produces a domino spark lying parallel to the direction in which it is thrown, rather than across it as the domino sparks of a pentadecathlon or a heavyweight spaceship do. Also called a pipsquirt. Such oscillators are often sought deliberately for the sparks they supply.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-7aff047dbe06-8s0r",
+     "term": "Polyomino",
+     "definition": "A finite set of orthogonally connected cells, also called simply an omino. Their mathematical study was begun by Solomon Golomb in 1953, and Conway's early investigations of Life consisted largely of tracking the histories of small polyominoes, which was a reasonable way to survey an automaton's typical behaviour while patterns still had to be evolved by hand. Polyominoes have no special standing in Life itself, but the attention paid to them in the early years led to a number of important discoveries and shaped much of the terminology.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-069c5fc3dd63-ew9t",
+     "term": "Polyplet",
+     "definition": "A finite set of cells connected orthogonally or diagonally, also called a plet. This king-wise connectivity is the more natural notion in Life than the orthogonal connectivity of the polyomino, since a cell's neighbourhood includes its diagonal neighbours.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-4ebae1bac6d3-tkal",
+     "term": "Population",
+     "definition": "The number of live cells in a pattern.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-0c3e9a3b592f-twe5",
+     "term": "Predecessor",
+     "definition": "Any pattern that evolves into a given pattern after one or more generations, also called a precursor.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-ba735e2f4432-hqte",
+     "term": "Pseudo",
+     "definition": "The opposite of true. A gun emitting a period n stream of spaceships or rakes is called a pseudo period n gun if its own mechanism oscillates at a period greater than n, which will necessarily be a multiple of n: the stream is only period n because several parts of the mechanism each contribute to it. Where the mechanism's period is instead a fraction of n, the period multiplier that makes up the difference counts as part of the mechanism and the gun as a whole is still a true period gun. Pseudo period n glider guns are known for every period from 14 upwards, and smaller periods are impossible. The same distinction applies to puffers.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-b4220947e6f2-vx63",
+     "term": "Pseudo-random glider generator",
+     "definition": "A pseudo-random number generator whose bits are carried by the presence or absence of gliders. The first was built by Bill Gosper, and David Bell built the first moving one in 1997 out of c/3 rakes.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-e72a56df6ced-9j7q",
+     "term": "Pseudo-random number generator",
+     "definition": "An algorithm that produces a sequence of bits which looks random without being so, since it is determined entirely by the algorithm; abbreviated PRNG. In Life the term means such a generator built as a pattern, with the bits held as the presence or absence of objects such as gliders or blocks. The usual construction puts spaceships in a loop with a feedback mechanism, so that later spaceships interfere with the production of earlier ones. The period can be very high, since a loop holding n spaceships has 2^n possible states.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-6f7219512294-004m",
+     "term": "Pseudo still life",
+     "definition": "A stable pattern whose live cells are either immediately adjacent to one another or joined into a single group by dead cells where birth is suppressed by overpopulation. The bi-block is the standard example: a dead cell between the two blocks has more than three neighbours in all but fewer than three in either block taken alone, so the pattern holds together only when read as a whole. Patterns of this kind are excluded by the stricter definition of a strict still life. They have been enumerated up to 32 bits, their number rising by a factor of roughly 2.56 for each bit added, against about 2.46 for strict still lifes and 3.04 for quasi still lifes. A stable pattern whose live cells and overpopulated dead cells do not form one connected group is called a constellation instead, and is neither pseudo nor strict.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-36dd71465dcd-qzaj",
+     "term": "Puffer engine",
+     "definition": "A pattern used as the main component of a puffer. It may itself be a puffer, or a spaceship, or even something unstable such as a switch engine, which survives only because the rest of the puffer supports it.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-0042215cdc32-ofx8",
+     "term": "Puff suppressor",
+     "definition": "An attachment at the back of a line puffer that stops some or all of its puffing. One of three cells can suppress the puff entirely, turning the pattern into a period 2 spaceship; remove it again and a double beehive puffer is left. Puff suppressors were first recognised by Alan Hensel in April 1994.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-ee0dbf495173-z365",
+     "term": "Pull",
+     "definition": "A reaction, most often mediated by gliders, that moves an object closer to the source of the reaction. Compare push.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-6a1efd9d1581-19es",
+     "term": "Pulse",
+     "definition": "A moving object such as a spaceship or a Herschel, used to carry information through a circuit.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-400e14cb96f5-cxbb",
+     "term": "Pulse divider",
+     "definition": "A mechanism that lets every nth object reaching it pass through and deletes all the rest, for some n greater than one, the objects usually being gliders, other spaceships or Herschels. A common synonym is period multiplier. The classic design reflects the first glider by 90 degrees while shifting a block out of the way, so that the next glider is not reflected but moves the block back.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-1f62a9381d5f-uusu",
+     "term": "Pure glider generator",
+     "definition": "A pattern that evolves into one or more gliders and nothing else. These drew some interest early on but are no longer considered important.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-e4df176dcd51-oo92",
+     "term": "Push",
+     "definition": "A reaction that moves an object further away from the source of the reaction. Together with pull it is what allows a construction arm to place objects at a distance, as in a sliding block memory. Compare pull and fire.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
+    },
+    {
+     "id": "w-2dcfc5c6245a-i6g2",
+     "term": "Pushalong",
+     "definition": "Any tagalong attached to the front of a spaceship rather than behind it.",
+     "by": "Eric",
+     "added": "2026-12-11T05:40:00.000Z"
     }
    ]
   },
