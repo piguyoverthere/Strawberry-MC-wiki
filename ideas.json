@@ -11691,7 +11691,10 @@
      "date": "2026-12-09T22:55:56.938Z"
     }
    ],
-   "lastVoteDate": "2026-12-10T17:22:06.278Z"
+   "lastVoteDate": "2026-12-10T17:22:06.278Z",
+   "archived": true,
+   "archivedBy": "ZafarPhaseurliver",
+   "archivedDate": "2026-12-14T22:20:05.484Z"
   },
   {
    "id": "idea-mxgogij6-4zzpm",
