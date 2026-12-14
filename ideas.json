@@ -11672,6 +11672,11 @@
      "name": "Alex",
      "vote": "disapprove",
      "date": "2026-12-10T18:36:27.360Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "convince",
+     "date": "2026-12-14T19:39:14.547Z"
     }
    },
    "edited": "2026-12-10T22:22:21.154Z",
@@ -11844,7 +11849,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-10T18:36:27.360Z"
+   "lastVoteDate": "2026-12-14T19:39:14.547Z"
   },
   {
    "id": "idea-mxjbwzf6-ebmmt",
