@@ -11889,9 +11889,14 @@
      "name": "Theodore",
      "vote": "convince",
      "date": "2026-12-11T19:02:07.029Z"
+    },
+    "aadi": {
+     "name": "aadi",
+     "vote": "approve",
+     "date": "2026-12-14T19:38:14.645Z"
     }
    },
-   "lastVoteDate": "2026-12-11T19:02:07.029Z"
+   "lastVoteDate": "2026-12-14T19:38:14.645Z"
   },
   {
    "id": "idea-mxnmukza-vz4a7",
