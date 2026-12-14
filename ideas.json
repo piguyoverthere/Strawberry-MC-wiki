@@ -11311,13 +11311,7 @@
    "status": "",
    "source": "site",
    "created": "2026-12-02T21:58:08.778Z",
-   "votes": {
-    "zafarphaseurliver": {
-     "name": "ZafarPhaseurliver",
-     "vote": "approve",
-     "date": "2026-12-07T22:39:01.411Z"
-    }
-   },
+   "votes": {},
    "replies": [
     {
      "author": "aadi",
@@ -11345,7 +11339,7 @@
      "date": "2026-12-14T19:42:00.619Z"
     }
    ],
-   "lastVoteDate": "2026-12-07T22:39:01.411Z"
+   "lastVoteDate": "2026-12-14T22:23:31.229Z"
   },
   {
    "id": "idea-mx6ogagg-6s564",
