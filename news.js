@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "BREAKING NEWS ERIC DIDN'T COME TO SCHOOL!!!!!!!!!!", author: "Sai", date: "2026-12-14", href: "news-sai-breaking-news-eric-didnt-come-to-school.html", summary: "ERIC DIDN'T COME TO SCHOOL TODAY 🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳" },
     { title: "Cut Down On Ideas", author: "Rishaan", date: "2026-12-03", href: "news-rishaan-cut-down-on-ideas.html", summary: "We have too many ideas" },
     { title: "RIOT ३", author: "Eric, the foots", date: "2026-12-02", href: "news-eric-the-foots-riot.html", summary: "starting new private github mod cloned from main" },
     { title: "RIOT II", author: "Sai", date: "2026-12-02", href: "news-sai-riot-ii.html", summary: "(#2 ERIC KEEPS ON ABUSING THE \"COPYRIGHT\" TO INSTILL FEAR INTO ME AND ALEX TO KEEP US FROM FIGHTING BACK IN ANY POSSIBLE WAY AS HIS REACTION IS \"I WILL JUST BAN YOU FROM THE MOD\" [This text can be found inside a comment string] HE ALWAYS MAKES UP SOME EXCUSE TO KEEP US FROM DOING ANYTHING BACK)" },

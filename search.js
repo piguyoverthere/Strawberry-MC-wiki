@@ -354,6 +354,7 @@ const pages = [
     { title: "Possible End Dimension Remake INFO [draft]", href: "doc-possible-end-dimension-remake-info.html", keywords: "possible end dimension remake info" },
     { title: "You have been redirected to a wiki page that does not exist yet.", href: "page-none.html", keywords: "//none" },
     { title: "Massacre of 12/11/2026", href: "doc-massacre-of-12-11-2026.html", keywords: "massacre of 12/11/2026" },
+    { title: "BREAKING NEWS ERIC DIDN'T COME TO SCHOOL!!!!!!!!!!", href: "news-sai-breaking-news-eric-didnt-come-to-school.html", keywords: "breaking news eric didn't come to school!!!!!!!!!!" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
