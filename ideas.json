@@ -11902,13 +11902,7 @@
    "status": "",
    "source": "site",
    "created": "2026-12-14T18:55:27.670Z",
-   "votes": {
-    "aadi": {
-     "name": "aadi",
-     "vote": "disapprove",
-     "date": "2026-12-14T19:37:54.542Z"
-    }
-   },
+   "votes": {},
    "replies": [
     {
      "author": "ZafarPhaseurliver",
@@ -11932,7 +11926,7 @@
    ],
    "edited": "2026-12-14T19:36:07.685Z",
    "editedBy": "ZafarPhaseurliver",
-   "lastVoteDate": "2026-12-14T19:37:54.542Z"
+   "lastVoteDate": "2026-12-14T19:38:02.905Z"
   }
  ]
 }
