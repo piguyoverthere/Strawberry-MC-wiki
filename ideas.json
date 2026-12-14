@@ -11963,7 +11963,7 @@
    "id": "idea-mxnmukza-vz4a7",
    "author": "ZafarPhaseurliver",
    "title": "Bleeding Effect",
-   "description": "bleeding is a dot effect with 3 levels of it\nbleeding will be inflicted in charges.\n\nattacking an enemy 3 times gives them 1 charge. every attack at an enemy that is above 1 charge will inflict 1 charge\n- bleeding I: at 1 charge. 1dmg every 1.7 secs\n- bleeding II: at 5 charge. 1dmg every 1.2 secs\n- bleeding III: at 10 charge. 1dmg every 0.7 secs\nevery entity that has above 0 charges will lose 1 charge every 0.7 secs unless hit, where the timer resets\nwe could make this an enchantment instead of an effect that is automaticly aplied\nDO NOT RAGE ON ME IF THIS IS HARD TO CODE i could simplify it if it is, if i should then tell me\nalso we could just add this for realism only",
+   "description": "bleeding is a dot effect with 3 levels of it\nbleeding will be inflicted in charges.\nbtw only for diamond/netherite slashing dmg types\nattacking an enemy 3 times gives them 1 charge. every attack at an enemy that is above 1 charge will inflict 1 charge\n- bleeding I: at 1 charge. 1dmg every 1.7 secs\n- bleeding II: at 5 charge. 1dmg every 1.2 secs\n- bleeding III: at 10 charge. 1dmg every 0.7 secs\nevery entity that has above 0 charges will lose 1 charge every 0.7 secs unless hit, where the timer resets\nwe could make this an enchantment instead of an effect that is automaticly aplied\nDO NOT RAGE ON ME IF THIS IS HARD TO CODE i could simplify it if it is, if i should then tell me\nalso we could just add this for realism only",
    "comments": [],
    "status": "",
    "source": "site",
@@ -11995,7 +11995,7 @@
      "date": "2026-12-14T22:16:23.652Z"
     }
    ],
-   "edited": "2026-12-14T19:36:07.685Z",
+   "edited": "2026-12-14T22:17:02.172Z",
    "editedBy": "ZafarPhaseurliver",
    "lastVoteDate": "2026-12-14T19:38:02.905Z"
   }
