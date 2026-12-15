@@ -12173,6 +12173,11 @@
      "name": "aadi",
      "vote": "approve",
      "date": "2026-12-14T19:38:28.359Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-15T20:46:17.521Z"
     }
    },
    "replies": [
@@ -12200,7 +12205,7 @@
      "date": "2026-12-15T20:46:11.796Z"
     }
    ],
-   "lastVoteDate": "2026-12-14T19:38:28.359Z"
+   "lastVoteDate": "2026-12-15T20:46:17.521Z"
   },
   {
    "id": "idea-mxjcf8bh-ww0m8",
