@@ -265,8 +265,7 @@
   "channel-mxp345fn-b8wgu": {
    "sai": {
     "name": "Sai",
-    "read": "2026-12-15T22:23:27.701Z",
-    "typing": "2026-12-15T22:25:29.902Z"
+    "read": "2026-12-15T22:23:27.701Z"
    },
    "rishaan": {
     "name": "Rishaan",
@@ -275,6 +274,10 @@
    "eric": {
     "name": "Eric",
     "read": "2026-12-15T22:21:19.900Z"
+   },
+   "zafarphaseurliver": {
+    "name": "ZafarPhaseurliver",
+    "read": "2026-12-15T22:25:32.031Z"
    }
   },
   "channel-mxp9p3cn-mrpen": {
