@@ -217,8 +217,7 @@
   "channel-mxhxo8uz-2ivh2": {
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-15T20:39:39.450Z",
-    "typing": "2026-12-15T21:11:30.005Z"
+    "read": "2026-12-15T20:39:39.450Z"
    },
    "sai": {
     "name": "Sai",
@@ -264,9 +263,9 @@
    }
   },
   "channel-mxp345fn-b8wgu": {
-   "zafarphaseurliver": {
-    "name": "ZafarPhaseurliver",
-    "typing": "2026-12-15T21:11:21.465Z"
+   "sai": {
+    "name": "Sai",
+    "read": "2026-12-15T21:10:28.134Z"
    }
   }
  }
