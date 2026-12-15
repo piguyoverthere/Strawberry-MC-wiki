@@ -12280,7 +12280,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-15T19:29:50.016Z",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-15T20:44:57.098Z"
+    }
+   },
    "replies": [
     {
      "author": "Sai",
@@ -12293,7 +12299,7 @@
      "date": "2026-12-15T20:44:33.084Z"
     }
    ],
-   "lastVoteDate": "2026-12-15T20:44:46.650Z"
+   "lastVoteDate": "2026-12-15T20:44:57.098Z"
   }
  ]
 }
