@@ -12280,7 +12280,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-15T19:29:50.016Z",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-15T20:44:41.087Z"
+    }
+   },
    "replies": [
     {
      "author": "Sai",
@@ -12292,7 +12298,8 @@
      "text": "We aldready talked about this in irl lock in",
      "date": "2026-12-15T20:44:33.084Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-15T20:44:41.087Z"
   }
  ]
 }
