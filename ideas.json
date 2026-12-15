@@ -12269,7 +12269,14 @@
    "status": "",
    "source": "site",
    "created": "2026-12-15T18:50:04.559Z",
-   "votes": {}
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "approve",
+     "date": "2026-12-15T20:45:09.191Z"
+    }
+   },
+   "lastVoteDate": "2026-12-15T20:45:09.191Z"
   },
   {
    "id": "idea-mxp3imyo-sgyam",
