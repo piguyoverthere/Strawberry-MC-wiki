@@ -3523,6 +3523,27 @@
     }
    ],
    "threads": []
+  },
+  {
+   "id": "channel-mxp9p3cn-mrpen",
+   "name": "everyone complains about ... channel",
+   "by": "Eric",
+   "created": "2026-12-15T22:22:48.916Z",
+   "members": [
+    "eric",
+    "aadi",
+    "alex",
+    "ansh the chunkchu",
+    "chen_l",
+    "rishaan",
+    "sai",
+    "theodore",
+    "thepeacemaker44",
+    "unknown_person.123",
+    "zafarphaseurliver"
+   ],
+   "messages": [],
+   "threads": []
   }
  ]
 }
