@@ -12229,7 +12229,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-14T18:55:27.670Z",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-15T20:45:38.741Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
@@ -12263,7 +12269,7 @@
    ],
    "edited": "2026-12-14T22:17:02.172Z",
    "editedBy": "ZafarPhaseurliver",
-   "lastVoteDate": "2026-12-14T19:38:02.905Z"
+   "lastVoteDate": "2026-12-15T20:45:38.741Z"
   },
   {
    "id": "idea-mxp23ibz-oekxc",
