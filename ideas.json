@@ -11796,7 +11796,7 @@
    "id": "idea-mxgk4zir-ctg8n",
    "author": "ZafarPhaseurliver",
    "title": "you can reroll wandering trader trades",
-   "description": "you can reroll wandering trader trades for a starting price of 3 emeralds increasing the price by 3 emeralds each time you reroll\nthis also rerolls all of the trades",
+   "description": "you can reroll wandering trader trades for a starting price of 5 emeralds increasing the price by 5 emeralds each time you reroll up to 3 times a day. when the next day comes you can still reroll him but the cost will never decrease for rerolling\nthis rerolls all of the trades",
    "comments": [],
    "status": "",
    "source": "site",
@@ -11813,7 +11813,7 @@
      "date": "2026-12-09T22:56:23.405Z"
     }
    },
-   "edited": "2026-12-09T20:05:47.818Z",
+   "edited": "2026-12-15T18:51:49.076Z",
    "editedBy": "ZafarPhaseurliver",
    "replies": [
     {
