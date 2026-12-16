@@ -2875,8 +2875,8 @@
    "votes": {
     "eric": {
      "name": "Eric",
-     "vote": "disapprove",
-     "source": "document"
+     "vote": "convince",
+     "date": "2026-12-16T23:00:34.362Z"
     },
     "aadi": {
      "name": "Aadi",
@@ -3022,7 +3022,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-07T19:42:30.048Z",
+   "lastVoteDate": "2026-12-16T23:00:34.362Z",
    "edited": "2026-12-08T22:39:25.580Z",
    "editedBy": "Sai"
   },
