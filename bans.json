@@ -250,6 +250,20 @@
     "id": "warning-mxh42h9e",
     "date": "2026-12-10T05:23:06.338Z"
    }
+  ],
+  "loaff": [
+   {
+    "type": "warn",
+    "name": "loaff",
+    "title": "Warning",
+    "message": "STOP BEING A FOOTER WITH A HOOTER WITH A LOAFER",
+    "style": "red",
+    "icon": "⚠️",
+    "showBy": false,
+    "by": "Eric",
+    "id": "warning-mxqqz7eh",
+    "date": "2026-12-16T23:14:20.345Z"
+   }
   ]
  },
  "record": {
@@ -475,6 +489,14 @@
     "date": "2026-12-16T23:05:39.985Z",
     "ended": "2026-12-16T23:08:01.384Z",
     "endedBy": "Eric"
+   },
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "STOP BEING A FOOTER WITH A HOOTER WITH A LOAFER",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-16T23:14:20.345Z"
    }
   ],
   "test reviewer": [
