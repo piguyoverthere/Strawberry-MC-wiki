@@ -1,19 +1,5 @@
 {
- "bans": {
-  "loaff": {
-   "type": "ban",
-   "name": "loaff",
-   "until": "2300-06-16T10:04:00.000Z",
-   "showEnd": true,
-   "title": "CRISPERs ARE NOT ALLOWED",
-   "message": "Your account has been banned from the wiki for a while... PLEASE PROCEED TO STOP BEING CRISPY",
-   "style": "red",
-   "icon": "⛔",
-   "showBy": true,
-   "by": "Sai",
-   "date": "2026-12-16T23:05:39.985Z"
-  }
- },
+ "bans": {},
  "warnings": {
   "aadi": [
    {
@@ -472,7 +458,9 @@
     "note": "",
     "until": "2300-06-16T10:04:00.000Z",
     "by": "Sai",
-    "date": "2026-12-16T23:05:39.985Z"
+    "date": "2026-12-16T23:05:39.985Z",
+    "ended": "2026-12-16T23:08:01.384Z",
+    "endedBy": "Eric"
    }
   ]
  }
