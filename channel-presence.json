@@ -191,13 +191,11 @@
   "channel-mxhwslgu-9e6rk": {
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-16T23:23:57.376Z",
-    "typing": "2026-12-16T23:23:43.316Z"
+    "read": "2026-12-16T23:23:57.376Z"
    },
    "sai": {
     "name": "Sai",
-    "read": "2026-12-16T23:23:20.725Z",
-    "typing": "2026-12-16T23:23:40.808Z"
+    "read": "2026-12-16T23:23:20.725Z"
    },
    "alex": {
     "name": "Alex",
@@ -209,7 +207,7 @@
    },
    "eric": {
     "name": "Eric",
-    "read": "2026-12-16T23:21:59.461Z"
+    "read": "2026-12-16T23:23:57.376Z"
    },
    "theodore": {
     "name": "Theodore",
