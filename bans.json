@@ -1,5 +1,19 @@
 {
- "bans": {},
+ "bans": {
+  "test reviewer": {
+   "type": "restrain",
+   "name": "test reviewer",
+   "until": "2030-08-16T10:09:00.000Z",
+   "showEnd": true,
+   "title": "Restraining order",
+   "message": "For a while you're in reviewer mode: Now STOP BEING CRISPY",
+   "style": "dark",
+   "icon": "⚖️",
+   "showBy": true,
+   "by": "Sai",
+   "date": "2026-12-16T23:10:16.514Z"
+  }
+ },
  "warnings": {
   "aadi": [
    {
@@ -461,6 +475,17 @@
     "date": "2026-12-16T23:05:39.985Z",
     "ended": "2026-12-16T23:08:01.384Z",
     "endedBy": "Eric"
+   }
+  ],
+  "test reviewer": [
+   {
+    "type": "restrain",
+    "title": "Restraining order",
+    "message": "For a while you're in reviewer mode: Now STOP BEING CRISPY",
+    "note": "",
+    "until": "2030-08-16T10:09:00.000Z",
+    "by": "Sai",
+    "date": "2026-12-16T23:10:16.514Z"
    }
   ]
  }
