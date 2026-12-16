@@ -12,19 +12,6 @@
    "showBy": true,
    "by": "Sai",
    "date": "2026-12-16T23:10:16.514Z"
-  },
-  "loaff": {
-   "type": "ban",
-   "name": "loaff",
-   "until": "2500-02-19T23:17:00.000Z",
-   "showEnd": true,
-   "title": "You're banned",
-   "message": "Your account has been banned from the wiki for a while... ADIOS (And please stop being special)",
-   "style": "red",
-   "icon": "🧀",
-   "showBy": true,
-   "by": "Sai",
-   "date": "2026-12-16T23:18:33.103Z"
   }
  },
  "warnings": {
@@ -538,7 +525,9 @@
     "note": "",
     "until": "2500-02-19T23:17:00.000Z",
     "by": "Sai",
-    "date": "2026-12-16T23:18:33.103Z"
+    "date": "2026-12-16T23:18:33.103Z",
+    "ended": "2026-12-16T23:19:12.764Z",
+    "endedBy": "Eric"
    }
   ],
   "test reviewer": [
