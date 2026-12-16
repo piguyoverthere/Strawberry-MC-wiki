@@ -19,7 +19,8 @@
    "salt": "mRvFNM5NP31QPXO07NcKgQ==",
    "iterations": 310000,
    "hash": "V+v11LpVgtU4YrtKUi87o0V5muSBflm7cBWvAOREdYc=",
-   "created": "2026-11-07T04:26:46.209Z"
+   "created": "2026-11-07T04:26:46.209Z",
+   "blockedUntil": "2029-07-16T22:20:00.000Z"
   },
   "alex": {
    "name": "Alex",
