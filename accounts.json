@@ -100,6 +100,16 @@
    "iterations": 310000,
    "hash": "aGYxaAXh9JILeh5H1zt6WGXs1pePz/BO2/n2FexGnFM=",
    "created": "2026-12-04T19:40:22.383Z"
+  },
+  "loaff": {
+   "name": "loaff",
+   "role": "queued",
+   "salt": "sBo7L+9WWnIs2NnpCVpFrA==",
+   "iterations": 310000,
+   "hash": "2yJJpGJUkrjoIKvqzHmRt4m3YJEgzoBUarCgw/WDvTA=",
+   "created": "2026-12-16T22:57:46.022Z",
+   "wouldBe": "editor",
+   "reason": "im bord and i need a cool thing to do :)"
   }
  }
 }
