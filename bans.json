@@ -1,19 +1,21 @@
 {
- "bans": {},
+ "bans": {
+  "loaff": {
+   "type": "ban",
+   "name": "loaff",
+   "until": "2300-06-16T10:04:00.000Z",
+   "showEnd": true,
+   "title": "CRISPERs ARE NOT ALLOWED",
+   "message": "Your account has been banned from the wiki for a while... PLEASE PROCEED TO STOP BEING CRISPY",
+   "style": "red",
+   "icon": "⛔",
+   "showBy": true,
+   "by": "Sai",
+   "date": "2026-12-16T23:05:39.985Z"
+  }
+ },
  "warnings": {
   "aadi": [
-   {
-    "type": "warn",
-    "name": "aadi",
-    "title": "test thingy",
-    "message": "just testing out a feature its fine tell me if you received this",
-    "style": "red",
-    "icon": "eeple",
-    "showBy": true,
-    "by": "Eric",
-    "id": "warning-mweji6pt",
-    "date": "2026-11-13T05:32:12.545Z"
-   },
    {
     "type": "warn",
     "name": "aadi",
@@ -40,18 +42,6 @@
    }
   ],
   "sai": [
-   {
-    "type": "warn",
-    "name": "Sai",
-    "title": "Warning",
-    "message": "STOP SAYING SAD YOU ARE BEING INTERESTING",
-    "style": "red",
-    "icon": "⚠️",
-    "showBy": true,
-    "by": "Eric",
-    "id": "warning-mwf7icc6",
-    "date": "2026-11-13T16:44:10.614Z"
-   },
    {
     "type": "warn",
     "name": "Sai",
@@ -472,6 +462,17 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-10T05:23:06.338Z"
+   }
+  ],
+  "loaff": [
+   {
+    "type": "ban",
+    "title": "CRISPERs ARE NOT ALLOWED",
+    "message": "Your account has been banned from the wiki for a while... PLEASE PROCEED TO STOP BEING CRISPY",
+    "note": "",
+    "until": "2300-06-16T10:04:00.000Z",
+    "by": "Sai",
+    "date": "2026-12-16T23:05:39.985Z"
    }
   ]
  }
