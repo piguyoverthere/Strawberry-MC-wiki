@@ -2873,11 +2873,6 @@
    "status": "",
    "source": "document",
    "votes": {
-    "eric": {
-     "name": "Eric",
-     "vote": "convince",
-     "date": "2026-12-16T23:00:34.362Z"
-    },
     "aadi": {
      "name": "Aadi",
      "vote": "disapprove",
@@ -3022,7 +3017,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-16T23:00:34.362Z",
+   "lastVoteDate": "2026-12-16T23:00:45.214Z",
    "edited": "2026-12-08T22:39:25.580Z",
    "editedBy": "Sai"
   },
