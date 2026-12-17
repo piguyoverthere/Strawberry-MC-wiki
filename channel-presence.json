@@ -203,7 +203,8 @@
    },
    "rishaan": {
     "name": "Rishaan",
-    "read": "2026-12-16T23:27:29.800Z"
+    "read": "2026-12-16T23:27:29.800Z",
+    "typing": "2026-12-17T00:39:02.282Z"
    },
    "eric": {
     "name": "Eric",
@@ -287,8 +288,7 @@
   "channel-mxp9p3cn-mrpen": {
    "rishaan": {
     "name": "Rishaan",
-    "read": "2026-12-16T23:05:15.854Z",
-    "typing": "2026-12-17T00:38:08.696Z"
+    "read": "2026-12-16T23:05:15.854Z"
    },
    "sai": {
     "name": "Sai",
