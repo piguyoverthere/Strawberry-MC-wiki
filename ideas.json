@@ -12605,6 +12605,11 @@
      "name": "Rishaan",
      "vote": "convince",
      "date": "2026-12-17T00:46:09.386Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-17T20:51:03.631Z"
     }
    },
    "replies": [
@@ -12627,7 +12632,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-17T00:46:09.386Z"
+   "lastVoteDate": "2026-12-17T20:51:03.631Z"
   }
  ]
 }
