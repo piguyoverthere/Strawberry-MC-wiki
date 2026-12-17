@@ -127,6 +127,18 @@
     "by": "Eric",
     "id": "warning-mx9h5vj8",
     "date": "2026-12-04T21:07:30.404Z"
+   },
+   {
+    "type": "warn",
+    "name": "Alex",
+    "title": "operator",
+    "message": "you're a operator now",
+    "style": "plain",
+    "icon": "i",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mxrwxur8",
+    "date": "2026-12-17T18:49:01.172Z"
    }
   ],
   "ansh the chunkchu": [
@@ -402,6 +414,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-04T21:07:30.404Z"
+   },
+   {
+    "type": "warn",
+    "title": "operator",
+    "message": "you're a operator now",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-17T18:49:01.172Z"
    }
   ],
   "ansh the chunkchu": [
