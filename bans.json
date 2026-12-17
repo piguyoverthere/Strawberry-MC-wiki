@@ -101,6 +101,18 @@
     "by": "Eric",
     "id": "warning-mxh41hzj",
     "date": "2026-12-10T05:22:20.623Z"
+   },
+   {
+    "type": "warn",
+    "name": "Sai",
+    "title": "operator",
+    "message": "you're a operator now",
+    "style": "red",
+    "icon": "i",
+    "showBy": true,
+    "by": "Eric",
+    "id": "warning-mxrwyhyi",
+    "date": "2026-12-17T18:49:31.242Z"
    }
   ],
   "alex": [
@@ -370,6 +382,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-10T05:22:20.623Z"
+   },
+   {
+    "type": "warn",
+    "title": "operator",
+    "message": "you're a operator now",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-17T18:49:31.242Z"
    }
   ],
   "aadi": [
