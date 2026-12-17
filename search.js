@@ -358,6 +358,7 @@ const pages = [
     { title: "ALERT OLIVER THE CRISPER HAS JOIN THE MOD PLEASE PROCEED TO KICK HIM", href: "news-sai-alert-oliver-the-crisper-has-join-the-mod-please-proceed-to-kick-him.html", keywords: "alert oliver the crisper has join mod please proceed to kick him" },
     { title: "THE RED VELVET COOKIE", href: "news-eric-the-red-velvet-cookie.html", keywords: "the red velvet cookie" },
     { title: "who are these people?", href: "news-rishaan-who-are-these-people.html", keywords: "who are these people?" },
+    { title: "ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ1ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ ਹੁਣੇ ਹੁਣੇ ਹੋਈ ਮੁਟਿਆਰ ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ", href: "news-eric-1.html", keywords: "ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ1ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ ਹੁਣੇ ਹੋਈ ਮੁਟਿਆਰ ਬਚ ਕੇ" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
