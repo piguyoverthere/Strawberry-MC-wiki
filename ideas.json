@@ -12022,6 +12022,11 @@
      "name": "Sai",
      "vote": "convince",
      "date": "2026-12-09T22:56:23.405Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "disapprove",
+     "date": "2026-12-17T00:43:03.932Z"
     }
    },
    "edited": "2026-12-15T18:51:49.076Z",
@@ -12053,7 +12058,7 @@
      "date": "2026-12-17T00:43:00.312Z"
     }
    ],
-   "lastVoteDate": "2026-12-09T22:56:23.405Z"
+   "lastVoteDate": "2026-12-17T00:43:03.932Z"
   },
   {
    "id": "idea-mxgki96g-5bt8s",
