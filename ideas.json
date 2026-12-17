@@ -12330,6 +12330,11 @@
      "name": "Sai",
      "vote": "approve",
      "date": "2026-12-15T20:46:29.393Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "approve",
+     "date": "2026-12-17T00:44:09.187Z"
     }
    },
    "replies": [
@@ -12363,7 +12368,7 @@
      "date": "2026-12-17T00:44:06.457Z"
     }
    ],
-   "lastVoteDate": "2026-12-15T20:46:29.393Z",
+   "lastVoteDate": "2026-12-17T00:44:09.187Z",
    "edited": "2026-12-14T22:18:45.948Z",
    "editedBy": "ZafarPhaseurliver"
   },
