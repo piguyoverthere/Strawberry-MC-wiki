@@ -12489,6 +12489,11 @@
      "name": "Sai",
      "vote": "convince",
      "date": "2026-12-15T20:45:38.741Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-17T20:50:05.738Z"
     }
    },
    "replies": [
@@ -12544,7 +12549,7 @@
    ],
    "edited": "2026-12-14T22:17:02.172Z",
    "editedBy": "ZafarPhaseurliver",
-   "lastVoteDate": "2026-12-15T20:45:38.741Z"
+   "lastVoteDate": "2026-12-17T20:50:05.738Z"
   },
   {
    "id": "idea-mxp23ibz-oekxc",
