@@ -12396,6 +12396,11 @@
      "name": "Sai",
      "vote": "convince",
      "date": "2026-12-15T20:46:17.521Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-17T21:12:45.051Z"
     }
    },
    "replies": [
@@ -12433,7 +12438,7 @@
      "date": "2026-12-17T00:44:26.630Z"
     }
    ],
-   "lastVoteDate": "2026-12-17T00:44:35.290Z"
+   "lastVoteDate": "2026-12-17T21:12:45.051Z"
   },
   {
    "id": "idea-mxjcf8bh-ww0m8",
