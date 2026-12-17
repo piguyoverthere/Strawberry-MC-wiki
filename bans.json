@@ -12,19 +12,6 @@
    "showBy": true,
    "by": "Sai",
    "date": "2026-12-16T23:10:16.514Z"
-  },
-  "loaff": {
-   "type": "restrain",
-   "name": "loaff",
-   "until": "2027-01-15T23:27:03.072Z",
-   "showEnd": true,
-   "title": "Restraining order",
-   "message": "For a while you're in reviewer mode: your changes wait for an admin or editor to approve them before they go live.",
-   "style": "dark",
-   "icon": "⚖️",
-   "showBy": true,
-   "by": "Sai",
-   "date": "2026-12-16T23:27:03.072Z"
   }
  },
  "warnings": {
@@ -549,7 +536,9 @@
     "note": "",
     "until": "2027-01-15T23:27:03.072Z",
     "by": "Sai",
-    "date": "2026-12-16T23:27:03.072Z"
+    "date": "2026-12-16T23:27:03.072Z",
+    "ended": "2026-12-17T00:36:27.265Z",
+    "endedBy": "Eric"
    }
   ],
   "test reviewer": [
