@@ -357,6 +357,7 @@ const pages = [
     { title: "BREAKING NEWS ERIC DIDN'T COME TO SCHOOL!!!!!!!!!!", href: "news-sai-breaking-news-eric-didnt-come-to-school.html", keywords: "breaking news eric didn't come to school!!!!!!!!!!" },
     { title: "ALERT OLIVER THE CRISPER HAS JOIN THE MOD PLEASE PROCEED TO KICK HIM", href: "news-sai-alert-oliver-the-crisper-has-join-the-mod-please-proceed-to-kick-him.html", keywords: "alert oliver the crisper has join mod please proceed to kick him" },
     { title: "THE RED VELVET COOKIE", href: "news-eric-the-red-velvet-cookie.html", keywords: "the red velvet cookie" },
+    { title: "who are these people?", href: "news-rishaan-who-are-these-people.html", keywords: "who are these people?" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.

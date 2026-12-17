@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "who are these people?", author: "Rishaan", date: "2026-12-16", href: "news-rishaan-who-are-these-people.html", summary: "i kinda dont know who these people are as in the ones who dont use their name on the wiki. (ok fine this is unimportant but TELL ME PLEASE)" },
     { title: "THE RED VELVET COOKIE", author: "Eric", date: "2026-12-16", href: "news-eric-the-red-velvet-cookie.html", summary: "" },
     { title: "ALERT OLIVER THE CRISPER HAS JOIN THE MOD PLEASE PROCEED TO KICK HIM", author: "Sai", date: "2026-12-16", href: "news-sai-alert-oliver-the-crisper-has-join-the-mod-please-proceed-to-kick-him.html", summary: "KICK OLIVER OUT OF THE MOD HE IS VERY CRISPY ALSO ERIC STOP ADDING RANDOM PEOPLE WE WILL GET POKED AT SOME POINT" },
     { title: "BREAKING NEWS ERIC DIDN'T COME TO SCHOOL!!!!!!!!!!", author: "Sai", date: "2026-12-14", href: "news-sai-breaking-news-eric-didnt-come-to-school.html", summary: "ERIC DIDN'T COME TO SCHOOL TODAY 🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳" },
