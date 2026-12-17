@@ -12561,6 +12561,11 @@
      "name": "Sai",
      "vote": "convince",
      "date": "2026-12-15T20:44:57.098Z"
+    },
+    "rishaan": {
+     "name": "Rishaan",
+     "vote": "convince",
+     "date": "2026-12-17T00:46:09.386Z"
     }
    },
    "replies": [
@@ -12583,7 +12588,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-15T20:44:57.098Z"
+   "lastVoteDate": "2026-12-17T00:46:09.386Z"
   }
  ]
 }
