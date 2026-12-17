@@ -12570,9 +12570,14 @@
      "name": "Rishaan",
      "vote": "approve",
      "date": "2026-12-17T00:45:39.172Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-17T20:50:20.619Z"
     }
    },
-   "lastVoteDate": "2026-12-17T00:45:39.172Z"
+   "lastVoteDate": "2026-12-17T20:50:20.619Z"
   },
   {
    "id": "idea-mxp3imyo-sgyam",
