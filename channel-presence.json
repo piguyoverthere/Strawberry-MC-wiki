@@ -203,8 +203,7 @@
    },
    "rishaan": {
     "name": "Rishaan",
-    "read": "2026-12-16T23:27:29.800Z",
-    "typing": "2026-12-17T00:58:00.568Z"
+    "read": "2026-12-16T23:27:29.800Z"
    },
    "eric": {
     "name": "Eric",
@@ -213,6 +212,10 @@
    "theodore": {
     "name": "Theodore",
     "read": "2026-12-11T18:38:33.468Z"
+   },
+   "chen_l": {
+    "name": "Chen_L",
+    "read": "2026-12-17T02:27:14.391Z"
    }
   },
   "channel-mxhxo8uz-2ivh2": {
