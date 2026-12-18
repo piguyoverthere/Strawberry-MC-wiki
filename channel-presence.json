@@ -221,8 +221,7 @@
   "channel-mxhxo8uz-2ivh2": {
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
-    "read": "2026-12-15T22:22:14.889Z",
-    "typing": "2026-12-18T19:31:02.548Z"
+    "read": "2026-12-15T22:22:14.889Z"
    },
    "sai": {
     "name": "Sai",
@@ -327,6 +326,12 @@
    "eric": {
     "name": "Eric",
     "read": "2026-12-18T16:44:37.708Z"
+   }
+  },
+  "channel-mxtdjc8b-l5uh9": {
+   "eric": {
+    "name": "Eric",
+    "read": "2026-12-18T19:25:34.265Z"
    }
   }
  }
