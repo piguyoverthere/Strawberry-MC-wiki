@@ -207,7 +207,8 @@
    },
    "eric": {
     "name": "Eric",
-    "read": "2026-12-17T22:28:02.559Z"
+    "read": "2026-12-17T22:28:02.559Z",
+    "typing": "2026-12-18T16:48:13.841Z"
    },
    "theodore": {
     "name": "Theodore",
@@ -304,8 +305,7 @@
    },
    "eric": {
     "name": "Eric",
-    "read": "2026-12-18T16:44:22.543Z",
-    "typing": "2026-12-18T16:47:26.913Z"
+    "read": "2026-12-18T16:44:22.543Z"
    },
    "zafarphaseurliver": {
     "name": "ZafarPhaseurliver",
