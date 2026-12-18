@@ -2900,8 +2900,8 @@
     },
     "eric": {
      "name": "Eric",
-     "vote": "convince",
-     "date": "2026-12-18T16:51:41.173Z"
+     "vote": "disapprove",
+     "date": "2026-12-18T16:52:11.812Z"
     }
    },
    "replies": [
@@ -3045,7 +3045,7 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-18T16:51:41.173Z",
+   "lastVoteDate": "2026-12-18T16:52:11.812Z",
    "edited": "2026-12-08T22:39:25.580Z",
    "editedBy": "Sai"
   },
