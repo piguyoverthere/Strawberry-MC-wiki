@@ -8,6 +8,12 @@
    "outcome": "approved",
    "by": "Eric",
    "decided": "2026-12-16T22:58:11.216Z"
+  },
+  {
+   "name": "test editor",
+   "reason": "while my account is dead...",
+   "asked": "2026-12-25T05:43:04.172Z",
+   "wouldBe": "editor"
   }
  ]
 }
