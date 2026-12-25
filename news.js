@@ -1,4 +1,5 @@
 const newsArticles = [
+    { title: "Request for summary", author: "aadi", date: "2026-12-25", href: "news-aadi-request-for-summary.html", summary: "can you all summarize wut happened while i (aadi but on an alt b/c i forgot my password so can you approve temp eric?) was gone? i know you are buried in 300 ft of snow rn tho so..." },
     { title: "SAI HAS TYPE 2 DIABETES FROM RED VELVET COOKIE 🥳🙌🥳🙌🎂🎇🍾", author: "Eric", date: "2026-12-17", href: "news-eric-sai-has-type-2-diabetes-from-red-velvet-cookie.html", summary: "" },
     { title: "ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ1ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ ਹੁਣੇ ਹੁਣੇ ਹੋਈ ਮੁਟਿਆਰ ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ", author: "Eric", date: "2026-12-17", href: "news-eric-1.html", summary: "ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ ਕੇ ਰਹੀਂ ਨੀ" },
     { title: "who are these people?", author: "Rishaan", date: "2026-12-16", href: "news-rishaan-who-are-these-people.html", summary: "i kinda dont know who these people are as in the ones who dont use their name on the wiki. (ok fine this is unimportant but TELL ME PLEASE)" },
