@@ -114,6 +114,16 @@
    "decidedBy": "Eric",
    "decided": "2026-12-16T22:58:09.749Z",
    "blockedUntil": "2026-12-19T16:43:28.986Z"
+  },
+  "test editor": {
+   "name": "test editor",
+   "role": "queued",
+   "salt": "Hv3I4qQBU0w/GNEeswB27g==",
+   "iterations": 310000,
+   "hash": "P1Cjy8GSH75FDDVS4xhVuDDlTRGQ9oO7qTcLX+6gVEg=",
+   "created": "2026-12-25T05:43:01.818Z",
+   "wouldBe": "editor",
+   "reason": "while my account is dead..."
   }
  }
 }
