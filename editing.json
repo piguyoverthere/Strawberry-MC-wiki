@@ -1,3 +1,12 @@
 {
- "pages": {}
+ "pages": {
+  "news-aadi-request-for-summary.html": {
+   "test editor": {
+    "name": "test editor",
+    "state": "editing",
+    "since": "2026-12-25T05:59:42.442Z",
+    "updated": "2026-12-25T05:59:42.442Z"
+   }
+  }
+ }
 }
