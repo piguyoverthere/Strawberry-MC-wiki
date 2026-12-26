@@ -122,6 +122,10 @@
    "sai": {
     "name": "Sai",
     "read": "2026-12-11T18:36:17.797Z"
+   },
+   "alex": {
+    "name": "Alex",
+    "read": "2026-12-11T18:36:17.797Z"
    }
   },
   "channel-mx9dwcdb-qkdkx": {
@@ -199,8 +203,7 @@
    },
    "alex": {
     "name": "Alex",
-    "read": "2026-12-18T18:22:07.662Z",
-    "typing": "2026-12-26T03:52:50.738Z"
+    "read": "2026-12-18T18:22:07.662Z"
    },
    "rishaan": {
     "name": "Rishaan",
