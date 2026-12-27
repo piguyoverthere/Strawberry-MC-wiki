@@ -8240,9 +8240,14 @@
      "name": "ZafarPhaseurliver",
      "vote": "approve",
      "date": "2026-12-07T22:27:07.244Z"
+    },
+    "sai": {
+     "name": "Sai",
+     "vote": "disapprove",
+     "date": "2026-12-27T20:56:42.398Z"
     }
    },
-   "lastVoteDate": "2026-12-07T22:27:07.244Z"
+   "lastVoteDate": "2026-12-27T20:56:42.398Z"
   },
   {
    "id": "idea-doc-170",
