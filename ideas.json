@@ -8291,7 +8291,13 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-27T20:33:44.291Z"
+    }
+   },
    "replies": [
     {
      "author": "Theodore",
@@ -8303,7 +8309,8 @@
      "text": "cursedcursedcereal + questionablepersonel",
      "date": "2026-12-07T22:27:42.698Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-27T20:33:44.291Z"
   },
   {
    "id": "idea-doc-172",
