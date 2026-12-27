@@ -8448,14 +8448,21 @@
    "comments": [],
    "status": "",
    "source": "document",
-   "votes": {},
+   "votes": {
+    "sai": {
+     "name": "Sai",
+     "vote": "convince",
+     "date": "2026-12-27T20:33:05.495Z"
+    }
+   },
    "replies": [
     {
      "author": "ZafarPhaseurliver",
      "text": "?",
      "date": "2026-12-07T22:28:26.523Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-27T20:33:05.495Z"
   },
   {
    "id": "idea-doc-177",
