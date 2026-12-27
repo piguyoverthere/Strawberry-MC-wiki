@@ -10515,11 +10515,6 @@
      "vote": "approve",
      "source": "document"
     },
-    "sai": {
-     "name": "Sai",
-     "vote": "disapprove",
-     "date": "2026-12-27T20:23:01.165Z"
-    },
     "rishaan": {
      "name": "Rishaan",
      "vote": "convince",
@@ -10546,7 +10541,7 @@
      "date": "2026-12-07T22:37:19.971Z"
     }
    },
-   "lastVoteDate": "2026-12-27T20:23:01.165Z",
+   "lastVoteDate": "2026-12-27T20:23:09.303Z",
    "replies": [
     {
      "author": "Rishaan",
