@@ -10517,8 +10517,8 @@
     },
     "sai": {
      "name": "Sai",
-     "vote": "approve",
-     "source": "document"
+     "vote": "disapprove",
+     "date": "2026-12-27T20:23:01.165Z"
     },
     "rishaan": {
      "name": "Rishaan",
@@ -10546,7 +10546,7 @@
      "date": "2026-12-07T22:37:19.971Z"
     }
    },
-   "lastVoteDate": "2026-12-07T22:37:19.971Z",
+   "lastVoteDate": "2026-12-27T20:23:01.165Z",
    "replies": [
     {
      "author": "Rishaan",
