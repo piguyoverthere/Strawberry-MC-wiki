@@ -12699,6 +12699,17 @@
     }
    ],
    "lastVoteDate": "2026-12-17T20:51:03.631Z"
+  },
+  {
+   "id": "idea-my6ab0ci-bzpof",
+   "author": "Sai",
+   "title": "Metal ore chunks and scraps",
+   "description": "In easy mode:\n- 100% chance to obtain a whole raw ore (Already in base game.\nIn normal mode:\n- 70% chance to obtain whole raw ore\n- 25% chance to obtain raw ore chunk (Equal to 4 nuggets of the given ore type)\n- 5% chance to obtain raw ore nugget\nIn hard mode:\n- 10% chance to obtain whole raw ore\n- 60% chance to obtain raw ore chunk\n- 30% chance to obtain raw ore nugget\n2 raw ore chunks and 1 raw ore nugget can be combined to craft 1 whole raw ore. When smelted raw ore nuggets will be refined into ore nuggets and raw ore chunks will be refined into ore scraps. The purpose of adding ore scraps is:\n- #1: rebalancing easy, normal, and hard difficulties ( as all are way too similar)\n- #2: to make chains, daggers, hoes, scythes, and arrow variants (using fletching table) with ore scraps to decrease the cost and make them more liable for usage\n- #3: to help builder because new scrap block could be crafted that cost much less than whole ore blocks and have a different texture. (I kinda want it to APPEAR like ancient debris but in different ore shades)\nIn all ERIC READ THIS BEFORE U CLICK THAT LITTLE DISSPROVE BUTTON LOCK IN",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-27T20:11:56.418Z",
+   "votes": {}
   }
  ]
 }
