@@ -2402,7 +2402,10 @@
      ]
     }
    ],
-   "lastVoteDate": "2026-12-14T17:45:45.883Z"
+   "lastVoteDate": "2026-12-14T17:45:45.883Z",
+   "archived": true,
+   "archivedBy": "Sai",
+   "archivedDate": "2026-12-29T23:45:10.691Z"
   },
   {
    "id": "idea-doc-29",
