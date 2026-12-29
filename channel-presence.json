@@ -271,8 +271,7 @@
   "channel-mxjkidce-gmujb": {
    "sai": {
     "name": "Sai",
-    "read": "2026-12-28T04:33:21.732Z",
-    "typing": "2026-12-29T19:13:42.565Z"
+    "read": "2026-12-28T04:33:21.732Z"
    },
    "eric": {
     "name": "Eric",
@@ -362,7 +361,8 @@
   "channel-my2jqvaz-wjkwx": {
    "sai": {
     "name": "Sai",
-    "read": "2026-12-29T03:12:18.718Z"
+    "read": "2026-12-29T03:12:18.718Z",
+    "typing": "2026-12-29T19:18:08.157Z"
    }
   }
  }
