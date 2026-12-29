@@ -2537,7 +2537,10 @@
      "date": "2026-12-11T17:42:30.468Z"
     }
    ],
-   "lastVoteDate": "2026-12-11T17:42:20.898Z"
+   "lastVoteDate": "2026-12-11T17:42:20.898Z",
+   "archived": true,
+   "archivedBy": "Sai",
+   "archivedDate": "2026-12-29T23:45:24.249Z"
   },
   {
    "id": "idea-doc-31",
