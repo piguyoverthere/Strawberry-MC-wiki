@@ -13,7 +13,10 @@
    "name": "test editor",
    "reason": "while my account is dead...",
    "asked": "2026-12-25T05:43:04.172Z",
-   "wouldBe": "editor"
+   "wouldBe": "editor",
+   "outcome": "approved",
+   "by": "Eric",
+   "decided": "2026-12-29T11:11:45.177Z"
   }
  ]
 }
