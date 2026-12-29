@@ -113,21 +113,21 @@
     "by": "Eric",
     "id": "warning-mxrwyhyi",
     "date": "2026-12-17T18:49:31.242Z"
-   }
-  ],
-  "alex": [
+   },
    {
     "type": "warn",
-    "name": "Alex",
+    "name": "Sai",
     "title": "Warning",
-    "message": "the radiance is coming",
+    "message": "You have been noticed from an admin for using inappropriate or copyrighted language: \"UR MAKING ME BECOME A NEWSPAPER ZOMBIE AND I KNOW U DON'T WANT THAT\".",
     "style": "red",
     "icon": "⚠️",
     "showBy": false,
     "by": "Eric",
-    "id": "warning-mwmqr3v6",
-    "date": "2026-11-18T23:17:15.474Z"
-   },
+    "id": "warning-my8pq8vc",
+    "date": "2026-12-29T12:59:13.896Z"
+   }
+  ],
+  "alex": [
    {
     "type": "warn",
     "name": "Alex",
@@ -390,6 +390,14 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-17T18:49:31.242Z"
+   },
+   {
+    "type": "warn",
+    "title": "Warning",
+    "message": "You have been noticed from an admin for using inappropriate or copyrighted language: \"UR MAKING ME BECOME A NEWSPAPER ZOMBIE AND I KNOW U DON'T WANT THAT\".",
+    "note": "",
+    "by": "Eric",
+    "date": "2026-12-29T12:59:13.896Z"
    }
   ],
   "aadi": [
