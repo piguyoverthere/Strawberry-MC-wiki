@@ -12854,6 +12854,17 @@
    "source": "site",
    "created": "2026-12-27T20:11:56.418Z",
    "votes": {}
+  },
+  {
+   "id": "idea-my84k2ud-44feo",
+   "author": "Alex",
+   "title": "Strawberry",
+   "description": "- a food item that comes from the Strawberry Plant. \n- each plant can drop 3-5 Strawberries per harvest\n- After harvesting, the plant itself will stay, but it will revert from the block FruitingStrawberryPlant to MatureStrawberryPlant.\n- When Eaten, a Strawberry gives 2 hunger points\n- The Strawberry has an extremely high saturation of 17 saturation",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-29T03:06:34.213Z",
+   "votes": {}
   }
  ]
 }
