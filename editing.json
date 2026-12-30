@@ -1,3 +1,12 @@
 {
- "pages": {}
+ "pages": {
+  "tutorial-lists-arrays-and-dictionaries.html": {
+   "eric": {
+    "name": "Eric",
+    "state": "editing",
+    "since": "2026-12-30T15:15:06.392Z",
+    "updated": "2026-12-30T15:15:06.392Z"
+   }
+  }
+ }
 }
