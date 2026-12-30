@@ -12266,6 +12266,11 @@
      "name": "aadi",
      "vote": "approve",
      "date": "2026-12-14T19:38:58.402Z"
+    },
+    "eric": {
+     "name": "Eric",
+     "vote": "convince",
+     "date": "2026-12-30T14:55:45.079Z"
     }
    },
    "replies": [
@@ -12285,7 +12290,7 @@
      "date": "2026-12-17T00:41:42.841Z"
     }
    ],
-   "lastVoteDate": "2026-12-14T19:38:58.402Z"
+   "lastVoteDate": "2026-12-30T14:55:45.079Z"
   },
   {
    "id": "idea-mxgk4zir-ctg8n",
