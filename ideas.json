@@ -12967,13 +12967,7 @@
    "status": "",
    "source": "site",
    "created": "2026-12-27T20:11:56.418Z",
-   "votes": {
-    "eric": {
-     "name": "Eric",
-     "vote": "disapprove",
-     "date": "2026-12-30T14:52:14.435Z"
-    }
-   },
+   "votes": {},
    "replies": [
     {
      "author": "Eric",
@@ -12986,7 +12980,7 @@
      "date": "2026-12-30T14:52:45.088Z"
     }
    ],
-   "lastVoteDate": "2026-12-30T14:52:14.435Z"
+   "lastVoteDate": "2026-12-30T14:53:04.324Z"
   },
   {
    "id": "idea-my84k2ud-44feo",
