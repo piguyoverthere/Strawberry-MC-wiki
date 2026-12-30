@@ -3800,7 +3800,7 @@
    "author": "Sai",
    "number": null,
    "title": "Enflamed effect",
-   "description": "Add enflamed effect is given to the player when they are on fire (Like the freezing effect).",
+   "description": "Add enflamed effect is given to the player when they are on fire (Like the freezing effect but does not make the player faster).",
    "comments": [
     "Eric: Needs convincing"
    ],
@@ -3888,7 +3888,9 @@
      "date": "2026-12-15T18:48:06.775Z"
     }
    ],
-   "lastVoteDate": "2026-12-15T19:19:55.267Z"
+   "lastVoteDate": "2026-12-15T19:19:55.267Z",
+   "edited": "2026-12-30T00:01:13.140Z",
+   "editedBy": "Sai"
   },
   {
    "id": "idea-doc-45",
