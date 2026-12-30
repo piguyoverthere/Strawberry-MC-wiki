@@ -12967,14 +12967,21 @@
    "status": "",
    "source": "site",
    "created": "2026-12-27T20:11:56.418Z",
-   "votes": {},
+   "votes": {
+    "eric": {
+     "name": "Eric",
+     "vote": "disapprove",
+     "date": "2026-12-30T14:52:14.435Z"
+    }
+   },
    "replies": [
     {
      "author": "Eric",
      "text": "NO NO NO NOOOOOOOOOOOOŒ",
      "date": "2026-12-30T14:51:52.067Z"
     }
-   ]
+   ],
+   "lastVoteDate": "2026-12-30T14:52:14.435Z"
   },
   {
    "id": "idea-my84k2ud-44feo",
