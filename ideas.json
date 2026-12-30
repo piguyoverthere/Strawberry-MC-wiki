@@ -12993,6 +12993,17 @@
     }
    ],
    "lastVoteDate": "2026-12-29T19:15:54.654Z"
+  },
+  {
+   "id": "idea-mya94r57-yns7y",
+   "author": "Eric",
+   "title": "Unpatch random \"bug patches\" that mojang keeps on adding",
+   "description": "Including unpatching:\n-Nerfed frostwalker\n-Sulfur cube zipline\n-Beds\n-Attribute swapping\n-\"pork teleportation\"\n-Orbital strike cannons",
+   "comments": [],
+   "status": "",
+   "source": "site",
+   "created": "2026-12-30T14:50:09.643Z",
+   "votes": {}
   }
  ]
 }
