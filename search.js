@@ -361,6 +361,7 @@ const pages = [
     { title: "ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ1ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ ਹੁਣੇ ਹੁਣੇ ਹੋਈ ਮੁਟਿਆਰ ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ", href: "news-eric-1.html", keywords: "ਮੁੰਡਿਆਂ ਤੋਂ ਬਚ1ਕੇ ਰਹੀਂ ਨੀ ਤੂੰ ਹੁਣੇ ਹੋਈ ਮੁਟਿਆਰ ਬਚ ਕੇ" },
     { title: "SAI HAS TYPE 2 DIABETES FROM RED VELVET COOKIE 🥳🙌🥳🙌🎂🎇🍾", href: "news-eric-sai-has-type-2-diabetes-from-red-velvet-cookie.html", keywords: "sai has type 2 diabetes from red velvet cookie 🥳🙌🥳🙌🎂🎇🍾" },
     { title: "Request for summary", href: "news-aadi-request-for-summary.html", keywords: "request for summary aadi" },
+    { title: "Summary for aadi", href: "news-eric-summary-for-aadi.html", keywords: "summary for aadi" },
 ];
 
 // Pages created with the "New page" button in this browser (wiki-editor.js) are searchable here right away.
