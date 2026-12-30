@@ -25,6 +25,19 @@
    "showBy": false,
    "by": "Eric",
    "date": "2026-12-29T13:01:19.437Z"
+  },
+  "sai": {
+   "type": "restrain",
+   "name": "Sai",
+   "until": "2027-01-06T14:31:00.606Z",
+   "showEnd": true,
+   "title": "Restraining order",
+   "message": "You have violated the terms and conditions of this wiki by changing the status of other people's accounts while in operator status, which is lower than admin status. You have been temporarily restricted to review mode, and will return to editor mode instead of operator mode until further notice.",
+   "style": "dark",
+   "icon": "⚖️",
+   "showBy": true,
+   "by": "Eric",
+   "date": "2026-12-30T14:31:00.606Z"
   }
  },
  "warnings": {
@@ -411,6 +424,15 @@
     "note": "",
     "by": "Eric",
     "date": "2026-12-29T12:59:13.896Z"
+   },
+   {
+    "type": "restrain",
+    "title": "Restraining order",
+    "message": "You have violated the terms and conditions of this wiki by changing the status of other people's accounts while in operator status, which is lower than admin status. You have been temporarily restricted to review mode, and will return to editor mode instead of operator mode until further notice.",
+    "note": "",
+    "until": "2027-01-06T14:31:00.606Z",
+    "by": "Eric",
+    "date": "2026-12-30T14:31:00.606Z"
    }
   ],
   "aadi": [
