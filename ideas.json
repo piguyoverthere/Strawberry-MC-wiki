@@ -13032,7 +13032,13 @@
    "status": "",
    "source": "site",
    "created": "2026-12-27T20:11:56.418Z",
-   "votes": {},
+   "votes": {
+    "zafarphaseurliver": {
+     "name": "ZafarPhaseurliver",
+     "vote": "convince",
+     "date": "2027-01-01T21:26:20.597Z"
+    }
+   },
    "replies": [
     {
      "author": "Eric",
@@ -13050,7 +13056,7 @@
      "date": "2027-01-01T21:26:17.830Z"
     }
    ],
-   "lastVoteDate": "2026-12-30T14:53:04.324Z"
+   "lastVoteDate": "2027-01-01T21:26:20.597Z"
   },
   {
    "id": "idea-my84k2ud-44feo",
