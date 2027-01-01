@@ -13096,14 +13096,8 @@
    "status": "",
    "source": "site",
    "created": "2026-12-30T14:50:09.643Z",
-   "votes": {
-    "zafarphaseurliver": {
-     "name": "ZafarPhaseurliver",
-     "vote": "approve",
-     "date": "2027-01-01T21:24:04.603Z"
-    }
-   },
-   "lastVoteDate": "2027-01-01T21:24:04.603Z"
+   "votes": {},
+   "lastVoteDate": "2027-01-01T21:24:08.071Z"
   },
   {
    "id": "idea-mydi0dyc-t681a",
